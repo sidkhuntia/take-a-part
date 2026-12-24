@@ -1,0 +1,10 @@
+{
+  "name": "take-a-part",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "wrangler": "^4.177.0"
+  }
+}

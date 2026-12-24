@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recording session</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#14201c;--mute:#56655f;--line:#cfd8d4;--go:#0f6b52;--stop:#b3261e;--mark:#ffe39a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:20px;margin:0 0 4px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+progress{width:100%;height:8px;accent-color:var(--go);margin:8px 0 24px}
+.how{font-size:20px;font-weight:600}
+.line{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 20px;margin:16px 0;font:32px/1.9 "Devanagari Sangam MN","Oriya Sangam MN","Noto Sans Devanagari","Noto Sans Oriya",sans-serif;min-height:180px}
+.line span.t{background:var(--mark);border-radius:4px;padding:0 4px}
+.line span.skip{text-decoration:line-through;text-decoration-thickness:2px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 16px;cursor:pointer}
+#rec{width:100%;padding:20px;font-size:20px;font-weight:600;background:var(--go);border-color:var(--go);color:#fff}
+#rec.on{background:var(--stop);border-color:var(--stop)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+meter{width:100%;height:14px;margin-top:12px}
+#msg{min-height:24px;margin-top:8px}
+#msg.bad{color:var(--stop);font-weight:600}
+audio{height:32px}
+</style></head><body><main>
+<h1>Read these aloud</h1>
+<p class="mute">Press <b>Space</b> (or the big button) to start, press again to stop. Each take saves on its own and moves to the next. You can close the page and come back.</p>
+<p class="mute" id="count"></p><progress id="bar" max="1" value="0"></progress>
+<p class="how" id="how"></p>
+<div class="line" id="line"></div>
+<button id="rec">Start recording</button>
+<meter id="level" min="0" max="0.5" value="0"></meter>
+<div id="msg" role="status"></div>
+<div class="row"><button id="back">Previous</button><button id="next">Skip</button><audio id="play" controls hidden></audio></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const LANG = { hi: 'Hindi', od: 'Odia', none: 'Silence' };
+let takes = [], done = new Set(), i = 0, mr = null, stream = null, analyser = null, peak = 0, busy = false;
+function how(t) {
+  if (t.mode === 'normal') return 'Read it the way you naturally would.';
+  if (t.mode === 'slow') return 'Read it slowly, working out each word, like an unfamiliar page.';
+  if (t.mode === 'silence') return 'Press start, stay completely quiet for 5 seconds, then stop.';
+  return { skip: 'Mistake on purpose: leave out the crossed-out word.',
+    wrong: 'Mistake on purpose: read the marked word wrongly, as a similar but different word.',
+    swap: 'Mistake on purpose: say the two marked words in the opposite order.',
+    half: 'Mistake on purpose: stop right after the marked word. Do not finish.',
+    repeat: 'Mistake on purpose: get stuck on the marked word. Say it two or three times, then carry on.',
+    offscript: 'Do not read this line. Say any other ' + LANG[t.lang] + ' sentence, such as what you ate today.' }[t.mistake];
+}
+function show() {
+  const t = takes[i];
+  $('count').textContent = LANG[t.lang] + ' · ' + (i + 1) + ' of ' + takes.length + (done.has(t.id) ? ' · already recorded' : '');
+  $('bar').value = done.size / takes.length;
+  $('how').textContent = how(t);
+  const el = $('line'); el.textContent = ''; el.lang = t.lang === 'od' ? 'or' : 'hi';
+  t.words.forEach((w, k) => {
+    const s = document.createElement('span'); s.textContent = w;
+    if (t.targets && t.targets.includes(k)) s.className = t.mistake === 'skip' ? 't skip' : 't';
+    el.append(s, ' ');
+  });
+  if (done.size === takes.length) { $('msg').className = ''; $('msg').textContent = 'All takes recorded. Thank you. Go back to the chat and say you are done.'; }
+}
+async function start() {
+  if (!stream) {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ac = new AudioContext(); analyser = ac.createAnalyser(); ac.createMediaStreamSource(stream).connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    (function tick() { analyser.getFloatTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v)); $('level').value = m; if (mr) peak = Math.max(peak, m); requestAnimationFrame(tick); })();
+  }
+  const chunks = [], t = takes[i]; peak = 0;
+  mr = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });
+  mr.ondataavailable = (e) => chunks.push(e.data);
+  mr.onstop = async () => {
+    mr = null; busy = true;
+    const blob = new Blob(chunks, { type: 'audio/webm' });
+    $('play').src = URL.createObjectURL(blob); $('play').hidden = false;
+    if (t.mode !== 'silence' && peak < 0.02) { $('msg').className = 'bad'; $('msg').textContent = 'I could not hear that. Check the mic and record this one again.'; busy = false; return; }
+    const r = await fetch('/take?id=' + t.id, { method: 'POST', body: blob });
+    if (!r.ok) { $('msg').className = 'bad'; $('msg').textContent = 'Save failed. Record it again.'; busy = false; return; }
+    done = new Set((await r.json()).done);
+    $('msg').className = ''; $('msg').textContent = 'Saved.';
+    setTimeout(() => { if (i < takes.length - 1) i++; busy = false; show(); }, 350);
+  };
+  mr.start();
+  $('rec').textContent = 'Stop recording'; $('rec').classList.add('on'); $('msg').textContent = '';
+}
+function toggle() {
+  if (busy) return;
+  if (mr) { mr.stop(); $('rec').textContent = 'Start recording'; $('rec').classList.remove('on'); }
+  else start().catch((e) => { $('msg').className = 'bad'; $('msg').textContent = 'Mic blocked: ' + e.message + '. Allow the microphone and try again.'; });
+}
+$('rec').onclick = (e) => { e.currentTarget.blur(); toggle(); };
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); toggle(); } });
+$('back').onclick = () => { if (!mr && i > 0) { i--; show(); } };
+$('next').onclick = () => { if (!mr && i < takes.length - 1) { i++; show(); } };
+fetch('/takes').then((r) => r.json()).then((d) => { takes = d.takes; done = new Set(d.done); i = Math.max(0, takes.findIndex((t) => !done.has(t.id))); show(); });
+</script></body></html>
