@@ -1,0 +1,50 @@
+# Take a Part: progress log
+
+Resume from here after a context reset. Newest state at the top of each section.
+
+## The brief (from the owner)
+
+- Sarvam AI Year-End Hackathon, track "Read More Books". Submissions close 12 AM IST 30 Dec 2026.
+  Page: https://www.sarvam.ai/year-end-hackathon (FAQ at /faq). Judges are 90% of the score, leaderboard 10%.
+- Pitch: "You speak it. Now read it." Adults who speak an Indian language but read it slowly. The owner is user one (Hindi and Odia, reads both slowly).
+- Flow (mobile first, no signup): pick story and character, cast performs lines in distinct voices with the line highlighted, it waits on your line and accepts slow imperfect reading (retry/skip), tap any word to hear it with English letters and meaning, then the scene replays as a radio play with your lines in it.
+- Stories: Premchand "Idgah" (Hindi, default), Fakir Mohan Senapati "Rebati" (Odia). Text only from a recorded public-domain source, never from memory. Code verifies the performed script is verbatim (nothing invented or dropped). Check every speaker attribution. Then more stories, then two friends taking two parts.
+- Sarvam: bulbul:v4-flash (no word timings, one clip per line), saaras:v4 (keyterms max 50; realtime WS), sarvam-105b (line splits, meanings), translate/transliterate for word tap. Odia is od-IN everywhere except or-IN on realtime STT. Pre-generate all cast audio and splits so a visitor costs only speech-to-text. Never grade the reader.
+- Testing: real API, deployed site, owner's recordings plus TTS audio played as the mic. Both stories start to finish, every character, slow and wrong reading, silence, noise, retry, skip, denied mic, lost network, exhausted cap. Desktop and 390x844 screenshots. Done = two full passes in a row, a fresh first-time-judge reviewer finds nothing important, README, demo video script and draft social posts exist. Then stop looping and write HANDOFF.md (live link, credits spent, tests, decisions, weaknesses, what only the owner can do).
+- A stranger can understand and finish one scene in about 90 seconds.
+- Credits: hard cap 400 for build and test, aim about 300. Log every paid call here; cache so nothing is paid twice. Rest is for judges: cap per visitor and per day, key server-side.
+- Social posts tag @SarvamAI and @SarvamForDevs with #SarvamYearEndHackathon. The owner posts them on X and will share links; submit those links to the leaderboard form.
+- Never commit the key or voice recordings. Unattended: never stop to ask; decide, record, move on.
+
+## Setup facts
+
+- Repo: https://github.com/sidkhuntia/take-a-part (public). Remote uses SSH host alias `personal`. Commits are signed and use the GitHub noreply address (repo-local config).
+- Live: https://takeapart.sidkhuntia.in (Worker `take-a-part`, custom domain). `pnpm exec wrangler` is logged in.
+- Sarvam key: `~/.config/take-a-part/sarvam.env` (chmod 600, never print it). Indus account balance at start: 1100 credits.
+- Recorder: `node tools/record/server.mjs` on 127.0.0.1:8787; audio and manifest in `~/.config/take-a-part/fixtures/`.
+- `caffeinate -dims` started detached (Mac mini, on AC).
+- Daily passes scheduled into this thread for Dec 26-29 at 11:00 IST.
+- Owner answers: keep takeapart.sidkhuntia.in; already registered on Luma; wants social post copy to publish themselves.
+
+## Sources
+
+`uv run tools/fetch_sources.py` writes `sources/`. Hindi uses the "प्रेमचंद की सर्वश्रेष्ठ कहानियां" edition (all 18 pages validated); the "मानसरोवर १" edition was rejected for OCR errors.
+
+## Credit log (estimates; 1 credit = Re 1)
+
+Prices: Bulbul v4 Flash Rs 2/1k chars; STT Rs 0.49/min; transliterate and translate Rs 2/1k chars; sarvam-105b Rs 10/1M in, Rs 25/1M out.
+
+| When | What | Est. credits |
+| --- | --- | --- |
+| Dec 25 setup | 1 transliterate test call | 0.01 |
+
+## Status
+
+- [x] Setup: key, access, deploy test, sources, recorder
+- [ ] Owner recordings (61 takes)
+- [ ] STT measurement and acceptance rule
+- [ ] Casting and verbatim verification
+- [ ] Audio and word data generation
+- [ ] App, Worker, caps
+- [ ] Tests, two clean passes, judge review
+- [ ] README, demo script, social posts, HANDOFF

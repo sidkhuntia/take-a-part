@@ -1,0 +1,24 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator. Characters get only direct speech (and first-person thought spoken as such).",
+  "speakers": {
+    "rebati": "24-29,52,55,65,82,84,287-288",
+    "shyambandhu": "48-49,79-80,86,107,111,128",
+    "grandmother": "70-72,76-77,93,109,201,220,224,227,233,246,262,264,273,299,302,307",
+    "basu": "62,197",
+    "mother": "68",
+    "hari": "259,266"
+  },
+  "split": {
+    "74": [["ବସି –", "ଦେ’"], ["narrator", "grandmother", "narrator"]],
+    "104": [["–"], ["narrator", "shyambandhu"]],
+    "105": [["–"], ["narrator", "grandmother"]],
+    "106": [["–"], ["narrator", "shyambandhu"]],
+    "108": [["–"], ["narrator", "grandmother"]],
+    "110": [["–"], ["narrator", "shyambandhu"]],
+    "196": [["ଜେଜୀମା’,", "ଡାକେ)"], ["basu", "narrator", "basu"]],
+    "215": [["–"], ["narrator", "villager"]],
+    "216": [["–"], ["narrator", "villager"]],
+    "217": [["–"], ["narrator", "villager"]]
+  },
+  "breaks": []
+}

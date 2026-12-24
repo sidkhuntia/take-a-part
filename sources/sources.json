@@ -5,10 +5,16 @@
     "page": "प्रेमचंद की सर्वश्रेष्ठ कहानियां/ईदगाह",
     "author": "Premchand (1880-1936)",
     "note": "All 18 transcribed scan pages are marked validated on Wikisource.",
+    "fixes": [
+      [
+        "गर्व और\n२ आत्मानन्द",
+        "गर्व और आत्मानन्द"
+      ]
+    ],
     "url": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%AE%E0%A4%9A%E0%A4%82%E0%A4%A6_%E0%A4%95%E0%A5%80_%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B7%E0%A5%8D%E0%A4%A0_%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%82/%E0%A4%88%E0%A4%A6%E0%A4%97%E0%A4%BE%E0%A4%B9",
     "revision": 388240,
     "retrieved": "2026-12-25",
-    "sha256": "0450c722ac48bdbd96c2444c09e363b6f0d2a4c5bf045a80d29fa741f84b0960",
+    "sha256": "dc396079cff6a4a73922242cb84a9784e647e5ea5d0ad48af3208202a356c61e",
     "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
   },
   "rebati": {

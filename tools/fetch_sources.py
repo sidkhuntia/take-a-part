@@ -19,6 +19,9 @@ STORIES = {
         "page": "प्रेमचंद की सर्वश्रेष्ठ कहानियां/ईदगाह",
         "author": "Premchand (1880-1936)",
         "note": "All 18 transcribed scan pages are marked validated on Wikisource.",
+        # A printer's signature mark ("२", a sheet number at the foot of a scan page) leaked into the
+        # transcription and splits one sentence in two. It is not part of the story.
+        "fixes": [["गर्व और\n२ आत्मानन्द", "गर्व और आत्मानन्द"]],
     },
     "rebati": {
         "lang": "or", "site": "or.wikisource.org",
@@ -49,6 +52,10 @@ for sid, s in STORIES.items():
     # U+2060 and U+FEFF are invisible typesetting marks left over from the scans.
     text = unicodedata.normalize("NFC", "\n".join(paras) + "\n")
     text = text.replace("\u2060", "").replace("\ufeff", "")
+    for wrong, right in s.get("fixes", []):
+        wrong, right = unicodedata.normalize("NFC", wrong), unicodedata.normalize("NFC", right)
+        assert text.count(wrong) == 1, f"{sid}: fix no longer applies: {wrong!r}"
+        text = text.replace(wrong, right)
     (OUT / f"{sid}.txt").write_text(text, encoding="utf-8")
     meta[sid] = {
         **s,
