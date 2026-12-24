@@ -1,0 +1,573 @@
+import { tokens, bare, judge, ACCEPT } from './follow.js';
+import { unlockAudio, askForMic, openTurn } from './mic.js';
+import { take, wav, joinClips } from './wav.js';
+
+const app = document.querySelector('#app');
+const sheet = document.querySelector('#word');
+const STORIES = ['idgah', 'rebati'];
+const DEFAULT_PART = { idgah: 'hamid', rebati: 'shyambandhu' };
+const CODE = { Hindi: { listen: 'hi', tag: 'hi' }, Odia: { listen: 'od', tag: 'or' } };
+const COLOURS = ['#9a3412', '#0f6b52', '#7a2e86', '#8a1c4a', '#1d5a8f', '#6e5300', '#4a5a12'];
+
+const stories = {};
+const choice = { story: 'idgah', scene: null, as: null };
+let S = null; // the scene being performed
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lineWords = (text) => tokens(text).map(bare).filter(Boolean);
+
+/* ---------- loading ---------- */
+
+async function json(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} ${r.status}`);
+  return r.json();
+}
+async function load(id) {
+  if (stories[id]) return stories[id];
+  const [story, extra] = await Promise.all([json(`/data/${id}.json`), json(`/data/${id}.words.json`).catch(() => null)]);
+  story.lines = story.lines.filter((l) => l.speaker !== 'break');
+  stories[id] = { ...story, words: extra?.words || {}, english: extra?.lines || {} };
+  return stories[id];
+}
+
+/* ---------- playback ---------- */
+
+const player = new Audio();
+const wordPlayer = new Audio();
+const clips = new Map(); // url -> blob url, filled ahead of time so a lost network doesn't stop the play
+let settle = null;
+
+function stopPlayer() {
+  settle?.('stopped');
+  settle = null;
+  player.pause();
+}
+function play(url) {
+  stopPlayer();
+  return new Promise((resolve) => {
+    settle = resolve;
+    const end = (how) => { if (settle === resolve) { settle = null; resolve(how); } };
+    player.onended = () => end('ended');
+    player.onerror = () => end('error');
+    player.src = clips.get(url) || url;
+    player.play().catch((e) => { if (e.name === 'NotAllowedError') end('blocked'); else if (e.name !== 'AbortError') end('error'); });
+  });
+}
+function unlockPlayers() {
+  const silence = URL.createObjectURL(wav(new Int16Array(400), 16000));
+  for (const p of [player, wordPlayer]) {
+    p.src = silence;
+    p.play().catch(() => {});
+  }
+}
+const clipUrl = (line) => `/audio/l/${line.audio}`;
+async function preload(lines) {
+  const queue = lines.map(clipUrl).filter((u) => !clips.has(u));
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (queue.length) {
+      const url = queue.shift();
+      try {
+        const r = await fetch(url);
+        if (r.ok) clips.set(url, URL.createObjectURL(await r.blob()));
+      } catch { /* the player will try the address itself */ }
+    }
+  }));
+}
+
+/* ---------- home ---------- */
+
+function partsIn(story, sceneId) {
+  const count = new Map();
+  for (const l of story.lines) if (l.scene === sceneId && l.speaker !== 'narrator') count.set(l.speaker, (count.get(l.speaker) || 0) + 1);
+  return count;
+}
+function settleChoice(story) {
+  const playable = story.scenes.filter((s) => partsIn(story, s.id).size);
+  if (!playable.some((s) => s.id === choice.scene)) choice.scene = story.featured;
+  const parts = partsIn(story, choice.scene);
+  if (!parts.has(choice.as)) choice.as = parts.has(DEFAULT_PART[story.id]) ? DEFAULT_PART[story.id] : [...parts].sort((a, b) => b[1] - a[1])[0][0];
+  return { playable, parts };
+}
+function remember() {
+  history.replaceState(history.state, '', `?${new URLSearchParams({ story: choice.story, scene: choice.scene, as: choice.as })}`);
+}
+
+async function home(focus) {
+  let story;
+  try {
+    story = await load(choice.story);
+    await Promise.all(STORIES.map(load));
+  } catch {
+    app.innerHTML = `<div class="home"><p class="notice">The story didn't load. Check your connection.</p><button class="primary" data-act="reload">Try again</button></div>`;
+    return;
+  }
+  if (S) return;
+  const { playable, parts } = settleChoice(story);
+  const scene = story.scenes.find((s) => s.id === choice.scene);
+  const tag = CODE[story.language].tag;
+  document.title = 'Take a Part: you speak it, now read it';
+  app.innerHTML = `
+  <div class="home">
+    <header class="brand">
+      <h1>Take a Part</h1>
+      <p>You speak it. <mark>Now read it.</mark></p>
+    </header>
+    <div class="stories" role="group" aria-label="Story">
+      ${STORIES.map((id) => `<button data-story="${id}" aria-pressed="${id === story.id}">
+        <strong lang="${CODE[stories[id].language].tag}">${esc(stories[id].native)}</strong>
+        <span>${esc(stories[id].title)}, in ${esc(stories[id].language)}</span></button>`).join('')}
+    </div>
+    <div class="field">
+      <label for="scene">Scene from ${esc(story.author)}'s “${esc(story.title)}”</label>
+      <select id="scene">${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>
+      <p class="blurb">${esc(scene.blurb)}</p>
+    </div>
+    <div class="field">
+      <h2 id="parts-label">Your part</h2>
+      <div class="parts" role="radiogroup" aria-labelledby="parts-label">
+        ${[...parts].map(([key, n]) => `<button class="part" role="radio" aria-checked="${key === choice.as}" data-part="${key}">
+          <span><b lang="${tag}">${esc(story.cast[key].native || '')}</b> ${esc(story.cast[key].name)}</span><small>${n} ${n === 1 ? 'line' : 'lines'}</small></button>`).join('')}
+      </div>
+    </div>
+    <div class="start">
+      <button class="primary" data-act="start">Start the scene</button>
+      <p>AI voices read the other parts and wait for yours.</p>
+    </div>
+    <details>
+      <summary>Your voice, and where the stories come from</summary>
+      <p>While it is your turn, your voice goes to Sarvam AI's speech-to-text so the page can follow your reading. Nobody is graded. The recording for the replay stays in this tab and is gone when you close it.</p>
+      <p>Story text is verbatim from Wikisource: <a href="https://hi.wikisource.org/wiki/प्रेमचंद_की_सर्वश्रेष्ठ_कहानियां/ईदगाह" target="_blank" rel="noopener">ईदगाह</a> and <a href="https://or.wikisource.org/wiki/ଗଳ୍ପସ୍ଵଳ୍ପ/ରେବତୀ" target="_blank" rel="noopener">ରେବତୀ</a> (public domain works; transcriptions CC BY-SA 4.0).</p>
+      <p>Voices, listening and word meanings are by Sarvam. Meanings are machine-written and can be wrong. <a href="https://github.com/sidkhuntia/take-a-part" target="_blank" rel="noopener">Code on GitHub</a>.</p>
+    </details>
+  </div>`;
+  remember();
+  if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
+}
+
+/* ---------- the scene ---------- */
+
+function lineHtml(line, prev) {
+  const mine = line.speaker === S.me;
+  const cast = S.story.cast[line.speaker];
+  let at = 0, html = '', word = 0;
+  for (const token of tokens(line.text)) {
+    const start = line.text.indexOf(token, at);
+    html += esc(line.text.slice(at, start));
+    at = start + token.length;
+    const core = bare(token);
+    if (!core) { html += esc(token); continue; }
+    // the file is normalised the same way as the word list, so the word is found inside its token
+    const from = token.indexOf(core);
+    const shown = from < 0 ? token : core;
+    html += `${esc(token.slice(0, Math.max(from, 0)))}<span class="w" role="button" tabindex="0" data-i="${word++}">${esc(shown)}</span>${from < 0 ? '' : esc(token.slice(from + core.length))}`;
+  }
+  html += esc(line.text.slice(at));
+  const who = prev?.speaker === line.speaker ? '' : `<span class="who" ${mine || line.speaker === 'narrator' ? '' : `style="color:${S.colours[line.speaker]}"`}>${esc(cast.name)}${mine ? ' (you)' : ''}</span>`;
+  return `<li class="line${mine ? ' mine' : ''}${line.speaker === 'narrator' ? ' narration' : ''}" data-n="${line.n}">${who}<p class="text" lang="${S.tag}">${html}</p></li>`;
+}
+
+async function start() {
+  unlockAudio();
+  unlockPlayers();
+  const story = stories[choice.story];
+  const scene = story.scenes.find((s) => s.id === choice.scene);
+  const lines = story.lines.filter((l) => l.scene === scene.id);
+  const colours = {};
+  Object.keys(story.cast).filter((k) => k !== 'narrator').forEach((k, i) => { colours[k] = COLOURS[i % COLOURS.length]; });
+  const { listen, tag } = CODE[story.language];
+  S = { story, scene, lines, me: choice.as, colours, listen, tag, i: 0, run: 0, mode: 'opening', takes: new Map(), replay: false, session: null, micOk: true };
+  const mine = S;
+  history.pushState({ stage: true }, '');
+  document.title = `${story.title}: ${scene.title}`;
+  app.innerHTML = `
+    <header class="bar">
+      <button class="quiet" data-act="leave" aria-label="Back to the stories">Back</button>
+      <div><h1>${esc(scene.title)}</h1><p>${esc(story.title)}. Tap any word for help.</p></div>
+      <span class="count"></span>
+      <i class="progress"></i>
+    </header>
+    <p class="notice" role="status" hidden></p>
+    <ol class="script">${lines.map((l, i) => lineHtml(l, lines[i - 1])).join('')}</ol>
+    <div class="dock"><div></div></div>`;
+  scrollTo(0, 0);
+  dock('<p class="status">Allow the microphone so the story can hear your lines.</p>');
+  preload(lines);
+  navigator.wakeLock?.request('screen').then((l) => { if (S === mine) mine.lock = l; else l.release(); }).catch(() => {});
+  mine.micOk = await askForMic();
+  if (S !== mine) return;
+  if (!mine.micOk) notice('The microphone is off, so the story can’t follow you. You can still read your lines and listen to the cast.');
+  go(0);
+}
+
+function leave() {
+  if (!S) return;
+  S.run++;
+  clearInterval(S.timer);
+  S.session?.cancel();
+  stopPlayer();
+  S.lock?.release().catch(() => {});
+  for (const t of S.takes.values()) URL.revokeObjectURL(t.url);
+  if (sheet.open) sheet.close();
+  S = null;
+  home();
+}
+
+function notice(text) {
+  const el = app.querySelector('.notice');
+  if (!el) return;
+  el.textContent = text || '';
+  el.hidden = !text;
+}
+function dock(html, focus) {
+  const el = app.querySelector('.dock > div');
+  if (!el) return;
+  const had = el.contains(document.activeElement);
+  el.innerHTML = html;
+  if (focus && had) el.querySelector('.primary')?.focus({ preventScroll: true });
+}
+const buttons = (...list) => `<div class="row">${list.map(([act, label, primary]) => `<button data-act="${act}"${primary ? ' class="primary"' : ''}>${label}</button>`).join('')}</div>`;
+const lineEl = (line) => app.querySelector(`.line[data-n="${line.n}"]`);
+
+function show(i) {
+  app.querySelectorAll('.line').forEach((el, k) => {
+    el.classList.toggle('now', k === i);
+    el.classList.toggle('done', k < i);
+  });
+  app.querySelector('.count').textContent = `${Math.min(i + 1, S.lines.length)} of ${S.lines.length}`;
+  app.querySelector('.progress').style.transform = `scaleX(${i / S.lines.length})`;
+  const el = app.querySelectorAll('.line')[i];
+  el?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
+}
+
+/** Perform line i: the cast reads it, or it waits for you. */
+function go(i) {
+  if (!S) return;
+  clearInterval(S.timer);
+  S.session?.cancel();
+  S.session = null;
+  stopPlayer();
+  S.i = i;
+  S.run++;
+  if (i >= S.lines.length) return finish();
+  show(i);
+  const line = S.lines[i];
+  if (line.speaker === S.me && !S.replay) turn();
+  else speak();
+}
+
+function playingDock() {
+  const line = S.lines[S.i];
+  const who = S.story.cast[line.speaker].name;
+  const own = S.replay && S.takes.has(line.n);
+  const say = S.mode === 'paused' ? 'Paused' : own ? '<strong>You</strong> are reading' : `${esc(who)} ${line.speaker === 'villager' ? 'are' : 'is'} reading`;
+  dock(`<p class="status" role="status">${say}</p>${buttons(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true);
+}
+
+async function speak() {
+  const run = S.run;
+  const line = S.lines[S.i];
+  S.mode = 'playing';
+  playingDock();
+  const how = await play((S.replay && S.takes.get(line.n)?.url) || clipUrl(line));
+  if (!S || run !== S.run) return;
+  if (how === 'blocked') { S.mode = 'paused'; S.blocked = true; return playingDock(); }
+  if (how === 'error') {
+    notice('A line couldn’t be played. Check your connection; the story carries on in text.');
+    await wait(Math.max(2, line.dur) * 1000);
+  } else if (how === 'ended') await wait(220);
+  else return;
+  // a pause pressed during the gap between lines holds the story here
+  if (S && run === S.run && S.mode === 'playing') go(S.i + 1);
+}
+
+/* ---------- your turn ---------- */
+
+const LIVE_OFF = {
+  cap_visitor: 'You’ve used today’s live listening. Keep reading and tap Done after each line; your voice still goes into the play.',
+  cap_day: 'Live listening has reached its limit for today. Keep reading and tap Done after each line; your voice still goes into the play.',
+  busy: 'Live listening is busy. Keep reading and tap Done when you finish the line.',
+  offline: 'You’re offline. Keep reading and tap Done; your voice still goes into the play.',
+  unavailable: 'Live listening isn’t reachable just now. Keep reading and tap Done when you finish the line.',
+};
+
+function turnDock(status) {
+  dock(`<p class="status" role="status">${status}</p>
+    <div class="meter" aria-hidden="true"><i></i></div>
+    ${buttons(['hear', 'Hear it'], ['again', 'Restart'], ['skip', 'Skip'], ['done', 'Done', true])}`, true);
+}
+
+function micOff() {
+  S.mode = 'micoff';
+  dock(`<p class="status" role="status"><strong>Your line.</strong> The microphone is off.</p>
+    ${buttons(['mic', 'Turn it on'], ['hear', 'Hear it'], ['skip', 'Go on', true])}`, true);
+}
+
+function mark(heard) {
+  const el = lineEl(S.lines[S.i]);
+  el?.querySelectorAll('.w').forEach((w, k) => w.classList.toggle('heard', !!heard[k]));
+}
+
+async function turn() {
+  const run = S.run;
+  const line = S.lines[S.i];
+  const want = lineWords(line.text);
+  if (!S.micOk) return micOff();
+  S.mode = 'opening';
+  mark([]);
+  turnDock('<strong>Your turn.</strong> Getting the microphone…');
+  const t = { want, heard: new Array(want.length).fill(false), text: '', live: true, started: performance.now(), changed: performance.now(), voice: performance.now(), voiced: 0, floor: 1 };
+  let session;
+  try {
+    session = await openTurn(S.listen, {
+      onText(text) {
+        if (!S || run !== S.run || !text) return;
+        if (text !== t.text) t.changed = performance.now();
+        t.text = text;
+        judge(want, text).hit.forEach((h, k) => { t.heard[k] ||= h; });
+        mark(t.heard);
+        if (S.mode === 'listening') app.querySelector('.status').textContent = 'Listening. Take your time.';
+      },
+      onLevel(rms) {
+        if (!S || run !== S.run) return;
+        t.floor = Math.min(t.floor * 1.03 + 0.0002, rms);
+        if (rms > Math.max(0.014, t.floor * 3)) { t.voice = performance.now(); t.voiced += 100; }
+        const bar = app.querySelector('.meter i');
+        if (bar) bar.style.transform = `scaleX(${Math.min(1, rms * 9)})`;
+      },
+      onLive(live, reason) {
+        if (!S || run !== S.run) return;
+        t.live = live;
+        notice(live ? '' : LIVE_OFF[reason] || LIVE_OFF.unavailable);
+      },
+    });
+  } catch {
+    if (!S || run !== S.run) return;
+    S.micOk = false;
+    notice('The microphone is off, so the story can’t follow you. You can still read your lines and listen to the cast.');
+    return micOff();
+  }
+  if (!S || run !== S.run) return session.cancel();
+  S.session = session;
+  S.turn = t;
+  S.mode = 'listening';
+  t.started = t.changed = t.voice = performance.now();
+  turnDock(t.text ? 'Listening. Take your time.' : '<strong>Your turn.</strong> Read it aloud.');
+  S.timer = setInterval(() => { if (ready(t)) endTurn(false); }, 150);
+}
+
+/** Has the reader finished? Slow readers pause a lot, so the less we've heard the longer we wait. */
+function ready(t) {
+  const now = performance.now();
+  const age = now - t.started, quiet = now - t.voice, still = now - t.changed;
+  if (age > 40000) return true;
+  if (!t.text && t.voiced < 500) return age > 14000;
+  if (!t.live) return t.voiced >= 500 && quiet > 4000;
+  if (!t.text) return age > 20000;
+  const n = t.want.length, count = t.heard.filter(Boolean).length, share = count / n;
+  const enough = n <= 2 ? count >= 1 : share >= ACCEPT;
+  const last = t.heard[n - 1];
+  if (last && share >= 0.8) return (still > 900 && quiet > 600) || still > 2200;
+  if (enough && t.heard.slice(-2).some(Boolean)) return (still > 2500 && quiet > 2000) || still > 5000;
+  if (enough) return (still > 4500 && quiet > 3500) || still > 9000;
+  return (still > 7000 && quiet > 6000) || still > 14000;
+}
+
+async function endTurn(pressed) {
+  if (!S || S.mode !== 'listening') return;
+  clearInterval(S.timer);
+  const run = S.run, t = S.turn, line = S.lines[S.i], session = S.session;
+  S.mode = 'checking';
+  turnDock('One moment…');
+  const { chunks, text } = await session.finish();
+  if (!S || run !== S.run) return;
+  S.session = null;
+  if (text) {
+    judge(t.want, text).hit.forEach((h, k) => { t.heard[k] ||= h; });
+    mark(t.heard);
+  }
+  const reading = take(chunks);
+  if (!reading) {
+    S.mode = 'unsure';
+    return dock(`<p class="status" role="status">I didn’t hear anything.</p>${buttons(['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Try again', true])}`, true);
+  }
+  const n = t.want.length, count = t.heard.filter(Boolean).length;
+  const enough = n <= 2 ? count >= 1 : count / n >= ACCEPT;
+  S.pending = reading;
+  // pressing Done is the reader's call; without live listening there is nothing to check against
+  if (pressed || !t.live || enough) return accept();
+  S.mode = 'unsure';
+  dock(`<p class="status" role="status">${count ? 'I caught the marked words.' : 'I couldn’t make out the line.'} Another go?</p>${buttons(['keep', 'Keep it'], ['skip', 'Skip'], ['again', 'Read again', true])}`, true);
+}
+
+async function accept() {
+  const run = S.run, line = S.lines[S.i];
+  const old = S.takes.get(line.n);
+  if (old) URL.revokeObjectURL(old.url);
+  S.takes.set(line.n, S.pending);
+  S.mode = 'accepted';
+  dock('<p class="status" role="status"><strong>Got it.</strong></p>');
+  await wait(700);
+  if (S && run === S.run && S.mode === 'accepted') go(S.i + 1);
+}
+
+/* ---------- end of scene and radio play ---------- */
+
+function finish() {
+  S.mode = 'finished';
+  app.querySelectorAll('.line').forEach((el) => { el.classList.remove('now', 'done'); });
+  app.querySelector('.progress').style.transform = 'scaleX(1)';
+  const n = S.takes.size;
+  const voice = n ? `with your ${n === 1 ? 'line' : `${n} lines`} in it` : 'all in AI voices';
+  const played = S.replay;
+  dock(`<p class="status" role="status">${played ? '<strong>The end.</strong>' : `<strong>Scene done.</strong> Now hear it ${voice}.`}</p>
+    ${buttons(['leave', 'New part'], ...(played ? [['save', 'Save audio']] : []), ['replay', played ? 'Play again' : 'Play the radio play', true])}`, true);
+}
+
+function replay() {
+  unlockAudio();
+  S.replay = true;
+  go(0);
+}
+
+async function save(button) {
+  button.disabled = true;
+  button.textContent = 'Preparing…';
+  try {
+    const blob = await joinClips(S.lines.map((l) => S.takes.get(l.n)?.url || clips.get(clipUrl(l)) || clipUrl(l)));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `take-a-part-${S.story.id}-${S.scene.id}.wav`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    button.textContent = 'Saved';
+  } catch {
+    notice('The audio couldn’t be put together. Check your connection and try again.');
+    button.textContent = 'Save audio';
+  }
+  button.disabled = false;
+}
+
+/* ---------- word help ---------- */
+
+async function openWord(el) {
+  const line = S.lines.find((l) => l.n === +el.closest('.line').dataset.n);
+  const i = +el.dataset.i;
+  const word = lineWords(line.text)[i];
+  const info = S.story.words[word] || {};
+  const english = S.story.english[line.n] || {};
+
+  // hold the story while the word is open
+  let resume = null;
+  if (S.mode === 'playing') { S.mode = 'paused'; player.pause(); resume = 'play'; playingDock(); }
+  else if (['opening', 'listening', 'checking'].includes(S.mode)) { clearInterval(S.timer); S.run++; S.session?.cancel(); S.session = null; resume = 'turn'; }
+  else if (S.mode === 'accepted') { S.run++; resume = 'next'; }
+  S.resume = resume;
+
+  sheet.innerHTML = `<div class="sheet">
+    <p class="word" id="word-text" lang="${S.tag}">${esc(word)}</p>
+    ${english.r?.[i] ? `<p class="roman">${esc(english.r[i])}</p>` : ''}
+    <p class="meaning">${english.m?.[i] ? esc(english.m[i]) : 'No meaning stored for this word.'}</p>
+    ${english.t ? `<p class="context"><b>This line in English</b>${esc(english.t)}</p>` : ''}
+    <p class="notice" role="status" hidden></p>
+    <div class="row">${info.a ? '<button data-sheet="play">Play word</button>' : ''}<button class="primary" data-sheet="close">Back to the story</button></div>
+  </div>`;
+  sheet.dataset.audio = info.a ? `/audio/w/${info.a}` : '';
+  sheet.showModal();
+  playWord();
+}
+
+function playWord() {
+  const url = sheet.dataset.audio;
+  if (!url) return;
+  const failed = () => {
+    const el = sheet.querySelector('.notice');
+    if (el) { el.textContent = 'The sound didn’t load. Check your connection.'; el.hidden = false; }
+  };
+  wordPlayer.onerror = failed;
+  wordPlayer.src = url;
+  wordPlayer.play().catch((e) => { if (e.name !== 'AbortError') failed(); });
+}
+
+sheet.addEventListener('click', (e) => {
+  if (e.target === sheet || e.target.closest('[data-sheet="close"]')) sheet.close();
+  else if (e.target.closest('[data-sheet="play"]')) playWord();
+});
+sheet.addEventListener('close', () => {
+  wordPlayer.pause();
+  if (!S) return;
+  const resume = S.resume;
+  S.resume = null;
+  if (resume === 'play') { S.mode = 'playing'; playingDock(); if (settle) player.play().catch(() => {}); else go(S.i); }
+  else if (resume === 'turn') turn();
+  else if (resume === 'next') go(S.i + 1);
+});
+
+/* ---------- input ---------- */
+
+const actions = {
+  start,
+  reload: () => location.reload(),
+  leave: () => history.back(),
+  pause() { S.mode = 'paused'; player.pause(); playingDock(); },
+  resume() {
+    S.mode = 'playing';
+    // between lines (or after the browser refused to play) there is nothing to resume: read the line again
+    if (!settle || S.blocked) { S.blocked = false; return go(S.i); }
+    playingDock();
+    player.play().catch(() => {});
+  },
+  next: () => go(S.i + 1),
+  back: () => go(Math.max(0, S.i - 1)),
+  again: () => go(S.i),
+  skip: () => go(S.i + 1),
+  done: () => endTurn(true),
+  keep: () => accept(),
+  async hear() {
+    clearInterval(S.timer);
+    S.session?.cancel();
+    S.session = null;
+    const run = ++S.run;
+    S.mode = 'hearing';
+    mark([]);
+    dock(`<p class="status" role="status">Listen, then read it yourself.</p>${buttons(['again', 'My turn now', true], ['skip', 'Skip'])}`, true);
+    await play(clipUrl(S.lines[S.i]));
+    if (S && run === S.run) go(S.i);
+  },
+  async mic() {
+    S.micOk = await askForMic();
+    if (!S) return;
+    if (S.micOk) { notice(''); go(S.i); }
+    else notice('The browser is still blocking the microphone. Allow it in the address bar or site settings, then try again.');
+  },
+  replay,
+  save: (b) => save(b),
+};
+
+app.addEventListener('click', (e) => {
+  const word = e.target.closest('.w');
+  if (word && S) return openWord(word);
+  const story = e.target.closest('[data-story]');
+  if (story) { choice.story = story.dataset.story; choice.scene = choice.as = null; return home(`[data-story="${choice.story}"]`); }
+  const part = e.target.closest('[data-part]');
+  if (part) { choice.as = part.dataset.part; return home(`[data-part="${choice.as}"]`); }
+  const act = e.target.closest('[data-act]');
+  if (act && !act.disabled) actions[act.dataset.act]?.(act);
+});
+app.addEventListener('change', (e) => {
+  if (e.target.id !== 'scene') return;
+  choice.scene = e.target.value;
+  home('#scene');
+});
+app.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('w')) { e.preventDefault(); openWord(e.target); }
+});
+addEventListener('popstate', leave);
+
+const params = new URLSearchParams(location.search);
+if (STORIES.includes(params.get('story'))) choice.story = params.get('story');
+choice.scene = params.get('scene');
+choice.as = params.get('as');
+home();

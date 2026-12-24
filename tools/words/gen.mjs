@@ -52,7 +52,21 @@ Reply with JSON only: {"lines":[{"n":1,"t":"...","m":["..."]}]}`;
   for (const l of failed) {
     let left = [l];
     for (let t = 1; t <= 3 && left.length; t++) left = await request(left, t);
-    if (left.length) console.log(id, 'no meanings for line', l.n);
+    if (left.length) await inHalves(l);
+  }
+  // A very long line sometimes comes back with the wrong word count: ask for it in two halves.
+  async function inHalves(l) {
+    const mid = Math.ceil(l.words.length / 2);
+    const halves = [l.words.slice(0, mid), l.words.slice(mid)].map((words) => ({ n: l.n, text: words.join(' '), words }));
+    const got = [];
+    for (const h of halves) {
+      delete out[l.n];
+      let left = [h];
+      for (let t = 0; t <= 2 && left.length; t++) left = await request(left, t + 10);
+      if (left.length) return console.log(id, 'no meanings for line', l.n);
+      got.push(out[l.n]);
+    }
+    out[l.n] = { t: `${got[0].t} ${got[1].t}`, m: [...got[0].m, ...got[1].m] };
   }
   return out;
 }
@@ -60,19 +74,14 @@ Reply with JSON only: {"lines":[{"n":1,"t":"...","m":["..."]}]}`;
 // The transliteration API is accurate with a whole line for context but mangles some lone words
 // (दिल came back as "Theil"), so Hindi is sent line by line and aligned word for word.
 const latinWords = (s) => tokens(s).map(bare).filter(Boolean).map((w) => w.toLowerCase());
-async function romanizeLine(l) {
-  for (const input of [l.text, l.words.join(' ')]) {
-    const out = latinWords(await transliterate(input, 'hi-IN'));
-    if (out.length === l.words.length) return out;
-  }
-  const out = [];
-  for (let i = 0; i < l.words.length; i += 3) {
-    const part = l.words.slice(i, i + 3);
-    const got = latinWords(await transliterate(part.join(' '), 'hi-IN'));
-    out.push(...(got.length === part.length ? got : part.map(() => '')));
-  }
-  return out;
+async function romanizeWords(words, input = words.join(' ')) {
+  const out = latinWords(await transliterate(input, 'hi-IN'));
+  if (out.length === words.length) return out;
+  if (words.length === 1) return [out.join(' ')];
+  const mid = Math.ceil(words.length / 2);
+  return [...await romanizeWords(words.slice(0, mid)), ...await romanizeWords(words.slice(mid))];
 }
+const romanizeLine = (l) => romanizeWords(l.words, l.text);
 
 // Hand corrections where the model got a line wrong (our English, never story text).
 function applyOverrides(data, id, lines) {

@@ -4,7 +4,15 @@
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "devDependencies": {
+    "@fontsource-variable/anek-devanagari": "^5.3.1",
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource-variable/anek-odia": "^5.3.1",
     "playwright": "^1.66.1",
     "wrangler": "^4.177.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "node tools/cast/verify.mjs && wrangler deploy",
+    "test": "node tools/test/run.mjs"
   }
 }

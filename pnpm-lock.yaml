@@ -185,6 +185,15 @@ importers:
 
   .:
     devDependencies:
+      '@fontsource-variable/anek-devanagari':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/anek-latin':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/anek-odia':
+        specifier: ^5.3.1
+        version: 5.3.1
       playwright:
         specifier: ^1.66.1
         version: 1.66.1
@@ -411,6 +420,15 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/anek-devanagari@5.3.1':
+    resolution: {integrity: sha512-TAYw8B7lqxYo58dq+ZXhyeq5m4v9f8afSSsjDdpyItmzZ2nKqcAOQHY2FlZ+Mm2zPgWVtBY8mjO3CznsYE99nA==}
+
+  '@fontsource-variable/anek-latin@5.3.1':
+    resolution: {integrity: sha512-lDmFd9E4p4hd9d7gB/2MTGTHrXElLiT/uJQ/tVaBCGjA7A95l00i3DusqIStikvd+f7+J3cvwIMEwa1JXT51Yw==}
+
+  '@fontsource-variable/anek-odia@5.3.1':
+    resolution: {integrity: sha512-i5yIYTvZMhrdP2IRxgTRAWNRIKzrs57Qu5FD0w/rtLRkFNpUGGzPym7SmcTSsC2kGkISTSMVKQyzMb6crEcUQw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -855,6 +873,12 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/anek-devanagari@5.3.1': {}
+
+  '@fontsource-variable/anek-latin@5.3.1': {}
+
+  '@fontsource-variable/anek-odia@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 
