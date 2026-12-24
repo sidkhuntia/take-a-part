@@ -1,0 +1,22 @@
+# Product feedback draft
+
+For the hackathon's product feedback form. Check it, change anything that isn't how you'd say it, and submit.
+
+**Products used:** Bulbul v4 Flash (TTS), Saaras v4 (realtime speech to text), sarvam-105b-conversations (chat), Transliteration.
+
+**What worked well**
+
+- Realtime speech to text in Hindi and Odia: partial words arrive about every 300 ms and the final transcript about 150 ms after the end of speech. That is fast enough to highlight words as someone reads.
+- Bulbul v4 Flash is cheap and clear enough to voice two whole short stories with a cast of characters.
+- One API key and consistent language codes made the pipeline quick to build.
+
+**What should be better**
+
+1. Keyterms can create words from silence or noise. With the line's words as keyterms, 2 of 3 silent Odia recordings came back with enough of the line to pass. Without keyterms, 0 of 12 did.
+2. Silence sometimes returns a short word (हाँ) instead of an empty transcript.
+3. Odia is `od-IN` for TTS, REST STT and transliteration but `or-IN` for realtime STT. One code everywhere (or accepting both) would avoid a confusing failure.
+4. Transliteration is unreliable on single words: दिल returned "Theil", Odia ମାଇକିନିଆ returned "Mycenae", କ’ଣ returned "K'n". Whole Hindi lines work well.
+5. Translation of literary Hindi and Odia (mayura, sarvam-translate) often changed the meaning; some outputs invented content. A chat model with story context did much better.
+6. `sarvam-105b` reasons by default and can use the entire `max_tokens` without returning an answer. A clearer default or warning would save credits.
+7. A word-level timestamp option on TTS would let apps highlight words as a voice reads them.
+8. A "do not correct what was said" mode for speech to text (or per-word confidence) would make reading-practice products possible. Today a skipped or wrong word is often filled in, especially in Odia (about half of our cases).

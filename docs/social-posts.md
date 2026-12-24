@@ -1,0 +1,21 @@
+# Social post drafts (for X)
+
+Two posts count on the leaderboard. Post them from your account, then submit each link with the "Send update" form on the hackathon page (or send the links to the agent thread). Attach the demo video, or a screenshot of a line lighting up.
+
+## Post 1: launch
+
+> I speak Hindi and Odia. I read both slowly.
+>
+> So I built Take a Part: a Premchand story, an AI cast, and one character is you. It waits at your line until you read it aloud.
+>
+> https://takeapart.sidkhuntia.in
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+## Post 2: a day or two later
+
+> Learned while building Take a Part: hint speech-to-text with the words you expect and it can "hear" them in silence. 2 of 3 silent Odia takes would have passed.
+>
+> So the app sends no hints and never marks you wrong.
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon

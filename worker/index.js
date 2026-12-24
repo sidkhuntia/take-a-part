@@ -30,12 +30,12 @@ export class Meter extends DurableObject {
   }
 
   /** Reserve time for one reading. The unused part is handed back by end(). */
-  begin(visitor, day, visitorSeconds, atOnce) {
+  begin(visitor, day, visitorSeconds, { atOnce, turns }) {
     this.sql.exec('DELETE FROM open WHERE until < ?', Date.now());
     const mine = this.one('SELECT seconds, turns FROM used WHERE day = ? AND visitor = ?', day, visitor) || { seconds: 0, turns: 0 };
     const today = this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used WHERE day = ?', day).s;
     const ever = this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used').s;
-    if (mine.seconds >= visitorSeconds || mine.turns >= LIMITS.visitorTurns) return { code: 'cap_visitor' };
+    if (mine.seconds >= visitorSeconds || mine.turns >= turns) return { code: 'cap_visitor' };
     if (today >= LIMITS.daySeconds || ever >= LIMITS.totalSeconds) return { code: 'cap_day' };
     if (this.one('SELECT COUNT(*) AS n FROM open WHERE visitor = ?', visitor).n >= atOnce) return { code: 'busy' };
     const seconds = Math.min(SESSION_SECONDS, visitorSeconds - mine.seconds, LIMITS.daySeconds - today);
@@ -97,7 +97,7 @@ async function listen(request, env, ctx, url) {
   const limit = Math.min(testing ? LIMITS.daySeconds : LIMITS.visitorSeconds, Number.isFinite(asked) ? Math.max(0, asked) : Infinity);
 
   const meter = env.METER.get(env.METER.idFromName('all'));
-  const grant = await meter.begin(visitor, istDay(), limit, testing ? 8 : LIMITS.atOnce);
+  const grant = await meter.begin(visitor, istDay(), limit, testing ? { atOnce: 8, turns: 5000 } : { atOnce: LIMITS.atOnce, turns: LIMITS.visitorTurns });
   if (grant.code) return refuse(grant.code);
 
   let bytes = 0, upstream = null, over = false, ending = false;

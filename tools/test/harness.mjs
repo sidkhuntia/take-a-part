@@ -17,7 +17,8 @@ function inPage({ speed, testKey, cap }) {
     if (!ctx) { ctx = new AudioContext(); dest = ctx.createMediaStreamDestination(); }
     ctx.resume();
   };
-  navigator.mediaDevices.getUserMedia = async () => {
+  // patched on the prototype: WebKit forgets properties set on the navigator.mediaDevices object
+  MediaDevices.prototype.getUserMedia = async () => {
     if (mic.deny) throw new DOMException('denied', 'NotAllowedError');
     ensure();
     mic.opened++;

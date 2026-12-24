@@ -317,6 +317,7 @@ async function turn() {
   if (!S.micOk) return micOff();
   S.mode = 'opening';
   mark([]);
+  notice(''); // a problem with the last reading shouldn't sit over this one
   turnDock('<strong>Your turn.</strong> Getting the microphone…');
   const t = { want, heard: new Array(want.length).fill(false), text: '', live: true, started: performance.now(), changed: performance.now(), voice: performance.now(), voiced: 0, floor: 1 };
   let session;

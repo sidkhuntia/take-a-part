@@ -8,7 +8,7 @@ import { tokens, bare } from '../../public/js/follow.js';
 
 const [what = 'all', filter = ''] = process.argv.slice(2);
 const STORIES = ['idgah', 'rebati'];
-const data = Object.fromEntries(STORIES.map((id) => [id, story(id)]));
+const data = Object.fromEntries(STORIES.map((id) => { const s = story(id); return [id, { ...s, lines: s.lines.filter((l) => l.speaker !== 'break') }]; }));
 const words = Object.fromEntries(STORIES.map((id) => [id, JSON.parse(fs.readFileSync(path.join(root, `public/data/${id}.words.json`), 'utf8'))]));
 const shots = path.join(root, 'private/shots');
 const audio = path.join(root, 'private/test-audio');
@@ -312,8 +312,13 @@ const cases = {
       await page.click('[data-sheet="close"]');
       const back = await listening(page);
       assert(back.n === s.n, 'did not return to the same line');
-      await page.click('[data-act="skip"]');
-      await until(page, (x) => x.kind === 'playing', 10000);
+      // skip past any further lines of one's own until the cast is reading again
+      let now = back;
+      while (now.kind === 'turn') {
+        await page.click('[data-act="skip"]');
+        await moved(page, now.n);
+        now = await until(page, (x) => ['turn', 'playing'].includes(x.kind), 10000);
+      }
       await page.locator('.w').first().click();
       await page.waitForSelector('dialog[open]');
       const held = (await state(page)).n;
