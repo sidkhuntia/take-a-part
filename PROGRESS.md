@@ -33,18 +33,30 @@ Resume from here after a context reset. Newest state at the top of each section.
 ## Credit log (estimates; 1 credit = Re 1)
 
 Prices: Bulbul v4 Flash Rs 2/1k chars; STT Rs 0.49/min; transliterate and translate Rs 2/1k chars; sarvam-105b Rs 10/1M in, Rs 25/1M out.
+Exact per-call ledger: `~/.config/take-a-part/ledger.jsonl` (the client in `tools/lib/sarvam.mjs` stops at 390). Cache: `~/.config/take-a-part/cache/`.
 
-| When | What | Est. credits |
-| --- | --- | --- |
-| Dec 25 setup | 1 transliterate test call | 0.01 |
+| Running total | After |
+| --- | --- |
+| 0.01 | setup test call |
+| ~8 | wasted: sarvam-105b reasoning ate max_tokens during casting |
+| ~132 | casting, voice audition, 651 line clips, featured-scene word data |
+
+## Decisions
+
+- Chat model is `sarvam-105b-conversations` (no reasoning): the reasoning model cost ~7x and returned nothing.
+- Word meanings and line translations use 105B with context, not the translate API: mayura and sarvam-translate got literary lines wrong.
+- English letters: Hindi is transliterated a whole line at a time (single words come back wrong, दिल -> "Theil"). Odia uses our own spelling-based romanizer (the API returns "Mycenae" for ମାଇକିନିଆ). Both go in the feedback form and README.
+- Speakers were drafted by 105B, then every unit was reviewed by hand (109/570 and 43/308 drafts were wrong). `tools/cast/verify.mjs` proves the script is verbatim.
+- Source typos (पाठ for आठ, बहत-सी, अहमद) are kept: verbatim beats corrected.
+- Listening goes browser -> Worker WebSocket -> Sarvam realtime, so the key stays server-side and the Worker meters seconds.
 
 ## Status
 
 - [x] Setup: key, access, deploy test, sources, recorder
-- [ ] Owner recordings (61 takes)
-- [ ] STT measurement and acceptance rule
-- [ ] Casting and verbatim verification
-- [ ] Audio and word data generation
+- [ ] Owner recordings (61 takes; none yet). Synthetic readers stand in; run `node tools/stt/measure.mjs mine` if takes appear
+- [ ] STT measurement and acceptance rule (running: `tools/stt/measure.mjs synth`)
+- [x] Casting and verbatim verification
+- [ ] Audio and word data generation (line audio done; `tools/words/gen.mjs text` running, then `audio`)
 - [ ] App, Worker, caps
 - [ ] Tests, two clean passes, judge review
 - [ ] README, demo script, social posts, HANDOFF

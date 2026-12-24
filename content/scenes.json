@@ -1,0 +1,39 @@
+{
+  "idgah": {
+    "title": "Idgah", "native": "ईदगाह", "author": "Premchand", "language": "Hindi", "featured": "tongs",
+    "scenes": [
+      {"id": "eid-morning", "from": 0, "title": "The morning of Eid", "blurb": "The village wakes for the fair. Little Hamid has three paise and no shoes."},
+      {"id": "amina", "from": 57, "title": "Amina worries", "blurb": "His grandmother counts her last coins and fears letting him go."},
+      {"id": "road", "from": 86, "title": "The road to town", "blurb": "Gardens, a college, a clubhouse, and boys who know everything."},
+      {"id": "jinns", "from": 131, "title": "Sweets and jinns", "blurb": "Mohsin explains who buys up the sweets at midnight."},
+      {"id": "police", "from": 163, "title": "The police lines", "blurb": "Mohsin reveals what constables really do at night."},
+      {"id": "eidgah", "from": 201, "title": "Prayers and rides", "blurb": "Rows upon rows at the Eidgah, then the merry-go-round."},
+      {"id": "toys", "from": 238, "title": "Toys", "blurb": "A soldier, a water carrier and a lawyer. Hamid only looks."},
+      {"id": "sweets", "from": 276, "title": "Sweets", "blurb": "His friends tease him with a sweet he will not get."},
+      {"id": "stall", "from": 311, "title": "The iron stall", "blurb": "Hamid sees a pair of tongs and thinks of his grandmother's fingers."},
+      {"id": "tongs", "from": 363, "to": 381, "title": "Three paise", "blurb": "Hamid has three paise and wants iron tongs for his grandmother. The shopkeeper wants more."},
+      {"id": "showdown", "from": 381, "title": "Tongs against toys", "blurb": "His friends laugh at the tongs. Hamid does not."},
+      {"id": "debate", "from": 413, "title": "The great debate", "blurb": "Lawyer, soldier and water carrier take on one pair of tongs."},
+      {"id": "truce", "from": 470, "title": "Truce", "blurb": "Everyone wants a turn."},
+      {"id": "broken", "from": 498, "title": "What became of the toys", "blurb": "The water carrier, the lawyer and the soldier meet their ends."},
+      {"id": "home", "from": 543, "title": "Home", "blurb": "Amina sees what Hamid bought."}
+    ]
+  },
+  "rebati": {
+    "title": "Rebati", "native": "ରେବତୀ", "author": "Fakir Mohan Senapati", "language": "Odia", "featured": "study",
+    "scenes": [
+      {"id": "house", "from": 0, "title": "The house at Patapur", "blurb": "A small household, and a girl who sings at dusk."},
+      {"id": "school", "from": 30, "title": "A school comes to the village", "blurb": "And with it a young teacher, Basudev."},
+      {"id": "basu", "from": 47, "title": "Basu", "blurb": "The teacher becomes family."},
+      {"id": "study", "from": 63, "to": 88, "title": "I want to study", "blurb": "Rebati wants to learn to read. Her grandmother will not hear of it."},
+      {"id": "lessons", "from": 88, "title": "First lessons", "blurb": "A first book, on an auspicious day."},
+      {"id": "match", "from": 102, "title": "A match", "blurb": "Over dinner, mother and son talk of Basu."},
+      {"id": "cholera", "from": 117, "title": "The sickness", "blurb": "Cholera reaches the village."},
+      {"id": "want", "from": 141, "title": "Hard months", "blurb": "The cattle go, then the land, and someone must be blamed."},
+      {"id": "waiting", "from": 176, "title": "Basu leaves", "blurb": "He will be away for five days."},
+      {"id": "news", "from": 210, "title": "The news", "blurb": "Word comes back from the road."},
+      {"id": "fever", "from": 235, "title": "Fever", "blurb": "There is no rice left in the house."},
+      {"id": "night", "from": 275, "title": "The last night", "blurb": "One call is heard until late."}
+    ]
+  }
+}

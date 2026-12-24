@@ -1,0 +1,22 @@
+{
+  "idgah": {
+    "narrator": {"name": "Narrator", "role": "tells the story", "voice": "ratan_hi_documentary", "pace": 0.92},
+    "hamid": {"name": "Hamid", "native": "हामिद", "role": "a poor boy of four or five", "voice": "chhavi_hi_kids", "pace": 1.0},
+    "amina": {"name": "Amina", "native": "अमीना", "role": "his grandmother", "voice": "roopa_hi_narration", "pace": 0.9, "pitch": -0.15},
+    "shopkeeper": {"name": "Shopkeeper", "native": "दुकानदार", "role": "sells iron goods", "voice": "ashok_hi_character", "pace": 0.95},
+    "mohsin": {"name": "Mohsin", "native": "मोहसिन", "role": "knows everything", "voice": "kunal_hi_kids", "pace": 1.05, "pitch": 0.15},
+    "mahmood": {"name": "Mahmood", "native": "महमूद", "role": "bought a soldier", "voice": "ritu_hi_kids", "pace": 1.0, "pitch": -0.1},
+    "noore": {"name": "Noore", "native": "नूरे", "role": "bought a lawyer", "voice": "tanya_hi_narration", "pace": 1.0, "pitch": 0.15},
+    "sammi": {"name": "Sammi", "native": "सम्मी", "role": "bought a tambourine", "voice": "vandana_hi_ecomm", "pace": 1.0, "pitch": 0.2}
+  },
+  "rebati": {
+    "narrator": {"name": "Narrator", "role": "tells the story", "voice": "debasish_or_narration", "pace": 0.92},
+    "shyambandhu": {"name": "Shyambandhu", "native": "ଶ୍ୟାମବନ୍ଧୁ", "role": "Rebati's father", "voice": "manas_or_customer", "pace": 0.95},
+    "grandmother": {"name": "Grandmother", "native": "ଜେଜୀ", "role": "against girls reading", "voice": "snigdha_or_customer", "pace": 0.9, "pitch": -0.2},
+    "rebati": {"name": "Rebati", "native": "ରେବତୀ", "role": "a girl who wants to read", "voice": "barsha_or_stories", "pace": 0.95},
+    "mother": {"name": "Mother", "native": "ମା’", "role": "Rebati's mother", "voice": "rashmita_or_companion", "pace": 0.95},
+    "basu": {"name": "Basu", "native": "ବାସୁ", "role": "the young teacher", "voice": "niranjan_or_companion", "pace": 0.95},
+    "hari": {"name": "Hari Sa", "native": "ହରି", "role": "sells rice", "voice": "ashis_or_customer", "pace": 0.95},
+    "villager": {"name": "Villagers", "role": "neighbours", "voice": "soumya_or_stories", "pace": 0.95}
+  }
+}
