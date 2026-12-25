@@ -132,7 +132,7 @@ async function home(focus) {
         <span>${esc(stories[id].title)}, in ${esc(stories[id].language)}</span></button>`).join('')}
     </div>
     <div class="field">
-      <label for="scene">Scene from ${esc(story.author)}'s “${esc(story.title)}”</label>
+      <label for="scene">${choice.next ? 'Next scene' : 'Scene'} from ${esc(story.author)}'s “${esc(story.title)}”</label>
       <select id="scene">${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>
       <p class="blurb">${esc(scene.blurb)}</p>
     </div>
@@ -145,7 +145,7 @@ async function home(focus) {
     </div>
     <div class="start">
       <button class="primary" data-act="start">Start the scene</button>
-      <p>Read your lines aloud into the microphone. AI voices read the rest.</p>
+      <p>Read your lines aloud; AI voices read the rest. Tap a word for its meaning in English.</p>
     </div>
     <details>
       <summary>Your voice, and where the stories come from</summary>
@@ -334,13 +334,17 @@ async function turn() {
   mark([]);
   notice(''); // a problem with the last reading shouldn't sit over this one
   turnDock('<strong>Your turn.</strong> Getting the microphone…');
-  const t = { want, heard: new Array(want.length).fill(false), text: '', live: true, started: performance.now(), changed: performance.now(), voice: performance.now(), voiced: 0, floor: 1 };
+  const t = { want, heard: new Array(want.length).fill(false), text: '', live: true, started: performance.now(), changed: performance.now(), voice: performance.now(), voiced: 0, floor: 1, pause: 0 };
   let session;
   try {
     session = await openTurn(S.listen, {
       onText(text) {
         if (!S || run !== S.run || !text) return;
-        if (text !== t.text) t.changed = performance.now();
+        if (text !== t.text) {
+          const now = performance.now();
+          if (t.text) t.pause = Math.max(t.pause, now - t.changed); // this reader's longest gap between words
+          t.changed = now;
+        }
         t.text = text;
         judge(want, text).hit.forEach((h, k) => { t.heard[k] ||= h; });
         mark(t.heard);
@@ -374,21 +378,23 @@ async function turn() {
   S.timer = setInterval(() => { if (ready(t)) endTurn(); }, 150);
 }
 
-/** Has the reader finished? Slow readers pause a lot, so the less we've heard the longer we wait. */
+/**
+ * Has the reader finished? Only hearing the last word ends a turn quickly. Until then we wait long
+ * enough for someone to stop and sound a word out, longer still if they have been pausing longer.
+ */
 function ready(t) {
   const now = performance.now();
   const age = now - t.started, quiet = now - t.voice, still = now - t.changed;
   if (age > 40000) return true;
   if (!t.text && t.voiced < 500) return age > 14000;
-  if (!t.live) return t.voiced >= 500 && quiet > 4000;
+  if (!t.live) return t.voiced >= 500 && quiet > 6000;
   if (!t.text) return age > 20000;
   const n = t.want.length, count = t.heard.filter(Boolean).length, share = count / n;
   const enough = n <= 2 ? count >= 1 : share >= ACCEPT;
-  const last = t.heard[n - 1];
-  if (last && share >= 0.8) return (still > 900 && quiet > 600) || still > 2200;
-  if (enough && t.heard.slice(-2).some(Boolean)) return (still > 2500 && quiet > 2000) || still > 5000;
-  if (enough) return (still > 4500 && quiet > 3500) || still > 9000;
-  return (still > 7000 && quiet > 6000) || still > 14000;
+  if (t.heard[n - 1] && share >= 0.8) return (still > 900 && quiet > 600) || still > 2200;
+  const patience = Math.min(9000, Math.max(5500, t.pause * 1.6));
+  if (enough) return (still > patience && quiet > patience - 1000) || still > patience + 4000;
+  return (still > patience + 2000 && quiet > patience + 1000) || still > patience + 8000;
 }
 
 async function endTurn() {
@@ -423,6 +429,8 @@ async function endTurn() {
 
 async function accept() {
   const run = S.run, line = S.lines[S.i];
+  const { want, heard } = S.turn;
+  if (heard.some(Boolean)) mark(heard.map((h, k) => h || ([...want[k]].length <= 2 && (heard[k - 1] ?? true) && (heard[k + 1] ?? true))));
   const old = S.takes.get(line.n);
   if (old) URL.revokeObjectURL(old.url);
   S.takes.set(line.n, S.pending);
@@ -602,7 +610,7 @@ const actions = {
   },
   replay,
   // back to the start screen with the next scene chosen, to see what happens and pick a part
-  onward: () => { const next = following(); sureToLeave(() => { choice.scene = next; history.back(); }); },
+  onward: () => { const next = following(); sureToLeave(() => { choice.scene = next; choice.next = true; history.back(); }); },
   save: (b) => save(b),
 };
 
@@ -623,11 +631,14 @@ app.addEventListener('click', (e) => {
 app.addEventListener('change', (e) => {
   if (e.target.id !== 'scene') return;
   choice.scene = e.target.value;
+  choice.next = false;
   home('#scene');
 });
 app.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('w')) { e.preventDefault(); openWord(e.target); }
 });
+// a reload or closed tab would lose the recordings, so the browser asks first
+addEventListener('beforeunload', (e) => { if (unsaved()) { e.preventDefault(); e.returnValue = ''; } });
 addEventListener('popstate', () => {
   // the browser's own back button: stay put and ask, unless they press it again
   if (unsaved() && !(sheet.open && S.then)) {

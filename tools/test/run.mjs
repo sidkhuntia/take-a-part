@@ -134,6 +134,22 @@ const cases = {
       await browser.close();
     }
   },
+  async 'a long pause before the last word does not cut the reader off'() {
+    const { browser, page, problems, n, line } = await firstTurn();
+    const all = tokens(line.text).map(bare).filter(Boolean);
+    const head = path.join(audio, 'head.wav'), tail = path.join(audio, 'tail.wav'), both = path.join(audio, 'paused.wav');
+    const word = (w) => path.join(root, 'public/audio/w', words.idgah.words[w].a);
+    ffmpeg(...all.slice(0, -1).flatMap((w) => ['-i', word(w)]), '-filter_complex', `concat=n=${all.length - 1}:v=0:a=1,apad=pad_dur=4.2`, head);
+    ffmpeg('-i', word(all.at(-1)), '-ar', '24000', tail);
+    ffmpeg('-i', head, '-i', tail, '-filter_complex', '[0:a]aresample=24000[a];[1:a]aresample=24000[b];[a][b]concat=n=2:v=0:a=1', both);
+    const seconds = await say(page, both);
+    await page.waitForTimeout((seconds - 0.8) * 1000);
+    const mid = await state(page);
+    assert(mid.n === n && mid.kind === 'turn' && mid.status !== 'Got it.', `moved on during the pause: ${mid.status}`);
+    await until(page, (x) => x.status === 'Got it.' || x.n !== n, 30000, 'acceptance');
+    clean(problems);
+    await browser.close();
+  },
   async 'wrong reading is not waved through, and retry works'() {
     const { browser, page, problems, n, line } = await firstTurn();
     await say(page, clip(data.idgah.lines.find((l) => l.scene === 'tongs' && l.speaker === 'narrator' && l.n > n + 5)));

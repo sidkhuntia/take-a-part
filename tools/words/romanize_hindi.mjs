@@ -50,7 +50,7 @@ function one(word) {
     const next = s[i + 1];
     let vowel = v;
     // the way people type Hindi: long vowels are single letters at the end of a word
-    if (i === n - 1 && !nasal && c) vowel = { aa: 'a', ee: 'i', oo: 'u' }[v] ?? v;
+    if (i === n - 1 && !nasal && (c || n > 1)) vowel = { aa: 'a', ee: 'i', oo: 'u' }[v] ?? v;
     const sound = c === 'v' && i && !s[i - 1].v && s[i - 1].c ? 'w' : c;
     out += sound + vowel;
     if (nasal) out += next && /^(p|b|m)/.test(next.c) ? 'm' : 'n';

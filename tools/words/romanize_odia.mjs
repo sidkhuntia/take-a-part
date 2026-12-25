@@ -7,6 +7,10 @@ const CONS = { 'କ': 'k', 'ଖ': 'kh', 'ଗ': 'g', 'ଘ': 'gh', 'ଙ': 'ng', '�
 const NUKTA = '\u0B3C', VIRAMA = '\u0B4D';
 const FLAP = { 'ଡ': 'r', 'ଢ': 'rh' };
 
+// as people type it: a long vowel closing a longer word is one letter (ଜେଜୀ is "jeji"),
+// and two long a's in a row get a hyphen so "gaa-anti" stays readable
+const usual = (s) => s.replace(/aaaa/g, 'aa-a').replace(/(?<=\w{2,})(aa|ee|oo)$/, (v) => ({ aa: 'a', ee: 'i', oo: 'u' })[v]);
+
 export function romanizeOdia(word) {
   const chars = [...word.normalize('NFC').replace(/[\u200c\u200d]/g, '')];
   let out = '';
@@ -30,5 +34,5 @@ export function romanizeOdia(word) {
     else if (c === '’' || c === '\'') out += '’';
     else if (c === '-') out += '-';
   }
-  return out;
+  return usual(out);
 }
