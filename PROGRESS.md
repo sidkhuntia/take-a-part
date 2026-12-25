@@ -43,7 +43,8 @@ Exact per-call ledger: `~/.config/take-a-part/ledger.jsonl` (the client in `tool
 | ~176 | all word data, speech measurement (280 synthetic readings) |
 | ~201 | 2,813 word clips |
 | ~206 | word meanings regenerated with per-word echo (local ledger) |
-| + about 10 per full live test pass | STT only, counted by the site's meter, not the local ledger |
+| ~300 | after full passes 1-7 and six reviews (Dec 25) |
+| + about 14 per full live test pass | STT only, counted by the site's meter, not the local ledger |
 
 Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.config/take-a-part/test.key)"` (seconds x 0.49/60 = credits).
 
@@ -67,8 +68,9 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 - [x] Casting and verbatim verification
 - [x] Audio and word data generation
 - [x] App, Worker, caps: deployed
-- [ ] Tests: `BASE=https://takeapart.sidkhuntia.in node tools/test/run.mjs` (logs in private/pass-*.log). Need two clean passes in a row on the final build. Passes 1-4: 50/72, 69/70, 72/74, 76/77 (every failure was a test-script fault or a bug since fixed)
-- [ ] Fresh judge review with nothing important. Reviews 1-3 found: waits/double taps/Hear it; romanization and Done; shifted and wrong word meanings. All fixed; meanings regenerated and proofread (content/overrides/review/)
+- [ ] Tests: `BASE=https://takeapart.sidkhuntia.in node tools/test/run.mjs` (logs in private/pass-*.log). Need two clean passes in a row on the final build. Passes 1-4: 50/72, 69/70, 72/74, 76/77 (script faults or since-fixed bugs). Pass 5: 77/77. Pass 6: stopped (build superseded). Pass 7: 81/81. Final build c2be0041 (Slower toggle): passes 8 and 9 running
+- [ ] Fresh judge review with nothing important. Reviews 1-6 found, all fixed: waits, double taps, romanization, shifted word meanings (regenerated, proofread), slow readers cut off, lookup losing the reading. Review 6 had one "important": no word-by-word highlight or slower cast. Line highlight kept (the brief: no word timings, highlight line by line); added "Slower". Review 7 running
+- [x] Local cases 28/28 and layout 2/2 on the final build
 - [x] README, demo script (docs/), social posts, feedback draft
 - [ ] Extras after polish: third story, two readers taking two parts
 - [ ] Leaderboard "Send update" (owner agreed: submit once live and after they share post links)

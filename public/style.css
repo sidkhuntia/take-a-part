@@ -92,6 +92,7 @@ details p { margin-bottom: 8px; }
 @media (max-width: 359px) { .bar p { display: none; } }
 .count { font-size: var(--small); color: var(--muted); font-variant-numeric: tabular-nums; padding-right: 8px; }
 .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform var(--fast); }
+.dock .notice { max-width: 608px; margin: 0 auto 10px; }
 .notice { margin: 10px 14px 0; padding: 10px 14px; border-radius: 12px; border: 1px solid #efc9c5; background: var(--bad-soft); color: var(--bad); font-size: var(--small); }
 .script { list-style: none; margin: 0; padding: 12px 10px 45dvh; flex: 1; }
 .line { padding: 8px 12px; border-radius: 14px; scroll-margin-block: 30dvh; transition: background-color var(--fast), opacity var(--fast); }

@@ -190,8 +190,25 @@ const cases = {
     clean(problems);
     await browser.close();
   },
+  async 'a transcript that changes by itself does not keep a stopped reader waiting'() {
+    const { browser, page, problems, n, line } = await firstTurn();
+    const some = tokens(line.text).map(bare).filter(Boolean).slice(0, 2);
+    const out = path.join(audio, 'stopped.wav');
+    ffmpeg(...some.flatMap((w) => ['-i', path.join(root, 'public/audio/w', words.idgah.words[w].a)]), '-filter_complex', `concat=n=${some.length}:v=0:a=1`, out);
+    const seconds = await say(page, out);
+    await page.waitForTimeout(seconds * 1000 + 3500);
+    // late rewrites from the listening service, with nobody speaking
+    await page.evaluate(() => {
+      let i = 0;
+      window.__rewrites = setInterval(() => window.__sockets.at(-1).onmessage?.({ data: JSON.stringify({ type: 'partial', text: i++ % 2 ? 'हाँ।' : 'हाँ हाँ।' }) }), 6000);
+    });
+    await until(page, (x) => x.kind === 'unsure' || x.n !== n, 24000, 'the turn to end');
+    await page.evaluate(() => clearInterval(window.__rewrites));
+    clean(problems);
+    await browser.close();
+  },
   async 'next scene follows story order, and the closing narration can be skipped'() {
-    for (const [query, expected] of [['story=rebati&scene=study&as=rebati', 'lessons'], ['story=idgah&scene=tongs&as=hamid', 'showdown']]) {
+    for (const [query, expected] of [['story=rebati&scene=study&as=rebati', 'her-way'], ['story=idgah&scene=tongs&as=hamid', 'showdown']]) {
       const { browser, page, problems } = await open({ url: `/?${query}`, speed: 2 });
       await page.click('[data-act="start"]');
       for (let s = await state(page); s.kind !== 'finished';) {
@@ -577,7 +594,7 @@ const cases = {
     assert(await page.getAttribute('[data-story="idgah"]', 'aria-pressed') === 'true', 'Hindi is not the default');
     assert((await page.getAttribute('[data-part="hamid"]', 'aria-checked')) === 'true', 'Hamid is not the default part');
     await page.click('[data-story="rebati"]');
-    await page.waitForSelector('[data-part="rebati"][aria-checked="true"]');
+    await page.waitForSelector('[data-part="grandmother"][aria-checked="true"]');
     await page.selectOption('#scene', 'news');
     await page.waitForSelector('[data-part="villager"]');
     await page.click('[data-part="villager"]');

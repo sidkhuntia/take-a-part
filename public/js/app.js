@@ -5,7 +5,8 @@ import { take, wav, joinClips } from './wav.js';
 const app = document.querySelector('#app');
 const sheet = document.querySelector('#word');
 const STORIES = ['idgah', 'rebati'];
-const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati' }; // both speak early in the featured scene
+const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati' };
+const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother' }; // whose turns are spread evenly through the first scene
 const CODE = { Hindi: { listen: 'hi', tag: 'hi' }, Odia: { listen: 'od', tag: 'or' } };
 const MAX_TURN_MS = 85000; // a slow reader on a long line; the relay stops at 90 s
 const COLOURS = ['#9a3412', '#0f6b52', '#7a2e86', '#8a1c4a', '#1d5a8f', '#6e5300', '#4a5a12'];
@@ -93,7 +94,8 @@ function settleChoice(story) {
   const playable = story.scenes.filter((s) => partsIn(story, s.id).size);
   if (!playable.some((s) => s.id === choice.scene)) choice.scene = story.featured;
   const parts = partsIn(story, choice.scene);
-  if (!parts.has(choice.as)) choice.as = parts.has(DEFAULT_PART[story.id]) ? DEFAULT_PART[story.id] : [...parts].sort((a, b) => b[1] - a[1])[0][0];
+  const usual = (choice.scene === story.featured ? FEATURED_PART : DEFAULT_PART)[story.id];
+  if (!parts.has(choice.as)) choice.as = parts.has(usual) ? usual : [...parts].sort((a, b) => b[1] - a[1])[0][0];
   return { playable, parts };
 }
 /** How long the cast reads before this part's first line. */
@@ -206,9 +208,8 @@ async function start() {
       <span class="count"></span>
       <i class="progress"></i>
     </header>
-    <p class="notice" role="status" hidden></p>
     <ol class="script">${lines.map((l, i) => lineHtml(l, lines[i - 1])).join('')}</ol>
-    <div class="dock"><div></div></div>`;
+    <div class="dock"><p class="notice" role="status" hidden></p><div></div></div>`;
   scrollTo(0, 0);
   dock('<p class="status">Allow the microphone so the story can hear your lines.</p>');
   preload(lines);
@@ -242,6 +243,7 @@ function dock(html, focus) {
   const el = app.querySelector('.dock > div');
   if (!el) return;
   const had = el.contains(document.activeElement);
+  el.style.minHeight = '';
   el.innerHTML = html;
   if (focus && had) el.querySelector('.primary')?.focus({ preventScroll: true });
 }
@@ -353,13 +355,15 @@ async function turn() {
     session = await openTurn(S.listen, {
       onText(text) {
         if (!S || run !== S.run || !text) return;
-        if (text !== t.text) {
-          const now = performance.now();
+        const { hit } = judge(want, text);
+        const now = performance.now();
+        // a rewrite that arrives on its own, or a word heard in silence, is not the reader reading
+        if (text !== t.text && (now - t.voice < 3000 || hit.some((h, k) => h && !t.heard[k]))) {
           if (t.text) t.pause = Math.max(t.pause, now - t.changed); // this reader's longest gap between words
           t.changed = now;
         }
         t.text = text;
-        judge(want, text).hit.forEach((h, k) => { t.heard[k] ||= h; });
+        hit.forEach((h, k) => { t.heard[k] ||= h; });
         mark(t.heard);
         if (S.mode === 'listening') app.querySelector('.status').textContent = 'Listening. Take your time.';
       },
@@ -410,7 +414,7 @@ function ready(t) {
   const onlyTinyMissed = t.want.every((w, k) => t.heard[k] || [...w].length <= 2);
   if (t.heard[n - 1] && (share >= 0.8 || (share >= ACCEPT && onlyTinyMissed))) return (still > 900 && quiet > 600) || still > 2200;
   const enough = n <= 2 ? count >= 1 : share >= ACCEPT;
-  const patience = Math.max(enough ? 12000 : 15000, t.pause * 2);
+  const patience = Math.max(enough ? 12000 : 15000, Math.min(t.pause * 2, 25000));
   return (still > patience && quiet > patience - 2000) || still > patience + 6000;
 }
 
@@ -454,7 +458,9 @@ async function accept() {
   S.takes.set(line.n, S.pending);
   S.saved = false;
   S.mode = 'accepted';
+  const height = app.querySelector('.dock > div').offsetHeight;
   dock('<p class="status" role="status"><strong>Got it.</strong></p>');
+  app.querySelector('.dock > div').style.minHeight = `${height}px`;
   await wait(700);
   if (S && run === S.run && S.mode === 'accepted') go(S.i + 1);
 }
@@ -465,6 +471,7 @@ function finish() {
   S.mode = 'finished';
   app.querySelectorAll('.line').forEach((el) => { el.classList.remove('now', 'done'); });
   app.querySelector('.progress').style.transform = 'scaleX(1)';
+  app.querySelector('.count').textContent = '';
   const n = S.takes.size;
   const voice = n ? `with your ${n === 1 ? 'line' : `${n} lines`} in it` : 'all in AI voices';
   const played = S.replay;
