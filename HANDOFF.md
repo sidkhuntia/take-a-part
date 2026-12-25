@@ -1,0 +1,70 @@
+# Handoff: Take a Part
+
+**Live:** <https://takeapart.sidkhuntia.in>  
+**Code:** <https://github.com/sidkhuntia/take-a-part>  
+**Deadline:** submissions close 12 AM IST on 30 December 2026.
+
+## Already done for you
+
+The leaderboard update was sent on 25 December and accepted for review (about 3 hours). It contained your registered email, the repo link, the live link and three products: Sarvam 105B, Saaras and Bulbul. Name, team, Discord and demo video were left blank.
+
+## What only you can do
+
+In order of value:
+
+1. **Try it on your own phone** and read a few lines the way you really read. Nothing has been tried on a real phone or by a real slow reader.
+2. **Record the 61 test takes**, if you have 15 minutes: `node tools/record/server.mjs`, open <http://127.0.0.1:8787>, then `node tools/stt/measure.mjs mine`. This replaces the synthetic readers behind the acceptance rule. None have been recorded.
+3. **Check some Odia as a reader of it.** Word meanings in the opening scenes, and Rebati line 42 (`ଆହା, ମା' ଛେଉଣ୍ଡଟି…`): the text gives it to Rebati, though it sounds like her mother.
+4. **Record the demo video.** Script: `docs/demo-script.md`.
+5. **Post the two drafts** in `docs/social-posts.md` on X, then send the links here or use "Send update" on the hackathon page.
+6. **Send product feedback** if you want to (`docs/product-feedback.md`, 8 points).
+7. **Make the final submission** through the hackathon's Discord before the deadline.
+
+## Credits
+
+**About 351 of the 400 cap.** Sarvam's billing page showed 748.83 of 1,100 credits left on 25 December, which matches the running estimate (206 for voices, word data and measurement; about 148 for listening during tests and reviews). That is over the target of 300: the extra went on repeat full test passes after each round of fixes. A full pass costs about 14, so leave testing light from here.
+
+Judges' listening is capped in `worker/index.js`: about 43,000 seconds remain under the lifetime limit (roughly 350 credits). Raise `totalSeconds` if the site gets busy.
+
+## What was tested, and how
+
+A browser plays audio into the page in place of a microphone, and the page talks to the real Sarvam API (`tools/test/run.mjs`).
+
+**The final build passed two full runs in a row on the live site: 86 of 86 both times, with 165 lines read in each and none asked for another go.** The readers are the app's own text-to-speech clips, so this shows the app works, not how well it follows a real person.
+
+- Every line of every character in both stories.
+- Slow, word-by-word, wrong, half-finished, silent and noisy readings; a long pause; a stuck reader; late transcript rewrites.
+- Restart, skip, pause, previous and next, word tap mid-line, the radio play, saving the audio.
+- Denied microphone, lost network, dropped listening socket, exhausted usage cap, double taps, leaving with a recording.
+- One WebKit run of a whole scene, and layout checks on phone and desktop.
+- `tools/cast/verify.mjs` proves both performed scripts are the source text, letter for letter.
+- Eight reviews by a fresh AI agent acting as a first-time judge. The eighth found nothing important. The final build only adds fixes for its minor points and has not had a ninth review.
+
+## Decisions I made
+
+- **English letters come from spelling rules, not the Transliteration API.** The API invented spellings (दूकानदार came out as "thekandar").
+- **Meanings and line translations come from sarvam-105b-conversations, not the translate API,** which often missed literary lines.
+- **So the Sarvam products used are text to speech, realtime speech to text and chat.** Say only these on the leaderboard.
+- **No keyterm hints,** although you suggested them: with hints, a silent recording came back as the line you were meant to say.
+- **A line is accepted at 60% of words heard,** and the app never calls a word right or wrong. Odia recognition silently "corrects" about half of wrong words.
+- **The cast is highlighted line by line,** as you asked. One review wanted word-by-word highlighting; it could be done by running the cached clips through speech to text once (about 37 credits). I added a "Slower" button instead.
+- **The Odia opening scene starts you as the grandmother.** Rebati's own lines there were too far apart. You can still pick Rebati.
+- **Printed oddities are kept:** के पैसे, पाठ for आठ, ପାଟ and others.
+- **Limits:** 480 seconds of listening per visitor per day, 90 minutes a day for everyone, 60,000 seconds ever (testing has used part of it).
+- **Not built:** a third story, and two friends taking two parts.
+
+## Known weaknesses
+
+- Tested only with synthetic readers. Real hesitation, accents and room noise are untested.
+- Not tried on a real iPhone or Android phone.
+- Word meanings are machine-written and proofread by an AI, not a native speaker. Expect mistakes, mostly in Odia.
+- A mumbled Odia line may be accepted.
+- Saved audio is a WAV file, which is large and awkward to share.
+- Some scenes are mostly narration. The picker says how long you wait for your first line.
+- Cloudflare's zone settings add an analytics beacon and a report-only security header to the site. The app does not; turn them off in the dashboard if you want.
+
+## Left running on this Mac
+
+- `caffeinate` (ends by itself after about two days).
+- The recorder on 127.0.0.1:8787.
+- Daily check-ins scheduled into this thread for 26–29 December at 11:00 IST. They do a cheap live check, not full test passes.

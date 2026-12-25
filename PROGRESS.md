@@ -68,9 +68,9 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 - [x] Casting and verbatim verification
 - [x] Audio and word data generation
 - [x] App, Worker, caps: deployed
-- [ ] Tests: `BASE=https://takeapart.sidkhuntia.in node tools/test/run.mjs` (logs in private/pass-*.log). Passes 5 (77/77), 7 (81/81) and 9 (85/85) clean on earlier builds; 1-4 had script faults or since-fixed bugs; 6, 8, 10 stopped when superseded. Final build 7bb027cb: passes 11 and 12 running
+- [x] Tests: final build 7bb027cb passed two full live runs in a row (passes 11 and 12, 86/86 each, 165 lines, 0 retries)
 - [x] Fresh judge review with nothing important: review 8, on build 932d89b4. The build after it (7bb027cb) only takes its minor points (long pauses trimmed from takes, select/summary/Slower styling, skip button threshold, short screens). Reviews 1-7 found waits, double taps, romanization, shifted word meanings, slow readers cut off, lookup losing the reading, long Odia gap: all fixed
 - [x] README, demo script (docs/), social posts, feedback draft
-- [ ] Extras after polish: third story, two readers taking two parts
-- [ ] Leaderboard "Send update" (owner agreed: submit once live and after they share post links)
-- [ ] HANDOFF.md, stop the loop
+- [ ] Extras, not built (credit budget): third story, two readers taking two parts
+- [x] Leaderboard "Send update" sent 25 Dec, accepted for review. Post links still to submit when the owner shares them
+- [x] HANDOFF.md written, loop stopped. Credits: ~351 of 400 used (Indus balance 748.83)
