@@ -1,0 +1,2879 @@
+{
+ "1": {
+  "t": "At the far end of the village there is a house.",
+  "m": [
+   [
+    1,
+    "ମୁଣ୍ଡାମୁଣ୍ଡିରେ",
+    "at the far end"
+   ]
+  ]
+ },
+ "2": {
+  "t": "Four rooms, front and back, an enclosing wall, a rice-husking place in a thatched shed, a well in the courtyard, a front door to the street and a back door to the garden.",
+  "m": [
+   [
+    2,
+    "ଚାରିବଖରା",
+    "four rooms"
+   ],
+   [
+    3,
+    "ଖଞ୍ଜା",
+    "enclosed (house)"
+   ],
+   [
+    4,
+    "ପାଚିରୀ",
+    "wall"
+   ],
+   [
+    5,
+    "ଚାଳିଆରେ",
+    "in a thatched shed"
+   ],
+   [
+    6,
+    "ଢିଙ୍କିଶାଳ",
+    "rice-husking room"
+   ],
+   [
+    10,
+    "ଆଗକୁ",
+    "in front"
+   ],
+   [
+    12,
+    "ପଛକୁ",
+    "at the back"
+   ],
+   [
+    13,
+    "ବାଡ଼ିଦୁଆର",
+    "back garden door"
+   ]
+  ]
+ },
+ "3": {
+  "t": "In the open room by the front door, people from the street come to sit and chat, and tenants who come to pay their rent sit here.",
+  "m": [
+   [
+    1,
+    "ମେଲାଘରେ",
+    "in the open room"
+   ],
+   [
+    2,
+    "ଦାଣ୍ଡଲୋକେ",
+    "people from the street"
+   ],
+   [
+    3,
+    "ବସା",
+    "sitting down"
+   ],
+   [
+    4,
+    "ଉଠା",
+    "getting up"
+   ],
+   [
+    6,
+    "ପ୍ରଜାମାନେ",
+    "tenants"
+   ],
+   [
+    7,
+    "ଖଜଣା",
+    "land rent"
+   ],
+   [
+    9,
+    "ଆସି",
+    "coming"
+   ]
+  ]
+ },
+ "4": {
+  "t": "Shyambandhu Mohanty is the village accountant for the landlord. His salary is two rupees a month; apart from the salary, a few paise also come into his hand from receipt fees, settlement fees, tenancy fees and the like.",
+  "m": [
+   [
+    3,
+    "ତରଫରୁ",
+    "on behalf of"
+   ],
+   [
+    5,
+    "କରଣ",
+    "village accountant"
+   ],
+   [
+    10,
+    "ଛାଡ଼ି",
+    "apart from"
+   ],
+   [
+    11,
+    "ପାଉତି",
+    "receipt fees"
+   ],
+   [
+    12,
+    "ବିଶୋଧନୀ",
+    "settlement fee"
+   ],
+   [
+    13,
+    "ବାହାଲହଣା",
+    "a tenancy fee"
+   ],
+   [
+    14,
+    "ଇତ୍ୟାଦିରୁ",
+    "from such things"
+   ],
+   [
+    17,
+    "ହାତ",
+    "into hand"
+   ],
+   [
+    18,
+    "ପୈଠ",
+    "received"
+   ],
+   [
+    19,
+    "ହୁଏ",
+    "gets"
+   ]
+  ]
+ },
+ "5": {
+  "t": "All added together, it would be no less than four rupees a month, and the household gets by somehow. Why 'somehow'? Say rather that it gets by well.",
+  "m": [
+   [
+    1,
+    "ମିଶାଇଲେ",
+    "if added up"
+   ],
+   [
+    4,
+    "ଟଙ୍କାରୁ",
+    "than rupees"
+   ],
+   [
+    10,
+    "ଚଳେ",
+    "gets by"
+   ],
+   [
+    13,
+    "ବୋଇଲେ",
+    "say rather"
+   ],
+   [
+    15,
+    "ଚଳେ",
+    "gets by"
+   ]
+  ]
+ },
+ "6": {
+  "t": "'We haven't got this', 'there's none of that at home' - such words are never heard from anyone in the house.",
+  "m": [
+   [
+    11,
+    "ଶୁଣାଯାଏ",
+    "is heard"
+   ]
+  ]
+ },
+ "7": {
+  "t": "In the back garden, besides greens and the like, there are two drumstick trees.",
+  "m": [
+   [
+    1,
+    "ଶାଗ",
+    "leafy greens"
+   ],
+   [
+    2,
+    "ମାଗ",
+    "and the like"
+   ],
+   [
+    3,
+    "ଛାଡ଼ି",
+    "besides"
+   ],
+   [
+    6,
+    "ଗଛ",
+    "trees"
+   ]
+  ]
+ },
+ "8": {
+  "t": "Two cows that calve every year, one after the other, are tied at the house; a little milk and a drop of buttermilk are always left in the bottom of the pot.",
+  "m": [
+   [
+    1,
+    "ଲଗାପଡ଼ିଆ",
+    "one after another"
+   ],
+   [
+    2,
+    "ବରଷବିଆଣୀ",
+    "calving every year"
+   ],
+   [
+    8,
+    "ଚହ୍ଲା",
+    "buttermilk"
+   ],
+   [
+    9,
+    "ମନ୍ଦାଏ",
+    "a small amount"
+   ],
+   [
+    11,
+    "ତଳେ",
+    "at the bottom"
+   ],
+   [
+    12,
+    "ଲାଗିଥାଏ",
+    "remains"
+   ]
+  ]
+ },
+ "9": {
+  "t": "The old woman mixes in husk and pats out cow-dung fuel cakes, so buying firewood is no burden.",
+  "m": [
+   [
+    1,
+    "ଚଷୁ",
+    "husk"
+   ],
+   [
+    2,
+    "ମିଶାଇ",
+    "mixing in"
+   ],
+   [
+    3,
+    "ଘଷି",
+    "cow-dung fuel cakes"
+   ],
+   [
+    4,
+    "ତାଡ଼ି",
+    "pats out"
+   ],
+   [
+    6,
+    "କାଠ",
+    "firewood"
+   ],
+   [
+    7,
+    "କିଣା",
+    "buying"
+   ],
+   [
+    8,
+    "ବାଧେ",
+    "is a burden"
+   ],
+   [
+    9,
+    "ନାହିଁ",
+    "not"
+   ]
+  ]
+ },
+ "10": {
+  "t": "The landlord has given him three and a half maans of land to farm; the paddy leaves nothing over, but it does not fall short either.",
+  "m": [
+   [
+    3,
+    "ମାଣ",
+    "units of land"
+   ],
+   [
+    8,
+    "ବଳେ",
+    "is left over"
+   ],
+   [
+    9,
+    "ନାହିଁ",
+    "not"
+   ],
+   [
+    11,
+    "କମେ",
+    "falls short"
+   ],
+   [
+    12,
+    "ନାହିଁ",
+    "not"
+   ]
+  ]
+ },
+ "11": {
+  "t": "Shyambandhu is a very straightforward, upright man; the tenants respect him and are happy with him.",
+  "m": [
+   [
+    3,
+    "ସଳଖ",
+    "upright"
+   ],
+   [
+    5,
+    "ପ୍ରଜାମାନେ",
+    "the tenants"
+   ],
+   [
+    6,
+    "ମାନନ୍ତି",
+    "respect (him)"
+   ]
+  ]
+ },
+ "12": {
+  "t": "Coaxing them with 'my good sir', 'my dear man', he goes from door to door and collects the rent; he does not take a single paisa from anyone unfairly.",
+  "m": [
+   [
+    0,
+    "ବାପରେ",
+    "'my dear sir'"
+   ],
+   [
+    1,
+    "ଧନରେ",
+    "'my dear one'"
+   ],
+   [
+    7,
+    "ଖଜଣା",
+    "land rent"
+   ],
+   [
+    12,
+    "ପଇସାଟିଏ",
+    "a single paisa"
+   ]
+  ]
+ },
+ "13": {
+  "t": "The tenants pay their rent and do not ask for a receipt; of his own accord he writes one on a strip of palm leaf four fingers wide, tucks it into their thatch and goes.",
+  "m": [
+   [
+    1,
+    "ଖଜଣା",
+    "land rent"
+   ],
+   [
+    8,
+    "ଆଙ୍ଗୁଳି",
+    "finger-widths"
+   ],
+   [
+    13,
+    "ବଳେ",
+    "on his own"
+   ],
+   [
+    14,
+    "ଚାଳରେ",
+    "in the thatch"
+   ],
+   [
+    15,
+    "ଗୁଞ୍ଜି",
+    "tucking"
+   ],
+   [
+    16,
+    "ଦେଇଯାଏ",
+    "leaves it"
+   ]
+  ]
+ },
+ "14": {
+  "t": "When the landlord's peon comes, he does not let him into the village; he coaxes him himself, tucks a couple of paise for a smoke into his waistband and sends him off.",
+  "m": [
+   [
+    3,
+    "ଗାଁ’କୁ",
+    "into the village"
+   ],
+   [
+    4,
+    "ଛାଡ଼େ",
+    "lets (him go)"
+   ],
+   [
+    6,
+    "ଆପେ",
+    "himself"
+   ],
+   [
+    10,
+    "ଧୂଆଁ",
+    "for a smoke"
+   ],
+   [
+    13,
+    "ଅଣ୍ଟାରେ",
+    "at the waist"
+   ],
+   [
+    14,
+    "ଗୁଞ୍ଜି",
+    "tucking"
+   ],
+   [
+    16,
+    "ବିଦା",
+    "send off"
+   ]
+  ]
+ },
+ "15": {
+  "t": "There are four to feed in Shyambandhu's house: the couple themselves, his old mother and a ten-year-old daughter.",
+  "m": [
+   [
+    1,
+    "ଘରେ",
+    "in the house"
+   ],
+   [
+    2,
+    "ଖାଇବାକୁ",
+    "to eat"
+   ],
+   [
+    6,
+    "ଆପେ",
+    "themselves"
+   ],
+   [
+    8,
+    "ପରାଣୀ",
+    "persons"
+   ],
+   [
+    12,
+    "ବରଷର",
+    "years old"
+   ],
+   [
+    14,
+    "ଝିଅ",
+    "daughter"
+   ]
+  ]
+ },
+ "17": {
+  "t": "In the evening Shyambandhu sits on the verandah and sings 'Krupasindhu Badana' and other hymns; sometimes he sets a lamp on the wooden lampstand and reads the Bhagavat, while Rebati sits beside him listening.",
+  "m": [
+   [
+    7,
+    "ଆଉ",
+    "other"
+   ],
+   [
+    8,
+    "ଆଉ",
+    "other"
+   ],
+   [
+    14,
+    "ରୁଖାଟି",
+    "lampstand"
+   ],
+   [
+    16,
+    "ବଇଠାଟିଏ",
+    "a small lamp"
+   ],
+   [
+    19,
+    "ପଢ଼େ",
+    "reads"
+   ]
+  ]
+ },
+ "18": {
+  "t": "She has already picked up many hymns by ear, and they sound very sweet from her childish mouth.",
+  "m": [
+   [
+    1,
+    "ମୁହେଁ",
+    "by ear"
+   ],
+   [
+    2,
+    "ମୁହେଁ",
+    "by ear"
+   ],
+   [
+    8,
+    "ମୁହଁକୁ",
+    "mouth"
+   ]
+  ]
+ },
+ "19": {
+  "t": "When she sits by her father in the evening and sings hymns, some people from the village come and listen.",
+  "m": [
+   [
+    5,
+    "ଗାଇଲେ",
+    "when (she) sings"
+   ]
+  ]
+ },
+ "20": {
+  "m": [
+   [
+    7,
+    "ଗାଇଲେ",
+    "when (she) sings"
+   ]
+  ]
+ },
+ "22": {
+  "t": "Before whom shall I make my plea?",
+  "m": [
+   [
+    0,
+    "କା",
+    "whom"
+   ]
+  ]
+ },
+ "23": {
+  "t": "If you do not look upon me, Lord, this poor one is finished.",
+  "m": [
+   [
+    2,
+    "ଚାହିଁଲେ",
+    "if (you) look"
+   ],
+   [
+    6,
+    "ସରି",
+    "be finished"
+   ]
+  ]
+ },
+ "24": {
+  "t": "Whether you save me or not, I have surrendered my life at your feet."
+ },
+ "25": {
+  "t": "I hold your name in my heart.",
+  "m": [
+   [
+    1,
+    "ଅଛି",
+    "(I) am"
+   ]
+  ]
+ },
+ "26": {
+  "t": "Without you the three worlds are empty, O Hari.",
+  "m": [
+   [
+    2,
+    "ତ୍ରିଜଗତ",
+    "the three worlds"
+   ]
+  ]
+ },
+ "27": {
+  "t": "Soothe my life by granting me the nectar of love.",
+  "m": [
+   [
+    3,
+    "ପ୍ରେମାମୃତ",
+    "nectar of love"
+   ],
+   [
+    5,
+    "କରି",
+    "by giving"
+   ]
+  ]
+ },
+ "28": {
+  "t": "Two years ago the Deputy Inspector of Schools, while touring the countryside, had stayed one night in Patapur.",
+  "m": [
+   [
+    4,
+    "ଡେଃ",
+    "Deputy (short form)"
+   ],
+   [
+    6,
+    "ମଫସଲ",
+    "countryside"
+   ],
+   [
+    11,
+    "ରାତିଏ",
+    "one night"
+   ]
+  ]
+ },
+ "29": {
+  "t": "As several leading men of the village urged him, the Deputy Babu put up a report to the Inspector of the Odisha Division and had an Upper Primary school set up.",
+  "m": [
+   [
+    1,
+    "ମୁଖିଆ",
+    "leading (men)"
+   ],
+   [
+    2,
+    "ମୁଖିଆ",
+    "leading (men)"
+   ],
+   [
+    3,
+    "କେତେ",
+    "a few"
+   ],
+   [
+    6,
+    "କୁହାପୋଛା",
+    "urging"
+   ],
+   [
+    7,
+    "କରିବାରୁ",
+    "because of doing"
+   ],
+   [
+    8,
+    "ଦିପୋଟିବାବୁ",
+    "the Deputy Babu"
+   ],
+   [
+    10,
+    "ବିଭାଗର",
+    "of the division"
+   ],
+   [
+    12,
+    "ରିପୋର୍ଟ",
+    "report"
+   ],
+   [
+    13,
+    "କରି",
+    "making"
+   ],
+   [
+    15,
+    "ଅପରପ୍ରାଇମେରୀ",
+    "Upper Primary"
+   ],
+   [
+    18,
+    "ଦେଇ",
+    "(completes 'set up')"
+   ],
+   [
+    19,
+    "ଅଛନ୍ତି",
+    "has"
+   ]
+  ]
+ },
+ "31": {
+  "t": "Besides this, each child pays one anna a month.",
+  "m": [
+   [
+    5,
+    "ଅଣାଏ",
+    "one anna"
+   ],
+   [
+    6,
+    "ଲେଖାଏଁ",
+    "each"
+   ]
+  ]
+ },
+ "32": {
+  "t": "The teacher, named Basudev, had passed from the village-schoolmaster training section of Cuttack Normal School.",
+  "m": [
+   [
+    4,
+    "ଅବଧାନ",
+    "village schoolmaster"
+   ],
+   [
+    8,
+    "ନାମ",
+    "named"
+   ]
+  ]
+ },
+ "33": {
+  "t": "As his name is Basudev, so the man too is a true Basudev. The lad is all beautiful, inside and out."
+ },
+ "34": {
+  "t": "Walking through the village, he does not raise his head to look at anyone. He is about twenty.",
+  "m": [
+   [
+    5,
+    "ଟେକି",
+    "raising"
+   ],
+   [
+    10,
+    "ଅନ୍ଦାଜ",
+    "roughly"
+   ]
+  ]
+ },
+ "35": {
+  "t": "Handsome to look at, as if shaped from a single grain of rice. As a child he had an illness called pihula.",
+  "m": [
+   [
+    1,
+    "ରୂପ",
+    "looks"
+   ],
+   [
+    7,
+    "ପିହୁଳା",
+    "a childhood illness"
+   ]
+  ]
+ },
+ "36": {
+  "t": "His mother had branded a mark on his head with the mouth of a hot bottle. That mark is still there today.",
+  "m": [
+   [
+    0,
+    "ତା",
+    "his"
+   ],
+   [
+    10,
+    "ଆଜି",
+    "today"
+   ],
+   [
+    11,
+    "ଯାଏ",
+    "up to"
+   ]
+  ]
+ },
+ "37": {
+  "t": "But that mark suits him. Basudev lost his mother and father in childhood and was brought up in his maternal uncle's house.",
+  "m": [
+   [
+    3,
+    "ତାକୁ",
+    "him"
+   ],
+   [
+    4,
+    "ମାନେ",
+    "suits"
+   ],
+   [
+    13,
+    "ମଣିଷ",
+    "grown, brought up"
+   ]
+  ]
+ },
+ "39": {
+  "t": "Whenever cakes and treats are made at home, on a full-moon day or a Thursday, Shyambandhu goes to the school to tell him.",
+  "m": [
+   [
+    1,
+    "ପୁନେଇ",
+    "full-moon day"
+   ],
+   [
+    4,
+    "ପିଠାପଣା",
+    "cakes and treats"
+   ],
+   [
+    9,
+    "କହି",
+    "telling"
+   ],
+   [
+    10,
+    "ଆସେ",
+    "comes back"
+   ]
+  ]
+ },
+ "40": {
+  "t": "\"Basu, my boy! Do drop in at our house for a while this evening; your aunt is asking for you.\"",
+  "m": [
+   [
+    0,
+    "ବାପା",
+    "dear boy"
+   ],
+   [
+    3,
+    "ଟିକିଏ",
+    "for a while"
+   ],
+   [
+    6,
+    "ଯିବ",
+    "(please) come"
+   ],
+   [
+    8,
+    "ମାଉସୀ",
+    "auntie"
+   ]
+  ]
+ },
+ "41": {
+  "t": "With these comings and goings a bond of affection has grown among them. When Rebati sees Basu, she says,",
+  "m": [
+   [
+    5,
+    "ଗୋଟାଏ",
+    "a"
+   ],
+   [
+    6,
+    "ମାୟା",
+    "affection"
+   ],
+   [
+    10,
+    "ଦେଖିଲେ",
+    "on seeing"
+   ]
+  ]
+ },
+ "42": {
+  "t": "Ah, poor motherless boy, what does he eat? Who is looking after his meals?",
+  "m": [
+   [
+    4,
+    "ଖାଏ",
+    "does (he) eat"
+   ],
+   [
+    6,
+    "ତା",
+    "his"
+   ],
+   [
+    7,
+    "ଖାଇବା",
+    "eating, meals"
+   ]
+  ]
+ },
+ "43": {
+  "t": "Every evening Basu goes and sits with Shyambandhu for a little while. On seeing Basu from afar,",
+  "m": [
+   [
+    6,
+    "ଘଡ଼ିଏ",
+    "a short while"
+   ],
+   [
+    9,
+    "ଆସେ",
+    "comes back"
+   ],
+   [
+    10,
+    "ବାସୁକୁ",
+    "Basu"
+   ],
+   [
+    12,
+    "ଦେଖିଲେ",
+    "on seeing"
+   ]
+  ]
+ },
+ "44": {
+  "t": "\"Brother Basu has come, brother Basu has come!\"",
+  "m": [
+   [
+    2,
+    "ଅଇଲେ",
+    "has come"
+   ],
+   [
+    5,
+    "ଅଇଲେ",
+    "has come"
+   ]
+  ]
+ },
+ "45": {
+  "t": "So Rebati calls out loudly to her father.",
+  "m": [
+   [
+    2,
+    "ପାଟି",
+    "shout"
+   ],
+   [
+    3,
+    "କରି",
+    "making"
+   ]
+  ]
+ },
+ "46": {
+  "t": "In the evening Rebati sits by her father and sings for Basu the old hymns that are recited every day.",
+  "m": [
+   [
+    6,
+    "ପଠିତ",
+    "recited"
+   ],
+   [
+    10,
+    "ଶୁଣାଏ",
+    "sings for"
+   ]
+  ]
+ },
+ "47": {
+  "m": [
+   [
+    5,
+    "ପରି",
+    "like"
+   ],
+   [
+    6,
+    "ଲାଗେ",
+    "seems"
+   ]
+  ]
+ },
+ "48": {
+  "t": "One day, as talk turned to this and that, Shyambandhu heard that there is a girls' school in Cuttack, where girls study and learn sewing.",
+  "m": [
+   [
+    5,
+    "ପଡ଼ୁ",
+    "coming up (in talk)"
+   ],
+   [
+    6,
+    "ପଡ଼ୁ",
+    "coming up (in talk)"
+   ],
+   [
+    18,
+    "ଶିଖନ୍ତି",
+    "learn"
+   ]
+  ]
+ },
+ "49": {
+  "t": "From that day Shyambandhu wished to have Rebati educated, and he told Basudev what was on his mind.",
+  "m": [
+   [
+    3,
+    "ପାଠ",
+    "lessons"
+   ],
+   [
+    6,
+    "ମନ",
+    "wish"
+   ],
+   [
+    7,
+    "ହେଲା",
+    "arose"
+   ],
+   [
+    11,
+    "କଥା",
+    "thought"
+   ]
+  ]
+ },
+ "50": {
+  "t": "Basu, who looked on Shyambandhu as a father, said,",
+  "m": [
+   [
+    3,
+    "ମାନେ",
+    "regards"
+   ]
+  ]
+ },
+ "51": {
+  "t": "\"Yes sir, I have been meaning to say that very thing.\"",
+  "m": [
+   [
+    3,
+    "କଥାଟା",
+    "the thing"
+   ],
+   [
+    4,
+    "କହିବି",
+    "will say"
+   ],
+   [
+    5,
+    "କହିବି",
+    "will say"
+   ],
+   [
+    6,
+    "ହେଉଥିଲି",
+    "was about to"
+   ]
+  ]
+ },
+ "52": {
+  "t": "After the two talked it over, it was settled that Rebati would be taught.",
+  "m": [
+   [
+    0,
+    "ଦୁଇଜଣଙ୍କ",
+    "of the two"
+   ],
+   [
+    1,
+    "ପରାମର୍ଶରେ",
+    "in discussion"
+   ],
+   [
+    3,
+    "ପାଠ",
+    "lessons"
+   ],
+   [
+    4,
+    "ପଢ଼ାଇବାର",
+    "of teaching"
+   ]
+  ]
+ },
+ "53": {
+  "m": [
+   [
+    5,
+    "ଚିଲାରେ",
+    "in leaps"
+   ]
+  ]
+ },
+ "54": {
+  "m": [
+   [
+    1,
+    "ପାଠ",
+    "lessons"
+   ],
+   [
+    4,
+    "ପାଠ",
+    "lessons"
+   ]
+  ]
+ },
+ "56": {
+  "t": "\"All right, all right, you shall study.\"",
+  "m": [
+   [
+    0,
+    "ହଉ",
+    "all right"
+   ],
+   [
+    1,
+    "ହଉ",
+    "all right"
+   ]
+  ]
+ },
+ "57": {
+  "t": "Grandmother said,"
+ },
+ "58": {
+  "m": [
+   [
+    0,
+    "ପାଟ",
+    "lessons"
+   ],
+   [
+    2,
+    "ଲୋ",
+    "hey (to a female)"
+   ],
+   [
+    3,
+    "ମାଇକିନିଆ",
+    "female"
+   ],
+   [
+    5,
+    "ପାଠ",
+    "lessons"
+   ]
+  ]
+ },
+ "59": {
+  "t": "\"Learn to cook and serve, learn to make pitha cakes, learn to draw jhoti floor patterns, learn to churn curd. What are lessons to you?\"",
+  "m": [
+   [
+    0,
+    "ରନ୍ଧା",
+    "cooking"
+   ],
+   [
+    1,
+    "ବଢ଼ା",
+    "serving food"
+   ],
+   [
+    3,
+    "ପିଠାପଣା",
+    "cakes and sweets"
+   ],
+   [
+    4,
+    "କରି",
+    "to make"
+   ],
+   [
+    6,
+    "ଝୋଟିଦିଆ",
+    "drawing floor patterns"
+   ],
+   [
+    8,
+    "ଦହିମୁହାଁ",
+    "churning curd"
+   ],
+   [
+    10,
+    "ପାଠ",
+    "lessons"
+   ]
+  ]
+ },
+ "60": {
+  "t": "At night Shyambandhu sits on a low mango-wood seat on the verandah eating rice; Rebati sits eating with him.",
+  "m": [
+   [
+    5,
+    "ପିଢ଼ା",
+    "low wooden seat"
+   ]
+  ]
+ },
+ "62": {
+  "m": [
+   [
+    3,
+    "ଡାଲିପାଣି",
+    "thin dal"
+   ],
+   [
+    5,
+    "ପକେଇ",
+    "pour"
+   ]
+  ]
+ },
+ "63": {
+  "t": "She is giving her daughter-in-law orders like these. In the course of the talk, the old woman came out with,",
+  "m": [
+   [
+    1,
+    "କଥା",
+    "things"
+   ],
+   [
+    7,
+    "କଥାଋଏ",
+    "talk"
+   ],
+   [
+    9,
+    "କହି",
+    "saying"
+   ],
+   [
+    10,
+    "ବସିଲେ",
+    "began suddenly"
+   ]
+  ]
+ },
+ "64": {
+  "m": [
+   [
+    0,
+    "ହଁରେ",
+    "hey"
+   ],
+   [
+    7,
+    "ତିରିଲାଝିଅର",
+    "of a girl child"
+   ],
+   [
+    8,
+    "ପାଠପଢ଼ା",
+    "schooling"
+   ]
+  ]
+ },
+ "65": {
+  "m": [
+   [
+    1,
+    "କହିଲେ",
+    "said"
+   ]
+  ]
+ },
+ "66": {
+  "t": "\"All right, since she says she wants to, let her study.\"",
+  "m": [
+   [
+    0,
+    "ହେଉ",
+    "all right"
+   ],
+   [
+    1,
+    "କହୁଛି",
+    "(she) is asking"
+   ],
+   [
+    2,
+    "ତ",
+    "since"
+   ],
+   [
+    3,
+    "ପଢ଼ୁ",
+    "let her study"
+   ]
+  ]
+ },
+ "67": {
+  "m": [
+   [
+    2,
+    "ଘର",
+    "household"
+   ],
+   [
+    4,
+    "ଯେ",
+    "you know"
+   ],
+   [
+    7,
+    "ପାରନ୍ତି",
+    "can"
+   ]
+  ]
+ },
+ "68": {
+  "t": "Rebati got very angry and, scolding her grandmother, said,",
+  "m": [
+   [
+    4,
+    "ଯାଇ",
+    "(completes 'became')"
+   ],
+   [
+    6,
+    "ଗାଳି",
+    "a scolding"
+   ]
+  ]
+ },
+ "69": {
+  "t": "\"Go away, you old hag!\"",
+  "m": [
+   [
+    1,
+    "ଲୋ",
+    "you (to female)"
+   ],
+   [
+    3,
+    "ଡୁଗୁରିଟା",
+    "hag (an insult)"
+   ]
+  ]
+ },
+ "70": {
+  "t": "After that, she pleaded and wheedled with her father, saying,",
+  "m": [
+   [
+    2,
+    "ଅଳି",
+    "child's pleading"
+   ],
+   [
+    3,
+    "କରି",
+    "making"
+   ]
+  ]
+ },
+ "71": {
+  "m": [
+   [
+    5,
+    "ପାଁଠଁ",
+    "lessons (whined)"
+   ],
+   [
+    6,
+    "ପଁଢ଼ିବିଁ",
+    "will study (whined)"
+   ]
+  ]
+ },
+ "73": {
+  "t": "\"Yes, yes, you will study.\"",
+  "m": [
+   [
+    3,
+    "ପଢ଼ିବୁ",
+    "will study"
+   ]
+  ]
+ },
+ "74": {
+  "t": "That is all for that day."
+ },
+ "75": {
+  "t": "The next afternoon, when Basudev brought a copy of Sitanath Babu's first reader and gave it to Rebati, she was delighted, and sitting by her father she turned it over page by page from the first to the last, looking.",
+  "m": [
+   [
+    2,
+    "ଉପରଓଳି",
+    "in the afternoon"
+   ],
+   [
+    5,
+    "ବାବୁଙ୍କ",
+    "Babu's"
+   ],
+   [
+    6,
+    "ପ୍ରଥପାଠ",
+    "first reader (book)"
+   ],
+   [
+    7,
+    "ଖଣ୍ଡିଏ",
+    "one copy"
+   ],
+   [
+    8,
+    "ନେଇ",
+    "bringing"
+   ],
+   [
+    10,
+    "ଦେବାରୁ",
+    "on (his) giving"
+   ],
+   [
+    20,
+    "ପୁଡ଼ାଠାରୁ",
+    "from the page"
+   ],
+   [
+    22,
+    "ପୁଡାଯାଏ",
+    "up to page"
+   ],
+   [
+    23,
+    "ଓଲଟାଇ",
+    "turning over"
+   ],
+   [
+    24,
+    "ଓଲଟାଇ",
+    "turning over"
+   ]
+  ]
+ },
+ "76": {
+  "m": [
+   [
+    4,
+    "ଇତ୍ୟାଦିର",
+    "and such"
+   ],
+   [
+    5,
+    "ଛବି",
+    "pictures"
+   ]
+  ]
+ },
+ "81": {
+  "t": "Rebi scolded her with 'Pooh! Pooh!' and came back. Today is a good day - Sri Panchami.",
+  "m": [
+   [
+    1,
+    "ତାକୁ",
+    "her"
+   ],
+   [
+    2,
+    "ଦୂର୍",
+    "pooh! (scorn)"
+   ],
+   [
+    3,
+    "ଦୂର୍",
+    "pooh! (scorn)"
+   ],
+   [
+    4,
+    "ଗାଳି",
+    "a scolding"
+   ]
+  ]
+ },
+ "82": {
+  "t": "Rebati has taken a dip and bathed early in the morning, put on a new garment, and keeps going in and out of the house: when Brother Basu comes, he will teach her the book.",
+  "m": [
+   [
+    2,
+    "ବୁଡ଼",
+    "a dip"
+   ],
+   [
+    3,
+    "ପାରି",
+    "having taken"
+   ],
+   [
+    6,
+    "ଲୁଗା",
+    "garment"
+   ],
+   [
+    9,
+    "ଘର",
+    "indoors"
+   ],
+   [
+    10,
+    "ବାହାର",
+    "out"
+   ],
+   [
+    14,
+    "ଆସିଲେ",
+    "when (he) comes"
+   ],
+   [
+    15,
+    "କିତାପ",
+    "book"
+   ]
+  ]
+ },
+ "83": {
+  "t": "For fear of the old woman, no arrangements have been made for the ceremony of starting her studies.",
+  "m": [
+   [
+    1,
+    "ଭୟରେ",
+    "for fear"
+   ],
+   [
+    2,
+    "ବିଧ୍ୟାରମ୍ଭର",
+    "of starting studies"
+   ],
+   [
+    4,
+    "କିଛି",
+    "any"
+   ],
+   [
+    5,
+    "ହୋଇ",
+    "been made"
+   ],
+   [
+    6,
+    "ନାହିଁ",
+    "not"
+   ]
+  ]
+ },
+ "84": {
+  "t": "When the day was six ghadis old, Basu went and taught her: vowel a, vowel aa, short i, long ii, short u, long uu and so on.",
+  "m": [
+   [
+    2,
+    "ଘଡ଼ି",
+    "ghadis (24 minutes)"
+   ],
+   [
+    7,
+    "ଦେଲା",
+    "(completes 'taught')"
+   ],
+   [
+    8,
+    "ସ୍ବରେ",
+    "among the vowels"
+   ],
+   [
+    10,
+    "ସ୍ବରେ",
+    "among the vowels"
+   ]
+  ]
+ },
+ "85": {
+  "t": "The lessons went on every day; every evening Basu goes and teaches her.",
+  "m": [
+   [
+    1,
+    "ପଢ଼ା",
+    "lessons"
+   ],
+   [
+    6,
+    "ଯାଇ",
+    "going"
+   ]
+  ]
+ },
+ "86": {
+  "t": "Within two years Rebati has studied a great deal.",
+  "m": [
+   [
+    5,
+    "ପଢ଼ିଗଲାଣି",
+    "has studied"
+   ]
+  ]
+ },
+ "87": {
+  "m": [
+   [
+    5,
+    "ବାଟୁଳି",
+    "a snag"
+   ],
+   [
+    6,
+    "ବାଜେ",
+    "strikes"
+   ]
+  ]
+ },
+ "88": {
+  "m": [
+   [
+    5,
+    "ଖାଇବା",
+    "eating"
+   ],
+   [
+    10,
+    "ଜଣ",
+    "persons"
+   ]
+  ]
+ },
+ "89": {
+  "t": "There had been some talk before, we suppose; today it is being concluded.",
+  "m": [
+   [
+    1,
+    "ବୋଧକରୁଁ",
+    "we suppose"
+   ],
+   [
+    3,
+    "କଥା",
+    "talk"
+   ]
+  ]
+ },
+ "91": {
+  "t": "Well, mother, won't that be good?",
+  "m": [
+   [
+    0,
+    "କି",
+    "well"
+   ],
+   [
+    4,
+    "ନାହିଁ",
+    "not"
+   ],
+   [
+    5,
+    "କି",
+    "(makes a question)"
+   ]
+  ]
+ },
+ "93": {
+  "t": "Yes, it will be good, of course; but have you looked into the matter of caste?",
+  "m": [
+   [
+    2,
+    "ତ",
+    "indeed"
+   ],
+   [
+    6,
+    "ବୁଝିଛୁ",
+    "have you checked"
+   ],
+   [
+    7,
+    "ନା",
+    "or not"
+   ]
+  ]
+ },
+ "95": {
+  "t": "What else have I been finding out all this while? He is a good Karana; what if the boy is poor, his caste is good.",
+  "m": [
+   [
+    2,
+    "ଯାଏ",
+    "until"
+   ],
+   [
+    3,
+    "ଆଉ",
+    "else"
+   ],
+   [
+    5,
+    "ବୁଝୁଥିଲି",
+    "was finding out"
+   ],
+   [
+    7,
+    "କରଣ",
+    "Karana (caste)"
+   ],
+   [
+    9,
+    "ପୁଅ",
+    "boy"
+   ],
+   [
+    10,
+    "ହେଲେ",
+    "even if (he's)"
+   ]
+  ]
+ },
+ "97": {
+  "t": "Don't go weighing money and riches; ask about caste first. Will he live in our house, though?",
+  "m": [
+   [
+    0,
+    "ଦନ",
+    "money"
+   ],
+   [
+    1,
+    "ଦଉଲତ",
+    "riches"
+   ],
+   [
+    2,
+    "ନାହିଁ",
+    "do not"
+   ],
+   [
+    3,
+    "ବିଚାର",
+    "consider"
+   ],
+   [
+    9,
+    "ରହିବ",
+    "will (he) stay"
+   ],
+   [
+    10,
+    "ତ",
+    "then?"
+   ]
+  ]
+ },
+ "99": {
+  "t": "If he doesn't stay with us, where else would he go? After all, they are only his uncle and aunt, aren't they? What more?",
+  "m": [
+   [
+    1,
+    "ନ",
+    "not"
+   ],
+   [
+    2,
+    "ରହି",
+    "staying"
+   ],
+   [
+    10,
+    "ନା",
+    "isn't it?"
+   ]
+  ]
+ },
+ "100": {
+  "t": "Rebati was sitting nearby eating rice. What she understood of the meaning of this talk, only she knows, but from that day we have been seeing a change in her manner.",
+  "m": [
+   [
+    0,
+    "ରେବତୀ",
+    "Rebati"
+   ],
+   [
+    1,
+    "ପାଖରେ",
+    "nearby"
+   ],
+   [
+    2,
+    "ବସି",
+    "sitting"
+   ],
+   [
+    3,
+    "ଭାତ",
+    "rice"
+   ],
+   [
+    4,
+    "ଖାଉଥିଲା",
+    "was eating"
+   ],
+   [
+    5,
+    "ଏହି",
+    "this"
+   ],
+   [
+    6,
+    "କଥାର",
+    "of the talk"
+   ],
+   [
+    7,
+    "ମର୍ମ",
+    "inner meaning"
+   ],
+   [
+    8,
+    "ସେ",
+    "she"
+   ],
+   [
+    9,
+    "କ’ଣ",
+    "what"
+   ],
+   [
+    10,
+    "ବୁଝିଲା",
+    "understood"
+   ],
+   [
+    11,
+    "ସେ",
+    "she"
+   ],
+   [
+    12,
+    "ଜାଣେ୍",
+    "knows"
+   ],
+   [
+    13,
+    "ମାତ୍ର",
+    "but"
+   ],
+   [
+    14,
+    "ସେହି",
+    "that"
+   ],
+   [
+    15,
+    "ଦିନଠାରୁ",
+    "from that day"
+   ],
+   [
+    16,
+    "ତାହାର",
+    "her"
+   ],
+   [
+    17,
+    "ଭାବଭଙ୍ଗୀ",
+    "manner, behaviour"
+   ],
+   [
+    18,
+    "ଅନ୍ୟରକମ",
+    "different"
+   ],
+   [
+    19,
+    "ଦେଖୁଅଛୁଁ",
+    "we are seeing"
+   ]
+  ]
+ },
+ "101": {
+  "t": "When Brother Basu teaches her in front of her father, she somehow feels shy; with reason or without, she keeps wanting to laugh, and she bows her head, presses her lips together and hides the laugh.",
+  "m": [
+   [
+    0,
+    "ତାକୁ",
+    "her"
+   ],
+   [
+    4,
+    "ପଢ଼ାଇଦେଲେ",
+    "when (he) teaches"
+   ],
+   [
+    5,
+    "କିପରି",
+    "somehow"
+   ],
+   [
+    6,
+    "ଗୋଟାଏ",
+    "a kind of"
+   ],
+   [
+    7,
+    "ଲାଗ",
+    "shyness"
+   ],
+   [
+    8,
+    "ମାଡ଼େ",
+    "comes over (her)"
+   ],
+   [
+    9,
+    "ଅକାରଣ",
+    "without reason"
+   ],
+   [
+    10,
+    "ସକାରଣ",
+    "with reason"
+   ],
+   [
+    12,
+    "ହସ",
+    "laughter"
+   ],
+   [
+    13,
+    "ମାଡ଼େ",
+    "comes over (her)"
+   ],
+   [
+    16,
+    "ପୋତି",
+    "bowing low"
+   ],
+   [
+    17,
+    "ଦେଇ",
+    "(completes 'bowing')"
+   ]
+  ]
+ },
+ "102": {
+  "t": "From now on, when Basu teaches, sometimes she reads very quietly, sometimes she only says 'hum, hum'; when the lesson ends she runs off indoors, laughing with her mouth shut.",
+  "m": [
+   [
+    5,
+    "ତୁନି",
+    "quietly"
+   ],
+   [
+    6,
+    "ତୁନି",
+    "quietly"
+   ],
+   [
+    19,
+    "ଘରକୁ",
+    "indoors"
+   ],
+   [
+    20,
+    "ପଳାଇଯାଏ",
+    "runs off"
+   ]
+  ]
+ },
+ "103": {
+  "t": "Every evening she holds the front door and watches for someone; when Basu comes she runs indoors, and will not come out even if called five times.",
+  "m": [
+   [
+    3,
+    "କବାଟକୁ",
+    "the door"
+   ],
+   [
+    6,
+    "ଚାହିଁଥାଏ",
+    "keeps watching"
+   ],
+   [
+    8,
+    "ଆସିଲେ",
+    "when (he) comes"
+   ],
+   [
+    9,
+    "ଘରକୁ",
+    "indoors"
+   ],
+   [
+    12,
+    "ଡାକରେ",
+    "at calls"
+   ],
+   [
+    13,
+    "ବାହାରେ",
+    "comes out"
+   ],
+   [
+    14,
+    "ନାହିଁ",
+    "not"
+   ]
+  ]
+ },
+ "105": {
+  "t": "Before one knew it, from one Panchami to another, two years have gone by."
+ },
+ "106": {
+  "t": "It is the Creator's law: no one's days go on the same for ever.",
+  "m": [
+   [
+    0,
+    "ବିଧାତାଙ୍କର",
+    "of the Creator"
+   ],
+   [
+    1,
+    "ବିଧାନ",
+    "law"
+   ],
+   [
+    2,
+    "କାହାର",
+    "anyone's"
+   ],
+   [
+    4,
+    "ସମାନ",
+    "the same"
+   ],
+   [
+    5,
+    "ଭାବରେ",
+    "way"
+   ]
+  ]
+ },
+ "107": {
+  "t": "A day in the month of Phagun; with no warning at all, cholera suddenly came from nowhere. In the morning word went round the village that the clerk Shyambandhu Mohanty had been struck by cholera.",
+  "m": [
+   [
+    0,
+    "ଫଗୁଣମାସିଆ",
+    "of Phagun month"
+   ],
+   [
+    2,
+    "କାହିଁ",
+    "anywhere"
+   ],
+   [
+    3,
+    "କିଛି",
+    "anything"
+   ],
+   [
+    14,
+    "ମହାନ୍ତିଙ୍କୁ",
+    "Mohanty"
+   ],
+   [
+    15,
+    "ବାଡ଼ି",
+    "cholera"
+   ],
+   [
+    16,
+    "ଧରିଛି",
+    "has seized"
+   ]
+  ]
+ },
+ "108": {
+  "t": "When cholera breaks out in a country village, screens and doors are shut.",
+  "m": [
+   [
+    3,
+    "ପଡ଼ିଲେ",
+    "when (it) strikes"
+   ],
+   [
+    4,
+    "ତାଟି",
+    "woven screen door"
+   ],
+   [
+    6,
+    "ପଡ଼ିଯାଏ",
+    "get shut"
+   ]
+  ]
+ },
+ "109": {
+  "t": "It is as if the old hag Cholera herself were going along the street with a basket on her hip, picking people up: so everyone thinks.",
+  "m": [
+   [
+    0,
+    "ବାଡ଼ି",
+    "cholera"
+   ],
+   [
+    3,
+    "ପରା",
+    "as if"
+   ],
+   [
+    8,
+    "ଗୋଟାଉଛି",
+    "picking up"
+   ],
+   [
+    11,
+    "ମଣନ୍ତି",
+    "imagine"
+   ]
+  ]
+ },
+ "110": {
+  "t": "No one will come to the door. What can two women do? The child goes in and out of the house, wailing loudly.",
+  "m": [
+   [
+    1,
+    "କାହାରି",
+    "anyone"
+   ],
+   [
+    2,
+    "ଆସିବାର",
+    "coming"
+   ],
+   [
+    4,
+    "ମାଇକିନିଆ",
+    "women"
+   ],
+   [
+    9,
+    "ଡକା",
+    "loud cry"
+   ],
+   [
+    10,
+    "ପାଡ଼ି",
+    "letting out"
+   ],
+   [
+    11,
+    "ଘର",
+    "indoors"
+   ],
+   [
+    12,
+    "ବାହାର",
+    "out"
+   ],
+   [
+    13,
+    "ହେଉଛି",
+    "is going"
+   ]
+  ]
+ },
+ "111": {
+  "m": [
+   [
+    3,
+    "ଛାଡ଼ି",
+    "leaving"
+   ]
+  ]
+ },
+ "112": {
+  "t": "He has no fear, no dread, no thought for his own body; sitting by Shyambandhu, he keeps stroking his legs and putting water into his mouth drop by drop.",
+  "m": [
+   [
+    7,
+    "ଭାବନା",
+    "worry"
+   ],
+   [
+    12,
+    "ଗୋଡ଼ରେ",
+    "on the legs"
+   ],
+   [
+    14,
+    "ବୁଲାଉଥାଏ",
+    "keeps stroking"
+   ],
+   [
+    18,
+    "ମୁହଁରେ",
+    "into the mouth"
+   ],
+   [
+    19,
+    "ଦେଉଥାଏ",
+    "keeps giving"
+   ]
+  ]
+ },
+ "113": {
+  "t": "Around mid-afternoon Shyambandhu looked at Basu's face and said, slurring and stumbling,",
+  "m": [
+   [
+    1,
+    "ତିନିପ୍ରହର",
+    "mid-afternoon"
+   ],
+   [
+    6,
+    "ଚାହିଁ",
+    "looking"
+   ],
+   [
+    7,
+    "ଖନେଇ",
+    "slurring"
+   ],
+   [
+    8,
+    "ଖନେଇ",
+    "slurring"
+   ]
+  ]
+ },
+ "114": {
+  "m": [
+   [
+    0,
+    "ବାଁ",
+    "'Ba-' (of Basu)"
+   ],
+   [
+    1,
+    "ସୁଁ",
+    "'-su' (of Basu)"
+   ],
+   [
+    2,
+    "ଏଁ",
+    "broken sound"
+   ],
+   [
+    3,
+    "ବଁ",
+    "broken sound"
+   ],
+   [
+    4,
+    "ଆଁ",
+    "broken sound"
+   ],
+   [
+    5,
+    "ଗିଁ",
+    "broken sound"
+   ],
+   [
+    6,
+    "ଲା",
+    "broken sound"
+   ]
+  ]
+ },
+ "116": {
+  "t": "Rebati rolls on the ground. Hearing it, people in the village said, \"So it's all over.\"",
+  "m": [
+   [
+    8,
+    "ହୋଇଗଲା",
+    "it's over"
+   ],
+   [
+    9,
+    "ପରା",
+    "it seems"
+   ]
+  ]
+ },
+ "117": {
+  "t": "In no time, by evening, all was over. What could they do? Basudev was a mere youngster, and the other two were women of the house.",
+  "m": [
+   [
+    3,
+    "କିଛି",
+    "anything"
+   ],
+   [
+    4,
+    "ନାହିଁ",
+    "not left"
+   ],
+   [
+    6,
+    "କରିବେ",
+    "will they do"
+   ],
+   [
+    7,
+    "ବାସୁଦେବଟା",
+    "young Basudev"
+   ],
+   [
+    8,
+    "କାଲିକା",
+    "only yesterday's"
+   ],
+   [
+    9,
+    "ପିଲା",
+    "child"
+   ],
+   [
+    10,
+    "ଆଉ",
+    "the other"
+   ],
+   [
+    12,
+    "ଭୁଆସୁଣୀ",
+    "married women"
+   ]
+  ]
+ },
+ "118": {
+  "t": "Bana Sethi, the village washerman, is a man who knows about such things; in his lifetime he has seen off fifty or sixty of the dead.",
+  "m": [
+   [
+    1,
+    "ବନ",
+    "Bana (a name)"
+   ],
+   [
+    5,
+    "ଜାଣିବା",
+    "knowing"
+   ],
+   [
+    6,
+    "ଶୁଣିବା",
+    "experienced"
+   ],
+   [
+    9,
+    "ଦେହକରେ",
+    "in his lifetime"
+   ],
+   [
+    13,
+    "ପାର",
+    "seen off"
+   ],
+   [
+    14,
+    "କଲାଣି",
+    "has done"
+   ]
+  ]
+ },
+ "119": {
+  "t": "Today or tomorrow, go he must; and there was the hope of getting a couple of pieces of clothing too.",
+  "m": [
+   [
+    1,
+    "ହେଲେ",
+    "be it"
+   ],
+   [
+    3,
+    "ହେବ",
+    "will have"
+   ],
+   [
+    5,
+    "ହେଲେ",
+    "be it"
+   ],
+   [
+    7,
+    "ହେବ",
+    "will have"
+   ],
+   [
+    8,
+    "ଲୁଗାପଟା",
+    "clothes"
+   ],
+   [
+    9,
+    "ଦି’ଖଣ୍ଡ",
+    "two pieces"
+   ],
+   [
+    10,
+    "ମଧ୍ୟ",
+    "also"
+   ]
+  ]
+ },
+ "120": {
+  "t": "Tying a towel tight round his waist and slinging an axe over his shoulder, he turned up.",
+  "m": [
+   [
+    0,
+    "ଗାମୁଛାଟାଏ",
+    "a thin towel"
+   ],
+   [
+    2,
+    "ଭିଡ଼ିଦେଇ",
+    "tying tightly"
+   ],
+   [
+    3,
+    "କୁରାଢ଼ୀଟାଏ",
+    "an axe"
+   ],
+   [
+    5,
+    "ପକାଇ",
+    "slinging"
+   ]
+  ]
+ },
+ "121": {
+  "t": "Theirs was the only Karana household in the village. Mother-in-law, daughter-in-law and Basudev, the three of them, bearing the load together, carried out the last rites.",
+  "m": [
+   [
+    1,
+    "କରଣ",
+    "Karana (caste)"
+   ],
+   [
+    3,
+    "ଘରକ",
+    "one household"
+   ],
+   [
+    8,
+    "ଧରାଧରି",
+    "holding together"
+   ],
+   [
+    10,
+    "କର୍ମ",
+    "last rites"
+   ]
+  ]
+ },
+ "122": {
+  "t": "My hand will move no further to write what happened at that time. By the time they came back from the cremation ground, the morning star had risen.",
+  "m": [
+   [
+    4,
+    "ଆଉ",
+    "any more"
+   ],
+   [
+    6,
+    "ଚଳୁ",
+    "move"
+   ],
+   [
+    9,
+    "ଫେରି",
+    "back"
+   ]
+  ]
+ },
+ "123": {
+  "t": "No sooner had they got home than Rebati's mother had to go out with loose motions; in no time, by midday, word was all over the village: Rebati's mother is no more.",
+  "m": [
+   [
+    0,
+    "ଘରେ",
+    "into the house"
+   ],
+   [
+    1,
+    "ପଶିବା",
+    "entering"
+   ],
+   [
+    2,
+    "ମାତ୍ରକେ",
+    "as soon as"
+   ],
+   [
+    3,
+    "ରେବତୀମା",
+    "Rebati's mother"
+   ],
+   [
+    4,
+    "ପୋଖରୀପାଣି",
+    "loose motions (polite)"
+   ],
+   [
+    5,
+    "ଗଲା",
+    "went"
+   ],
+   [
+    6,
+    "ଦେଖୁଁ",
+    "in no time"
+   ],
+   [
+    7,
+    "ଦେଖୁଁ",
+    "in no time"
+   ],
+   [
+    8,
+    "ଦିନ",
+    "day"
+   ],
+   [
+    9,
+    "ଦ୍ବିପ୍ରହର",
+    "midday"
+   ],
+   [
+    10,
+    "ବେଳେ",
+    "at the time"
+   ],
+   [
+    11,
+    "ଗ୍ରାମରେ",
+    "in the village"
+   ],
+   [
+    12,
+    "ହାଟ",
+    "common talk"
+   ],
+   [
+    13,
+    "ହେଲା",
+    "became"
+   ],
+   [
+    14,
+    "ରେବତୀ",
+    "Rebati's"
+   ],
+   [
+    15,
+    "ମା",
+    "mother"
+   ],
+   [
+    16,
+    "ନାହିଁ",
+    "is no more"
+   ]
+  ]
+ },
+ "124": {
+  "m": [
+   [
+    2,
+    "କାହାରି",
+    "anyone"
+   ]
+  ]
+ },
+ "125": {
+  "t": "One man has a silk umbrella over his palanquin; another gets the whip on top of his fetters. The days are passing for all, and will pass for all.",
+  "m": [
+   [
+    0,
+    "କାହାର",
+    "one person's"
+   ],
+   [
+    3,
+    "ପାଟଛତା",
+    "silk umbrella"
+   ],
+   [
+    4,
+    "କାହାର",
+    "another's"
+   ],
+   [
+    5,
+    "ବେଢ଼ି",
+    "fetters"
+   ],
+   [
+    6,
+    "ଉପରେ",
+    "on top of"
+   ]
+  ]
+ },
+ "127": {
+  "m": [
+   [
+    4,
+    "ଥିଲେ",
+    "were there"
+   ],
+   [
+    5,
+    "ତହବିଲ",
+    "cash account"
+   ],
+   [
+    6,
+    "ବାକି",
+    "owing"
+   ],
+   [
+    11,
+    "ଆସି",
+    "coming"
+   ],
+   [
+    12,
+    "ବାନ୍ଧି",
+    "tying"
+   ]
+  ]
+ },
+ "128": {
+  "t": "We know that Shyambandhu treated the landlord's money like an offering made to Shiva, which no one may keep; if even one rupee was collected, he could not sleep until he had paid it in at the landlord's office.",
+  "m": [
+   [
+    5,
+    "ଶିବନିର୍ମାଲ୍ୟ",
+    "offering to Shiva"
+   ],
+   [
+    7,
+    "ଜ୍ଞାନ",
+    "regard"
+   ],
+   [
+    9,
+    "ଟଙ୍କାଟିଏ",
+    "one rupee"
+   ],
+   [
+    11,
+    "ହେଲେ",
+    "when"
+   ],
+   [
+    12,
+    "ଜମିଦାର",
+    "landlord's"
+   ],
+   [
+    13,
+    "କଚେରିରେ",
+    "at the office"
+   ],
+   [
+    14,
+    "ପୈଠ",
+    "deposit"
+   ],
+   [
+    19,
+    "ନାହିଁ",
+    "not"
+   ]
+  ]
+ },
+ "129": {
+  "t": "But whether or not any money was owing from him, the two cows gave plenty of milk, and the landlord had long known it.",
+  "m": [
+   [
+    2,
+    "ଉପରେ",
+    "against (him)"
+   ],
+   [
+    4,
+    "ଥାଉ",
+    "there be"
+   ],
+   [
+    7,
+    "ଥାଉ",
+    "there be"
+   ],
+   [
+    10,
+    "ବଡ଼",
+    "very"
+   ],
+   [
+    11,
+    "ଦୁଧିଆଳୀ",
+    "good milkers"
+   ],
+   [
+    15,
+    "ଜମିଦାରଙ୍କ",
+    "to the landlord"
+   ],
+   [
+    16,
+    "ଜଣାଥିଲା",
+    "was known"
+   ]
+  ]
+ },
+ "130": {
+  "t": "Besides that, he has taken back the three maans of land he had given him to farm.",
+  "m": [
+   [
+    4,
+    "ଯେ",
+    "which"
+   ],
+   [
+    5,
+    "ତିନିମାଣ",
+    "three land units"
+   ],
+   [
+    9,
+    "ଛଡ଼ାଇ",
+    "taking away"
+   ],
+   [
+    10,
+    "ନେଲେଣି",
+    "has taken"
+   ]
+  ]
+ },
+ "131": {
+  "t": "And why should the farmhand stay on in the house any longer? He left on the day of Dola Purnima.",
+  "m": [
+   [
+    1,
+    "ବା",
+    "anyway"
+   ],
+   [
+    3,
+    "ଆଉ",
+    "any longer"
+   ],
+   [
+    4,
+    "କିଆଁ",
+    "why"
+   ],
+   [
+    5,
+    "ରହିବ",
+    "would stay"
+   ]
+  ]
+ },
+ "132": {
+  "t": "The two bullocks had been sold for seventeen and a half rupees; what was left after paying for the funeral rites of the two, eked out carefully, lasted a month.",
+  "m": [
+   [
+    1,
+    "ଦୁଇଟା",
+    "two"
+   ],
+   [
+    6,
+    "ଯାଇଥିଲା",
+    "had been"
+   ],
+   [
+    8,
+    "କ୍ରିୟାରେ",
+    "on funeral rites"
+   ],
+   [
+    10,
+    "ଯାଇ",
+    "going out"
+   ],
+   [
+    13,
+    "ସଟାବଟା",
+    "scrimping"
+   ]
+  ]
+ },
+ "133": {
+  "t": "Today a water pot, tomorrow a piece of brassware: by selling and pawning, another month went by.",
+  "m": [
+   [
+    1,
+    "ଢାଳଟା",
+    "the water pot"
+   ],
+   [
+    3,
+    "ପିତ୍ତଳଟା",
+    "the brassware"
+   ],
+   [
+    4,
+    "ବିକାବଟା",
+    "selling"
+   ],
+   [
+    5,
+    "ବନ୍ଧାଛନ୍ଦାରେ",
+    "by pawning"
+   ],
+   [
+    6,
+    "ଆଉ",
+    "another"
+   ]
+  ]
+ },
+ "134": {
+  "t": "Basu comes to the house twice a day, stays until a ghadi into the night, and goes to his lodging when grandmother and granddaughter go to bed.",
+  "m": [
+   [
+    2,
+    "ଓଳି",
+    "times of day"
+   ],
+   [
+    6,
+    "ଘଡ଼ିଏ",
+    "one ghadi"
+   ],
+   [
+    12,
+    "ଗଲେ",
+    "when (they) go"
+   ],
+   [
+    13,
+    "ବସାକୁ",
+    "to his lodging"
+   ]
+  ]
+ },
+ "135": {
+  "m": [
+   [
+    8,
+    "କେହି",
+    "either one"
+   ]
+  ]
+ },
+ "136": {
+  "t": "If he pressed something on them, it just lay in the wall niche. Realising this, Basu gave no more.",
+  "m": [
+   [
+    0,
+    "ବଳେଇ",
+    "insisting"
+   ],
+   [
+    1,
+    "ବଳେଇ",
+    "insisting"
+   ],
+   [
+    5,
+    "ଠଣାରେ",
+    "in wall niche"
+   ],
+   [
+    6,
+    "ପଡ଼ିଥାଏ",
+    "lies unused"
+   ]
+  ]
+ }
+}

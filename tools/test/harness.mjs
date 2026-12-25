@@ -64,7 +64,8 @@ export async function open({ engine = 'chromium', viewport = { width: 390, heigh
   const page = await context.newPage();
   const problems = [];
   page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
-  page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text()}`); });
+  // report-only policy notes come from a header Cloudflare adds to the zone, not from the app
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('[Report Only]')) problems.push(`console: ${m.text()}`); });
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url().replace(TEST_KEY, '…')}`); });
   await page.route('**/__say/*', (route) => {
     const file = Buffer.from(route.request().url().split('/__say/')[1], 'base64url').toString();

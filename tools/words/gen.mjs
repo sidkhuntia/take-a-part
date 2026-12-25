@@ -29,25 +29,26 @@ async function meanings(id, language, lines) {
   const system = `You help an adult who is learning to read ${language}. Story: ${GLOSSARY[id]}
 You get numbered lines, each with its words listed in order. For every line give:
 "t": a plain, faithful English translation of that line (a line may be only part of a sentence; translate just that part, add nothing),
-"m": an array with one short English meaning (1 to 4 words) for EACH listed word, in the same order and the same count, as used in this line.
-Reply with JSON only: {"lines":[{"n":1,"t":"...","m":["..."]}]}`;
+"m": one [word, meaning] pair for EACH listed word, in the same order. Copy the word exactly. The meaning is 1 to 4 plain English words for THAT word alone as used in this line, never for its neighbour. No grammar terms: for small grammar words say what they do, like "to", "of", "(marks who did it)".
+Reply with JSON only: {"lines":[{"n":1,"t":"...","m":[["word","meaning"]]}]}`;
   const ask = (batch) => batch.map((l) => `${l.n}. ${l.text}\n   words (${l.words.length}): ${l.words.map((w, i) => `${i + 1}:${w}`).join(' ')}`).join('\n');
   const out = {};
   const INDIC = /[\u0900-\u097F\u0B00-\u0B7F]/; // an "English" answer still in Indian script is a failure
   const english = (x) => typeof x === 'string' && x.trim() && !INDIC.test(x.replace(/[\u0964\u0965]/g, ''));
-  const good = (l, got) => got && english(got.t) && Array.isArray(got.m) && got.m.length === l.words.length && got.m.every(english);
+  // each meaning must come back beside its own word, so a skipped or merged word can't shift the rest
+  const good = (l, got) => got && english(got.t) && Array.isArray(got.m) && got.m.length === l.words.length && got.m.every((p, i) => Array.isArray(p) && bare(String(p[0])) === l.words[i] && english(p[1]));
   async function request(batch, salt) {
-    const r = await chat([{ role: 'system', content: system }, { role: 'user', content: ask(batch) }], { max_tokens: 3000, salt });
+    const r = await chat([{ role: 'system', content: system }, { role: 'user', content: ask(batch) }], { max_tokens: 4000, salt });
     let list = [];
     try { list = parse(r.text).lines; } catch { /* handled by the length check */ }
     return batch.filter((l) => {
       const got = list.find((x) => Number(x.n) === l.n);
-      if (good(l, got)) { out[l.n] = { t: got.t, m: got.m }; return false; }
+      if (good(l, got)) { out[l.n] = { t: got.t, m: got.m.map((p) => p[1].trim()) }; return false; }
       return true;
     });
   }
   const batches = [];
-  for (let i = 0; i < lines.length; i += 6) batches.push(lines.slice(i, i + 6));
+  for (let i = 0; i < lines.length; i += 4) batches.push(lines.slice(i, i + 4));
   const failed = [];
   await pool(batches, 3, async (b) => failed.push(...await request(b)));
   for (const l of failed) {
@@ -72,8 +73,24 @@ Reply with JSON only: {"lines":[{"n":1,"t":"...","m":["..."]}]}`;
   return out;
 }
 
-// Hand corrections where the model got a line wrong (our English, never story text).
+// Corrections to the model's English (never to story text). content/overrides/<id>.json is keyed by
+// the line's text with meanings by word; content/overrides/review/*.json come from the line-by-line
+// review, keyed by line number with [position, word, meaning] so a stale entry can't land elsewhere.
 function applyOverrides(data, id, lines) {
+  const dir = path.join(root, 'content/overrides/review');
+  for (const name of fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.startsWith(`${id}-`)).sort() : []) {
+    for (const [n, fix] of Object.entries(read(`content/overrides/review/${name}`))) {
+      const l = lines.find((x) => x.n === +n);
+      if (!l) continue;
+      const entry = (data.lines[l.n] ??= {});
+      if (fix.t) entry.t = fix.t;
+      entry.m ??= l.words.map(() => null);
+      for (const [i, word, meaning] of fix.m || []) {
+        if (l.words[i] === word.normalize('NFC')) entry.m[i] = meaning;
+        else console.log(name, 'line', n, 'position', i, 'is not', word);
+      }
+    }
+  }
   const file = `content/overrides/${id}.json`;
   if (!fs.existsSync(path.join(root, file))) return;
   for (const [text, fix] of Object.entries(read(file))) {
@@ -94,7 +111,9 @@ for (const [id, story] of Object.entries(scenes)) {
   const save = () => fs.writeFileSync(path.join(root, file), JSON.stringify(data));
 
   if (stage === 'text') {
-    for (const [n, got] of Object.entries(await meanings(id, story.language, lines))) Object.assign((data.lines[n] ??= {}), got);
+    const fresh = await meanings(id, story.language, lines);
+    // a line with no checked meanings shows none, never an older unchecked list
+    for (const l of lines) { const e = (data.lines[l.n] ??= {}); delete e.t; delete e.m; Object.assign(e, fresh[l.n]); }
     for (const l of lines) (data.lines[l.n] ??= {}).r = l.words.map(id === 'rebati' ? romanizeOdia : romanizeHindi);
     for (const w of unique) if (data.words[w]) delete data.words[w].r;
     applyOverrides(data, id, lines);

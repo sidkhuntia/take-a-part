@@ -42,6 +42,7 @@ Exact per-call ledger: `~/.config/take-a-part/ledger.jsonl` (the client in `tool
 | ~132 | casting, voice audition, 651 line clips, featured-scene word data |
 | ~176 | all word data, speech measurement (280 synthetic readings) |
 | ~201 | 2,813 word clips |
+| ~206 | word meanings regenerated with per-word echo (local ledger) |
 | + about 10 per full live test pass | STT only, counted by the site's meter, not the local ledger |
 
 Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.config/take-a-part/test.key)"` (seconds x 0.49/60 = credits).
@@ -66,8 +67,8 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 - [x] Casting and verbatim verification
 - [x] Audio and word data generation
 - [x] App, Worker, caps: deployed
-- [ ] Tests: `BASE=https://takeapart.sidkhuntia.in node tools/test/run.mjs` (logs in private/pass-*.log). Need two clean passes in a row
-- [ ] Fresh judge review (first one running)
+- [ ] Tests: `BASE=https://takeapart.sidkhuntia.in node tools/test/run.mjs` (logs in private/pass-*.log). Need two clean passes in a row on the final build. Passes 1-4: 50/72, 69/70, 72/74, 76/77 (every failure was a test-script fault or a bug since fixed)
+- [ ] Fresh judge review with nothing important. Reviews 1-3 found: waits/double taps/Hear it; romanization and Done; shifted and wrong word meanings. All fixed; meanings regenerated and proofread (content/overrides/review/)
 - [x] README, demo script (docs/), social posts, feedback draft
 - [ ] Extras after polish: third story, two readers taking two parts
 - [ ] Leaderboard "Send update" (owner agreed: submit once live and after they share post links)

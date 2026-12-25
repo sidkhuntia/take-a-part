@@ -98,7 +98,7 @@ It reads the test key from `~/.config/take-a-part/test.key`.
 ## Limits
 
 - Tested with synthetic voices only so far. Real slow readers will find things we have not.
-- Word meanings and translations are machine-written; some will be wrong.
+- Word meanings and translations are drafted by sarvam-105b-conversations, then proofread line by line by an AI reviewer (`content/overrides/`), not by a native speaker. Some will still be wrong, Odia especially. The draft attached meanings to neighbouring words in places, so each meaning now has to come back beside its own word.
 - Odia recognition fills in words more readily than Hindi, so a mumbled Odia line may be accepted.
 
 ## Credits and licences

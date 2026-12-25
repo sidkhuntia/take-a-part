@@ -100,7 +100,9 @@ details p { margin-bottom: 8px; }
 .line.now { background: var(--surface); opacity: 1; }
 .line.mine .who { color: var(--accent); }
 .line.mine.now { background: var(--mark-soft); }
-.w { border-radius: 4px; cursor: pointer; padding: 0.02em 0; transition: background-color var(--fast); -webkit-tap-highlight-color: transparent; }
+.w { position: relative; border-radius: 4px; cursor: pointer; padding: 0.02em 0; transition: background-color var(--fast); -webkit-tap-highlight-color: transparent; }
+/* a two-letter word is 13px wide: give the finger more to hit */
+.w::after { content: ''; position: absolute; inset: -6px -2px; }
 .w.heard, .w.heard:hover { background: var(--mark); box-shadow: 0 0 0 2px var(--mark); }
 
 .dock { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--rule); padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); }

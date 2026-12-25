@@ -99,8 +99,8 @@ function wait4(story, sceneId, part) {
     if (l.speaker === part) break;
     seconds += l.dur;
   }
-  if (seconds < 45) return `first in ${Math.max(5, Math.round(seconds / 5) * 5)} s`;
-  return `first after ${Math.round(seconds / 60)} min`;
+  if (seconds < 45) return `you start after ${Math.max(5, Math.round(seconds / 5) * 5)} s`;
+  return `you start after ${Math.round(seconds / 60)} min`;
 }
 function remember() {
   history.replaceState(history.state, '', `?${new URLSearchParams({ story: choice.story, scene: choice.scene, as: choice.as })}`);
@@ -407,6 +407,7 @@ async function endTurn() {
   const reading = take(chunks);
   if (!reading) {
     S.mode = 'unsure';
+    mark([]); // nothing was said, so nothing may stay marked (silence can come back as a short word)
     return dock(`<p class="status" role="status">I didn’t hear anything.</p>${buttons(['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Try again', true])}`, true);
   }
   const n = t.want.length, count = t.heard.filter(Boolean).length;
@@ -417,7 +418,7 @@ async function endTurn() {
   // one tap), whether the reader pressed Done or just stopped.
   if (!t.live || (!answered && !text) || enough) return accept();
   S.mode = 'unsure';
-  dock(`<p class="status" role="status">${count ? 'I caught the marked words.' : 'I couldn’t make out the line.'} Another go?</p>${buttons(['keep', 'Keep it'], ['skip', 'Skip'], ['again', 'Read again', true])}`, true);
+  dock(`<p class="status" role="status">${count ? 'I caught the marked words.' : 'I couldn’t make out the line.'} Another go?</p>${buttons(['keep', 'Keep it'], ['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Retry', true])}`, true);
 }
 
 async function accept() {

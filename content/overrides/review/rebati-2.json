@@ -1,0 +1,2403 @@
+{
+ "137": {
+  "t": "He takes a paisa or two from the old woman and buys provisions; those two paise worth of provisions last eight or ten days.",
+  "m": [
+   [
+    1,
+    "ପାଖରୁ",
+    "from"
+   ],
+   [
+    10,
+    "ସଉଦାରେ",
+    "with provisions"
+   ]
+  ]
+ },
+ "138": {
+  "t": "The thatch of the house has blown off; it needs thatching again.",
+  "m": [
+   [
+    1,
+    "ଚାଳ",
+    "thatched roof"
+   ],
+   [
+    2,
+    "ଉଡ଼ିଗଲାଣି",
+    "has blown off"
+   ],
+   [
+    3,
+    "ଛାଉଣି",
+    "thatching"
+   ]
+  ]
+ },
+ "139": {
+  "t": "Basu has bought two rupees' worth of straw and stacked it in the back garden, but with no one's help the thatching has not been done.",
+  "m": [
+   [
+    2,
+    "ଟଙ୍କାର",
+    "rupees' worth"
+   ],
+   [
+    4,
+    "କିଣି",
+    "having bought"
+   ],
+   [
+    5,
+    "ବାଡ଼ିରେ",
+    "in the back garden"
+   ],
+   [
+    6,
+    "ଗଦେଇଅଛି",
+    "has piled up"
+   ],
+   [
+    7,
+    "ଶରଣ",
+    "help, support"
+   ],
+   [
+    9,
+    "ଛପରବନ୍ଦି",
+    "roof thatching"
+   ],
+   [
+    10,
+    "ହୋଇପାରି",
+    "could be done"
+   ]
+  ]
+ },
+ "141": {
+  "t": "Crying and crying, she collapses on the floor and spends the night right there. Rebati, sobbing, falls down beside her.",
+  "m": [
+   [
+    0,
+    "କାନ୍ଦି",
+    "crying"
+   ],
+   [
+    1,
+    "କାନ୍ଦି",
+    "crying"
+   ],
+   [
+    2,
+    "ତଳେ",
+    "on the floor"
+   ],
+   [
+    8,
+    "ଧକେଇ",
+    "sobbing"
+   ],
+   [
+    9,
+    "ଧକେଇ",
+    "sobbing"
+   ],
+   [
+    10,
+    "ପାଖରେ",
+    "beside her"
+   ]
+  ]
+ },
+ "142": {
+  "t": "The old woman can no longer see well; she has become like a madwoman.",
+  "m": [
+   [
+    1,
+    "ଆଖିକି",
+    "to the eyes"
+   ],
+   [
+    4,
+    "ଦିଶୁ",
+    "be visible"
+   ],
+   [
+    5,
+    "ନାହିଁ",
+    "not"
+   ]
+  ]
+ },
+ "144": {
+  "t": "All this sorrow, all this misery: Rebati is the root cause of it all, she has by now firmly concluded in her mind.",
+  "m": [
+   [
+    1,
+    "ଯେ",
+    "(adds emphasis)"
+   ],
+   [
+    4,
+    "ଯେ",
+    "(adds emphasis)"
+   ],
+   [
+    11,
+    "ସେ",
+    "she"
+   ]
+  ]
+ },
+ "145": {
+  "t": "Because Rebati took lessons, the son died, the daughter-in-law died, the ploughman left, the ox was sold, and the landlord's people tied up the cow and took it away.",
+  "m": [
+   [
+    1,
+    "ପାଠ",
+    "lessons"
+   ],
+   [
+    11,
+    "ଜମିଦାରଘର",
+    "landlord's household"
+   ]
+  ]
+ },
+ "146": {
+  "t": "Rebati is ill-omened, she is ill-mannered, she is a luckless wretch.",
+  "m": [
+   [
+    1,
+    "କୁଲକ୍ଷଣୀ",
+    "ill-omened girl"
+   ],
+   [
+    3,
+    "କୁଢଙ୍ଗୀ",
+    "ill-mannered girl"
+   ],
+   [
+    5,
+    "ଲକ୍ଷ୍ମୀଛାଡ଼ୀ",
+    "luckless wretch"
+   ]
+  ]
+ },
+ "148": {
+  "m": [
+   [
+    7,
+    "ଯାଉଥାଏ",
+    "keeps on"
+   ]
+  ]
+ },
+ "149": {
+  "t": "She sits like a piece of wood, her face covered, by the back door or else in a corner of the house."
+ },
+ "150": {
+  "t": "Basu is also to blame; for Rebati had not studied all this while, and it was he, after all, who came and taught her.",
+  "m": [
+   [
+    12,
+    "ସିନା",
+    "after all"
+   ],
+   [
+    14,
+    "ଦେଲା",
+    "did it"
+   ]
+  ]
+ },
+ "151": {
+  "t": "But the old woman cannot say anything to Basu; without Basu the household cannot run even for a moment, and besides, the tangle with the landlord's house is not yet settled.",
+  "m": [
+   [
+    9,
+    "ଦଣ୍ଡେ",
+    "even a moment"
+   ],
+   [
+    10,
+    "ଅଚଳ",
+    "cannot run"
+   ],
+   [
+    13,
+    "ଲଟ",
+    "tangled dealings"
+   ],
+   [
+    14,
+    "ଛିଡ଼ି",
+    "settled"
+   ]
+  ]
+ },
+ "152": {
+  "t": "People from the landlord's house come asking for this account one day, that account the next.",
+  "m": [
+   [
+    2,
+    "ଆସି",
+    "comes"
+   ],
+   [
+    4,
+    "ହିସାବଟା",
+    "account"
+   ],
+   [
+    6,
+    "ସେ",
+    "that"
+   ],
+   [
+    7,
+    "ହିସାବଟା",
+    "account"
+   ]
+  ]
+ },
+ "153": {
+  "t": "If not Basu, who would read through the bundle of records and pull out the right leaf?",
+  "m": [
+   [
+    1,
+    "ନହେଲେ",
+    "if not"
+   ],
+   [
+    2,
+    "ପାଞ୍ଜି",
+    "records"
+   ],
+   [
+    4,
+    "ପଢ଼ି",
+    "reading"
+   ],
+   [
+    5,
+    "ପତର",
+    "leaf, page"
+   ],
+   [
+    6,
+    "କାଢ଼ି",
+    "taking out"
+   ],
+   [
+    7,
+    "ଦେବ",
+    "will (for her)"
+   ]
+  ]
+ },
+ "154": {
+  "t": "When Basu is not there, she sometimes states her own opinion in plain words."
+ },
+ "155": {
+  "t": "Rebati is now no longer that playful figure moving about the house and courtyard; no one has heard her voice any more; since the day her parents died, no one has seen her at the front door.",
+  "m": [
+   [
+    6,
+    "ପ୍ରତିମା",
+    "figure, image"
+   ],
+   [
+    8,
+    "ତାହା",
+    "her"
+   ],
+   [
+    10,
+    "ଆଉ",
+    "any more"
+   ],
+   [
+    13,
+    "ନାହିଁ",
+    "has not"
+   ],
+   [
+    14,
+    "ବାପ",
+    "father"
+   ],
+   [
+    16,
+    "ଗଲାଦିନୁ",
+    "since they died"
+   ],
+   [
+    19,
+    "ଆଉ",
+    "any more"
+   ],
+   [
+    22,
+    "ନାହିଁ",
+    "has not"
+   ]
+  ]
+ },
+ "156": {
+  "t": "For several days she wailed aloud; now she no longer cries loudly; but day and night her two big eyes brim with water, like little blue water lilies.",
+  "m": [
+   [
+    0,
+    "କେତେ",
+    "many"
+   ],
+   [
+    3,
+    "ଭୋ",
+    "loud wail"
+   ],
+   [
+    4,
+    "ଭୋ",
+    "loud wail"
+   ],
+   [
+    6,
+    "ଡକା",
+    "cries, shouts"
+   ],
+   [
+    7,
+    "ପାରୁଥିଲା",
+    "was letting out"
+   ],
+   [
+    9,
+    "ଆଉ",
+    "any longer"
+   ],
+   [
+    16,
+    "ତାହାର",
+    "her"
+   ],
+   [
+    27,
+    "ହେଉଥାଏ",
+    "stays"
+   ]
+  ]
+ },
+ "157": {
+  "t": "Her little life, and her mind, smaller still, have been utterly broken.",
+  "m": [
+   [
+    0,
+    "ତାହାର",
+    "her"
+   ],
+   [
+    3,
+    "ତହିଁରୁ",
+    "than that"
+   ],
+   [
+    7,
+    "ଏକାବେଳକେ",
+    "completely"
+   ]
+  ]
+ },
+ "158": {
+  "t": "For her, day and night are now the same.",
+  "m": [
+   [
+    0,
+    "ତା",
+    "her"
+   ]
+  ]
+ },
+ "159": {
+  "t": "There is no light in the sun, no darkness in the night; the whole world is empty!",
+  "m": [
+   [
+    6,
+    "ସମସ୍ତ",
+    "whole"
+   ],
+   [
+    7,
+    "ଜଗତ୍ଶୂନ୍ୟ",
+    "world is empty"
+   ]
+  ]
+ },
+ "160": {
+  "t": "Only the image of her parents fills her heart.",
+  "m": [
+   [
+    2,
+    "ମୂର୍ତ୍ତି",
+    "image"
+   ]
+  ]
+ },
+ "161": {
+  "t": "Mother is sitting here, father is walking past; in her eyes only these two appear.",
+  "m": [
+   [
+    6,
+    "ତାହା",
+    "her"
+   ]
+  ]
+ },
+ "162": {
+  "t": "Father and mother have died and will not come back; this she cannot believe.",
+  "m": [
+   [
+    10,
+    "ସେ",
+    "she"
+   ]
+  ]
+ },
+ "163": {
+  "t": "No hunger in her stomach, no sleep in her eyes; day and night, every moment, she thinks of her father and mother.",
+  "m": [
+   [
+    11,
+    "ଧ୍ୟାନ",
+    "deep thought"
+   ]
+  ]
+ },
+ "164": {
+  "t": "For fear of Grandmother she sits down to eat. She hardly gets up from the floor. Her body is just skin and bone, frail and shaky.",
+  "m": [
+   [
+    0,
+    "ଜେଜୀମା",
+    "of grandmother"
+   ],
+   [
+    1,
+    "ଡରରେ",
+    "for fear"
+   ],
+   [
+    8,
+    "ଦେହରେ",
+    "on the body"
+   ],
+   [
+    12,
+    "ଧୁଡ଼ଧୁଡ଼",
+    "frail, shaky"
+   ]
+  ]
+ },
+ "165": {
+  "m": [
+   [
+    8,
+    "ଆଖି",
+    "eyes"
+   ],
+   [
+    9,
+    "ଦୁଇଟାରେ",
+    "with both"
+   ],
+   [
+    10,
+    "ଜଳଜଳ",
+    "wide and bright"
+   ],
+   [
+    19,
+    "ପକାଇ",
+    "letting out"
+   ]
+  ]
+ },
+ "167": {
+  "t": "At such times she is aware of nothing else: Basudev in her eyes, Basudev in her thoughts, her whole heart filled with Basudev.",
+  "m": [
+   [
+    4,
+    "ଜ୍ଞାନ",
+    "awareness"
+   ],
+   [
+    5,
+    "ନଥାଏ",
+    "is not there"
+   ]
+  ]
+ },
+ "168": {
+  "t": "Counted on the fingers, it is five months today since Shyamabandhu died. On a day in the month of Jyeshtha, right at midday, Basu called at the door.",
+  "m": [
+   [
+    2,
+    "ଆଜିକୁ",
+    "as of today"
+   ],
+   [
+    3,
+    "ହାତଗଣତିରେ",
+    "counted on fingers"
+   ],
+   [
+    9,
+    "ଦିନ",
+    "of the day"
+   ],
+   [
+    11,
+    "ପ୍ରହର",
+    "three-hour watches"
+   ],
+   [
+    12,
+    "ବେଳେ",
+    "at the time"
+   ]
+  ]
+ },
+ "169": {
+  "t": "He never comes at this time. The old woman went, groaning with effort, and opened the door. Basu said –",
+  "m": [
+   [
+    7,
+    "କୁନ୍ଥେଇ",
+    "groaning"
+   ],
+   [
+    8,
+    "କୁନ୍ଥେଇ",
+    "groaning"
+   ],
+   [
+    9,
+    "ଯାଇ",
+    "going"
+   ],
+   [
+    12,
+    "ଦେଲା",
+    "did"
+   ]
+  ]
+ },
+ "172": {
+  "m": [
+   [
+    4,
+    "ବସି",
+    "sitting"
+   ]
+  ]
+ },
+ "173": {
+  "m": [
+   [
+    4,
+    "ମୋ",
+    "my"
+   ],
+   [
+    5,
+    "ପାଖକୁ",
+    "to"
+   ],
+   [
+    9,
+    "ପିଲାମାନଙ୍କୁ",
+    "the children"
+   ]
+  ]
+ },
+ "174": {
+  "t": "Rebati had been standing by the door, listening; she sat down with a thud. Luckily she was holding the door, or she would have fallen.",
+  "m": [
+   [
+    3,
+    "ହୋଇ",
+    "being"
+   ],
+   [
+    5,
+    "ଲଠ୍କରି",
+    "with a thud"
+   ],
+   [
+    7,
+    "ପଡ଼ିଲା",
+    "(sat) down"
+   ],
+   [
+    8,
+    "ଭାଗ୍ୟେ",
+    "luckily"
+   ],
+   [
+    10,
+    "ଧରିଥିଲା",
+    "was holding"
+   ]
+  ]
+ },
+ "175": {
+  "m": [
+   [
+    14,
+    "ହୋଇ",
+    "making"
+   ],
+   [
+    16,
+    "ମୁହଁ",
+    "onset of"
+   ]
+  ]
+ },
+ "177": {
+  "t": "“My son, don't go about in the sun, look after your health, and eat a little something on time.”",
+  "m": [
+   [
+    0,
+    "ବାପା",
+    "dear child"
+   ],
+   [
+    2,
+    "ବୁଲିବୁ",
+    "wander about"
+   ],
+   [
+    3,
+    "ନାହିଁ",
+    "don't"
+   ],
+   [
+    5,
+    "ଚାହିଁବୁ",
+    "look after"
+   ],
+   [
+    6,
+    "ବେଳରେ",
+    "on time"
+   ],
+   [
+    7,
+    "ଦି’ଟା",
+    "a few bites"
+   ],
+   [
+    9,
+    "ଦେବୁ",
+    "put"
+   ]
+  ]
+ },
+ "179": {
+  "t": "Before, when Basu looked, she used to lower her head; today it is not like that, she is gazing at Basu intently.",
+  "m": [
+   [
+    8,
+    "ସେ",
+    "that"
+   ],
+   [
+    9,
+    "ଭାବ",
+    "manner"
+   ],
+   [
+    10,
+    "ନାହିଁ",
+    "is not there"
+   ],
+   [
+    13,
+    "ଚାହିଁ",
+    "gazing"
+   ]
+  ]
+ },
+ "180": {
+  "t": "Basu seems to long to look at Rebati properly, but he cannot look.",
+  "m": [
+   [
+    0,
+    "ବାସୁର",
+    "Basu's"
+   ],
+   [
+    1,
+    "ଯେମନ୍ତ",
+    "it seems"
+   ],
+   [
+    3,
+    "ଇଚ୍ଛା",
+    "wish"
+   ],
+   [
+    8,
+    "ଅନାଇପାରେ",
+    "can look"
+   ]
+  ]
+ },
+ "182": {
+  "t": "Basu has left; the day is over; darkness has filled the house, inside and out.",
+  "m": [
+   [
+    1,
+    "ଚାଲି",
+    "walked away"
+   ],
+   [
+    3,
+    "ଆଉ",
+    "any more"
+   ],
+   [
+    6,
+    "ଘର",
+    "indoors"
+   ]
+  ]
+ },
+ "183": {
+  "t": "Rebati is still gazing, just as she was gazing before.",
+  "m": [
+   [
+    2,
+    "ଚାହିଁଥିଲା",
+    "was gazing"
+   ],
+   [
+    4,
+    "ଚାହିଁଅଛି",
+    "is gazing"
+   ]
+  ]
+ },
+ "184": {
+  "t": "Only when the old woman called did she notice: indoors and out, everything was dark.",
+  "m": [
+   [
+    2,
+    "ତାହାର",
+    "her"
+   ],
+   [
+    4,
+    "ଘର",
+    "indoors"
+   ]
+  ]
+ },
+ "185": {
+  "m": [
+   [
+    5,
+    "ଛ",
+    "six"
+   ]
+  ]
+ },
+ "186": {
+  "t": "Since the day her mother and father passed away she had not seen the front door; today, since morning, she has already peeped out at the front door twice.",
+  "m": [
+   [
+    2,
+    "ଗଲା",
+    "passed away"
+   ],
+   [
+    6,
+    "ଦେଖି",
+    "seen"
+   ],
+   [
+    13,
+    "ମୁହଁମାରି",
+    "peeping out"
+   ]
+  ]
+ },
+ "187": {
+  "t": "At about six ghadis of the day, as soon as the school children got back from Hariharpur, people began telling one another that on the way back, under the banyan tree at Gopalpur, cholera had seized the teacher,",
+  "m": [
+   [
+    3,
+    "ଘଡ଼ି",
+    "units of 24 minutes"
+   ],
+   [
+    8,
+    "ଆସିବାମାତ୍ରେ",
+    "on arriving"
+   ],
+   [
+    10,
+    "ବୋଲା",
+    "saying"
+   ],
+   [
+    11,
+    "ବୋଲି",
+    "to one another"
+   ],
+   [
+    12,
+    "ହେଲେ",
+    "began"
+   ],
+   [
+    15,
+    "ଆସିବା",
+    "coming back"
+   ],
+   [
+    19,
+    "ମୂଳରେ",
+    "at the foot"
+   ],
+   [
+    20,
+    "ପଣ୍ଡିତଙ୍କୁ",
+    "the teacher"
+   ]
+  ]
+ },
+ "188": {
+  "t": "He had four bouts of purging, and around midnight he passed away.",
+  "m": [
+   [
+    1,
+    "ପୋଖରୀପାଣି",
+    "loose bowels"
+   ],
+   [
+    5,
+    "ଚାଲିଗଲେ",
+    "passed away"
+   ]
+  ]
+ },
+ "189": {
+  "t": "The villagers cried “alas, alas”; boys, girls, mothers and women burst into loud weeping. Someone said –",
+  "m": [
+   [
+    4,
+    "ପୁଅ",
+    "boys"
+   ],
+   [
+    5,
+    "ଝିଅ",
+    "girls"
+   ],
+   [
+    8,
+    "ପାଟିକରି",
+    "loudly"
+   ],
+   [
+    9,
+    "କାନ୍ଦି",
+    "crying"
+   ],
+   [
+    10,
+    "ପକାଇଲେ",
+    "burst out"
+   ]
+  ]
+ },
+ "190": {
+  "t": "“Ah, what good looks he had!”",
+  "m": [
+   [
+    2,
+    "ରୂପରେ",
+    "beauty, oh"
+   ]
+  ]
+ },
+ "192": {
+  "t": "“How gentle he was!”",
+  "m": [
+   [
+    1,
+    "ଧୀରରେ",
+    "gentle, oh"
+   ]
+  ]
+ },
+ "194": {
+  "t": "“He would walk down the street and not say “die” even to a little fly.”",
+  "m": [
+   [
+    2,
+    "ଯାଉଥିବ",
+    "would be going"
+   ],
+   [
+    3,
+    "ଯେ",
+    "(adds emphasis)"
+   ],
+   [
+    4,
+    "ମାଛିଟିକି",
+    "even a fly"
+   ],
+   [
+    5,
+    "ମର",
+    "die"
+   ],
+   [
+    6,
+    "କହିବ",
+    "would say"
+   ]
+  ]
+ },
+ "196": {
+  "t": "The old woman wept and wept till her throat choked and she could cry no more; at last she got up and said –",
+  "m": [
+   [
+    3,
+    "ତାହା",
+    "her"
+   ],
+   [
+    7,
+    "ଆଉ",
+    "any more"
+   ]
+  ]
+ },
+ "197": {
+  "t": "“Alas, my child, you came to a strange land and lost your life through your own notions!”",
+  "m": [
+   [
+    1,
+    "ବାପା",
+    "dear child"
+   ],
+   [
+    5,
+    "ବୁଦ୍ଧିରେ",
+    "by judgment"
+   ]
+  ]
+ },
+ "198": {
+  "m": [
+   [
+    2,
+    "ଦୁର୍ବୁଦ୍ଧି",
+    "bad judgment"
+   ],
+   [
+    5,
+    "ପାଠ",
+    "lessons"
+   ],
+   [
+    9,
+    "କେଭେ",
+    "ever"
+   ],
+   [
+    11,
+    "ନଥା’ନ୍ତା",
+    "would not have"
+   ]
+  ]
+ },
+ "199": {
+  "t": "From the moment she heard, Rebati has gone indoors and lain there, without a sound or a stir.",
+  "m": [
+   [
+    0,
+    "ଶୁଣିଲା",
+    "hearing"
+   ],
+   [
+    1,
+    "ବେଳୁ",
+    "from the time"
+   ],
+   [
+    3,
+    "ଘରେ",
+    "indoors"
+   ],
+   [
+    5,
+    "ପଡ଼ିଛି",
+    "is lying"
+   ],
+   [
+    6,
+    "ସୋର",
+    "stir, response"
+   ]
+  ]
+ },
+ "200": {
+  "m": [
+   [
+    7,
+    "ରେବତୀକୁ",
+    "Rebati"
+   ]
+  ]
+ },
+ "201": {
+  "t": "“Hey Rebati, hey Rebi, you wretch for the fire, you wretch for the hearth!”",
+  "m": [
+   [
+    5,
+    "ନିଆଁ",
+    "fire (a curse)"
+   ],
+   [
+    7,
+    "ଚୁଲି",
+    "hearth (a curse)"
+   ]
+  ]
+ },
+ "203": {
+  "t": "Neighbours and passers-by hear it at any hour at all,",
+  "m": [
+   [
+    3,
+    "ଗଲା",
+    "going by"
+   ],
+   [
+    6,
+    "ଇଚ୍ଛା",
+    "(you) like"
+   ],
+   [
+    7,
+    "ସେତେବେଳେ",
+    "at that time"
+   ],
+   [
+    8,
+    "ଶୁଣୁଛନ୍ତି",
+    "are hearing"
+   ]
+  ]
+ },
+ "204": {
+  "t": "“Hey Rebati, hey Rebi, you wretch for the fire, you wretch for the hearth!”",
+  "m": [
+   [
+    5,
+    "ନିଆଁ",
+    "fire (a curse)"
+   ],
+   [
+    7,
+    "ଚୁଲି",
+    "hearth (a curse)"
+   ]
+  ]
+ },
+ "205": {
+  "t": "The old woman could not see; groping about, she found Rebati and called to her. Getting no answer, she felt her body: a very high fever, her body burning like fire, and no consciousness.",
+  "m": [
+   [
+    16,
+    "ବୁଲାଇ",
+    "passing over"
+   ],
+   [
+    17,
+    "ଦେଖିଲା",
+    "checked"
+   ],
+   [
+    18,
+    "ଭାରି",
+    "very high"
+   ]
+  ]
+ },
+ "206": {
+  "t": "The old woman sat for a long while, pondering. What should she do, whom should she call?",
+  "m": [
+   [
+    3,
+    "ଯାଇ",
+    "passing"
+   ],
+   [
+    4,
+    "ବସି",
+    "sitting"
+   ],
+   [
+    6,
+    "ପାଞ୍ଚିଲା",
+    "pondered"
+   ]
+  ]
+ },
+ "207": {
+  "t": "In her mind she searched the whole wide world, but saw no one near her. Unable to settle on anything, she grew angry and said,",
+  "m": [
+   [
+    3,
+    "ସଂସାର",
+    "world"
+   ],
+   [
+    4,
+    "ଘୋଜିଲା",
+    "searched"
+   ],
+   [
+    10,
+    "ସ୍ଥିର",
+    "settled"
+   ],
+   [
+    13,
+    "ଖପା",
+    "angry"
+   ]
+  ]
+ },
+ "208": {
+  "t": "“Why any cure for what you brought on yourself?”",
+  "m": [
+   [
+    1,
+    "ଆପଣାକିଆ",
+    "self-inflicted"
+   ],
+   [
+    2,
+    "ତହିଁକି",
+    "for that"
+   ]
+  ]
+ },
+ "209": {
+  "m": [
+   [
+    1,
+    "ତୁ",
+    "you"
+   ],
+   [
+    5,
+    "ହେଲା",
+    "came on"
+   ]
+  ]
+ },
+ "210": {
+  "m": [
+   [
+    1,
+    "ଗଲା",
+    "passed"
+   ],
+   [
+    4,
+    "ଗଲା",
+    "passed"
+   ],
+   [
+    7,
+    "ଗଲା",
+    "passed"
+   ],
+   [
+    10,
+    "ଗଲା",
+    "passed"
+   ],
+   [
+    14,
+    "ଗଲା",
+    "passed"
+   ]
+  ]
+ },
+ "211": {
+  "t": "Rebati lies flat against the floor, does not open her eyes, does not answer when called; not even a murmur.",
+  "m": [
+   [
+    2,
+    "ଲାଗି",
+    "stuck flat"
+   ],
+   [
+    3,
+    "ଯଇଅଛି",
+    "has become"
+   ],
+   [
+    6,
+    "ନାହିଁ",
+    "does not"
+   ],
+   [
+    9,
+    "ନାହିଁ",
+    "there is no"
+   ],
+   [
+    10,
+    "ଉଁ",
+    "a murmur"
+   ],
+   [
+    11,
+    "ଚୁଁ",
+    "a peep"
+   ],
+   [
+    14,
+    "ନାହିଁ",
+    "not"
+   ]
+  ]
+ },
+ "212": {
+  "t": "Today is the sixth day. Rebati has called out a few times since morning. Hearing her, the old woman went near and felt her body with her hand: her feet and hands were cold; when called, she answered “hm, hm”.",
+  "m": [
+   [
+    1,
+    "ଛ",
+    "six"
+   ],
+   [
+    18,
+    "ଦେଖିଲା",
+    "checked"
+   ],
+   [
+    19,
+    "ଗୋଡ଼",
+    "feet"
+   ],
+   [
+    23,
+    "ହୁଁ",
+    "hm"
+   ],
+   [
+    24,
+    "ହୁଁ",
+    "hm"
+   ]
+  ]
+ },
+ "213": {
+  "t": "She stares wildly at one's face, and even without being asked she blurts out all sorts of things. Had any physician seen her,",
+  "m": [
+   [
+    0,
+    "କଟମଟ",
+    "glaring wildly"
+   ],
+   [
+    3,
+    "ଚାହୁଁଅଛି",
+    "is staring"
+   ],
+   [
+    4,
+    "କିଛି",
+    "anything"
+   ],
+   [
+    8,
+    "କେତେ",
+    "so many"
+   ],
+   [
+    9,
+    "କଥା",
+    "things"
+   ],
+   [
+    11,
+    "ପକାଉଛି",
+    "blurting out"
+   ],
+   [
+    13,
+    "କବିରାଜ",
+    "traditional physician"
+   ],
+   [
+    14,
+    "ଦେଖିଲେ",
+    "if (he) saw"
+   ]
+  ]
+ },
+ "214": {
+  "t": "he would have recited the verse beginning “Thirst, burning and delirium” and said, “These are the signs of sannipata.”",
+  "m": [
+   [
+    2,
+    "ପ୍ରଳାପଶ୍ଚ",
+    "and delirious talk"
+   ],
+   [
+    5,
+    "ପଡ଼ି",
+    "reciting"
+   ],
+   [
+    6,
+    "କହନ୍ତେ",
+    "would have said"
+   ],
+   [
+    7,
+    "ସନ୍ନିପାତସ୍ୟ",
+    "of grave fever"
+   ],
+   [
+    8,
+    "ଲକ୍ଷଣଂ",
+    "signs"
+   ]
+  ]
+ },
+ "216": {
+  "t": "There is no heat in her body; she who was not speaking has opened her mouth, she who was not looking has opened her eyes;",
+  "m": [
+   [
+    8,
+    "ଚାହୁଁ",
+    "looking"
+   ]
+  ]
+ },
+ "217": {
+  "t": "She has asked for water to drink; for six days not a drop of water has touched her tongue. Once a little sickroom food gets into her stomach, the girl will sit up.",
+  "m": [
+   [
+    9,
+    "ବାଜି",
+    "touched"
+   ],
+   [
+    11,
+    "ଚାରିଟା",
+    "a little"
+   ],
+   [
+    12,
+    "ପଥି",
+    "sickroom food"
+   ],
+   [
+    14,
+    "ପଡ଼ିଲେ",
+    "once it enters"
+   ],
+   [
+    16,
+    "ଉଠି",
+    "up"
+   ],
+   [
+    17,
+    "ବସିବ",
+    "will sit"
+   ]
+  ]
+ },
+ "218": {
+  "t": "“You lie there; I'll cook a little sickroom food and bring it.”",
+  "m": [
+   [
+    1,
+    "ଶୋଇଥା",
+    "stay lying"
+   ],
+   [
+    3,
+    "ଚାରିଟା",
+    "a little"
+   ],
+   [
+    4,
+    "ପଥି",
+    "sickroom food"
+   ],
+   [
+    6,
+    "ଆଣେଁ",
+    "let me bring"
+   ]
+  ]
+ },
+ "219": {
+  "t": "Saying this, the old woman came outside. But what was there to cook?",
+  "m": [
+   [
+    1,
+    "କହି",
+    "having said"
+   ],
+   [
+    4,
+    "ବାହାରି",
+    "coming out"
+   ],
+   [
+    6,
+    "ପଥି",
+    "sickroom food"
+   ]
+  ]
+ },
+ "220": {
+  "t": "Indoors she searched all the baskets, tubs, pots and jars; there was not a handful of rice. She let out a sigh and sat for a while.",
+  "m": [
+   [
+    1,
+    "ପାଛିଆ",
+    "baskets"
+   ],
+   [
+    2,
+    "କୁଣ୍ଢେଇ",
+    "earthen tubs"
+   ],
+   [
+    4,
+    "ଆଟିକା",
+    "small pots"
+   ]
+  ]
+ },
+ "221": {
+  "t": "Before leaving, Basu had bought rice and dal for five days; had the old woman been able to see, she would have understood why it had lasted ten days.",
+  "m": [
+   [
+    8,
+    "ସେଥିରେ",
+    "on that"
+   ],
+   [
+    11,
+    "ଚଳିଗଲା",
+    "lasted"
+   ]
+  ]
+ },
+ "222": {
+  "t": "If one sits and thinks, a way shows itself.",
+  "m": [
+   [
+    1,
+    "ବିଚାର",
+    "careful thought"
+   ],
+   [
+    2,
+    "କଲେ",
+    "if one does"
+   ],
+   [
+    3,
+    "ବୁଦ୍ଧି",
+    "a way, idea"
+   ],
+   [
+    4,
+    "ଦିଶେ",
+    "shows itself"
+   ]
+  ]
+ },
+ "223": {
+  "t": "There are no metal utensils at home; her hand came upon a leaky water pot, and taking it she set out for Hari Sa's shop.",
+  "m": [
+   [
+    5,
+    "ଗୋଟାଏ",
+    "a, one"
+   ],
+   [
+    6,
+    "କଣା",
+    "leaky, holed"
+   ],
+   [
+    7,
+    "ଢାଳ",
+    "water pot"
+   ],
+   [
+    8,
+    "ପଡ଼ିଲା",
+    "came (to hand)"
+   ],
+   [
+    12,
+    "ସା",
+    "Sa (surname)"
+   ]
+  ]
+ },
+ "224": {
+  "t": "Hari Sa's house is in the middle of the village; he has no regular shop, but keeps rice, dal, salt and oil;",
+  "m": [
+   [
+    1,
+    "ସା",
+    "Sa (surname)"
+   ]
+  ]
+ },
+ "225": {
+  "t": "If outsiders happen to turn up some day, they buy; and once in a while, if the villagers need something, they buy.",
+  "m": [
+   [
+    2,
+    "ବିଦେଶୀ",
+    "from elsewhere"
+   ],
+   [
+    4,
+    "ପହଞ୍ଚି",
+    "arriving"
+   ],
+   [
+    5,
+    "ଗଲେ",
+    "if (they) happen"
+   ],
+   [
+    8,
+    "ହେଲେ",
+    "or other"
+   ]
+  ]
+ },
+ "227": {
+  "t": "When the old woman made her purpose known, Hari took the pot in his hand, looked it over on all sides, and said;",
+  "m": [
+   [
+    3,
+    "ଜଣାଇବାରୁ",
+    "on making known"
+   ],
+   [
+    10,
+    "ଦେହି",
+    "looking over"
+   ]
+  ]
+ },
+ "228": {
+  "t": "“No, no, there is no rice in my house; and besides, who would give rice and keep this leaky pot?”",
+  "m": [
+   [
+    6,
+    "ଆଉ",
+    "besides"
+   ],
+   [
+    8,
+    "କଣା",
+    "leaky, holed"
+   ]
+  ]
+ },
+ "229": {
+  "t": "It was not that Hari had no rice at home, and he was willing to give it too; only, he wanted to get the pot cheap.",
+  "m": [
+   [
+    10,
+    "ଇଚ୍ଛା",
+    "willing"
+   ],
+   [
+    13,
+    "ନେବାର",
+    "of getting"
+   ],
+   [
+    14,
+    "କଥା",
+    "aim, point"
+   ]
+  ]
+ },
+ "230": {
+  "m": [
+   [
+    5,
+    "ମୁଣ୍ଡରେ",
+    "on the head"
+   ],
+   [
+    6,
+    "ତ",
+    "(adds emphasis)"
+   ],
+   [
+    8,
+    "ପଡ଼ିଲା",
+    "fell"
+   ]
+  ]
+ },
+ "231": {
+  "t": "“What shall I do? The girl is just up from a fever; what will I put in her mouth?”",
+  "m": [
+   [
+    4,
+    "ଉଠିଛି",
+    "has just recovered"
+   ],
+   [
+    6,
+    "ମୁହଁରେ",
+    "in the mouth"
+   ],
+   [
+    8,
+    "ଦେବି",
+    "shall I give"
+   ]
+  ]
+ },
+ "232": {
+  "t": "She sat on for a while; the sun was going down; she looked at Hari twice.",
+  "m": [
+   [
+    2,
+    "ବେଳ",
+    "sun, daylight"
+   ],
+   [
+    3,
+    "ବୁଡ଼ି",
+    "setting"
+   ],
+   [
+    4,
+    "ଆସିଲାଣି",
+    "is about to"
+   ],
+   [
+    5,
+    "ହରିକୁ",
+    "at Hari"
+   ]
+  ]
+ },
+ "233": {
+  "t": "“Let me go and see what the girl is doing.”",
+  "m": [
+   [
+    0,
+    "ଯାଏଁ",
+    "let me go"
+   ],
+   [
+    4,
+    "ଦେଖେଁ",
+    "let me see"
+   ]
+  ]
+ },
+ "234": {
+  "t": "As she was getting up with the pot, Hari said,"
+ },
+ "235": {
+  "m": [
+   [
+    4,
+    "ଦେଖେଁ",
+    "let me see"
+   ]
+  ]
+ },
+ "236": {
+  "t": "Hari kept the pot and gave four measures of rice, half a measure of jaai and a little salt.",
+  "m": [
+   [
+    5,
+    "ଅଧମାଣେ",
+    "half a measure"
+   ],
+   [
+    6,
+    "ଜାଇ",
+    "jaai (a foodstuff)"
+   ]
+  ]
+ },
+ "237": {
+  "t": "Stopping to sit several times on the way, the old woman got home.",
+  "m": [
+   [
+    6,
+    "ଘରେ",
+    "home"
+   ]
+  ]
+ },
+ "238": {
+  "t": "Till now the old woman has not even touched a tooth-cleaning twig to her teeth; what can one say of the state of her body and mind?",
+  "m": [
+   [
+    0,
+    "ଏ",
+    "this"
+   ],
+   [
+    4,
+    "ଦାନ୍ତକାଠି",
+    "tooth-cleaning twig"
+   ],
+   [
+    5,
+    "ବାଜି",
+    "touched"
+   ],
+   [
+    9,
+    "କଥା",
+    "state"
+   ],
+   [
+    11,
+    "କହିବୁଁ",
+    "can we say"
+   ]
+  ]
+ },
+ "239": {
+  "t": "Reaching home, she called Rebati.",
+  "m": [
+   [
+    1,
+    "ପହଞ୍ଚି",
+    "on reaching"
+   ]
+  ]
+ },
+ "240": {
+  "t": "She believes Rebati is well now and will draw the water, and she herself will cook the rice.",
+  "m": [
+   [
+    0,
+    "ତାହାର",
+    "her"
+   ]
+  ]
+ },
+ "241": {
+  "t": "When Rebati did not answer, she grew very angry and called out,",
+  "m": [
+   [
+    4,
+    "ସେ",
+    "she"
+   ],
+   [
+    8,
+    "ଯାଇ",
+    "getting"
+   ]
+  ]
+ },
+ "242": {
+  "t": "“Hey Rebati, hey Rebi, you wretch for the fire, you wretch for the hearth!”",
+  "m": [
+   [
+    5,
+    "ନିଆଁ",
+    "fire (a curse)"
+   ],
+   [
+    7,
+    "ଚୁଲି",
+    "hearth (a curse)"
+   ]
+  ]
+ },
+ "244": {
+  "t": "Meanwhile Rebati's grave fever (sannipata) is steadily worsening; terrible pain, the body steadily growing cold, the tongue dried up, a terrible thirst, the tongue seeming to draw back inside.",
+  "m": [
+   [
+    0,
+    "ଏଣେ",
+    "meanwhile"
+   ],
+   [
+    2,
+    "ସନ୍ନିପାତ",
+    "grave delirious fever"
+   ]
+  ]
+ },
+ "245": {
+  "t": "She longed to go somewhere cool; rolling right across the house she came outside, but felt no relief.",
+  "m": [
+   [
+    0,
+    "ଥଣ୍ଡା",
+    "cool"
+   ],
+   [
+    9,
+    "ସୁଖ",
+    "relief, comfort"
+   ]
+  ]
+ },
+ "246": {
+  "t": "She went to the back door and sat on the raised ledge. The day was ending, a strong wind was blowing; she sat leaning against the wall.",
+  "m": [
+   [
+    3,
+    "ପିଣ୍ଡାରେ",
+    "on the ledge"
+   ],
+   [
+    12,
+    "ବାଡ଼କୁ",
+    "against the wall"
+   ]
+  ]
+ },
+ "247": {
+  "t": "She looked over the whole back garden: here were the bananas father had planted last year, their flower buds already out; two years ago mother had planted a guava sapling in the garden,",
+  "m": [
+   [
+    2,
+    "ଏହି",
+    "these"
+   ],
+   [
+    8,
+    "ଭଣ୍ଡା",
+    "banana blossoms"
+   ],
+   [
+    9,
+    "ବାହାରିଲାଣି",
+    "have come out"
+   ],
+   [
+    11,
+    "ବରଷ",
+    "years"
+   ],
+   [
+    15,
+    "ପିଦୁଡ଼ି",
+    "guava"
+   ]
+  ]
+ },
+ "248": {
+  "t": "Rebati used to run and pour potfuls of water from the well on that tree; how big the tree has grown now, it has begun to flower.",
+  "m": [
+   [
+    6,
+    "ସେ",
+    "that"
+   ],
+   [
+    8,
+    "ଦେଇଥିଲା",
+    "had poured"
+   ],
+   [
+    11,
+    "କେଡ଼େଟାଏ",
+    "how big"
+   ],
+   [
+    14,
+    "ଧରିଲାଣି",
+    "has begun bearing"
+   ]
+  ]
+ },
+ "249": {
+  "t": "Seeing that tree, she remembered her mother.",
+  "m": [
+   [
+    0,
+    "ସେ",
+    "that"
+   ],
+   [
+    4,
+    "ମନରେ",
+    "to mind"
+   ],
+   [
+    5,
+    "ପଡ଼ିଲେ",
+    "came"
+   ]
+  ]
+ },
+ "250": {
+  "t": "Her wits are unsteady, her mind restless; nothing comes to mind in any connected way; but her mother's joyful image will not leave her mind.",
+  "m": [
+   [
+    0,
+    "ବୁଦ୍ଧି",
+    "wits"
+   ],
+   [
+    5,
+    "ଲଗାଲଗି",
+    "in connected order"
+   ],
+   [
+    7,
+    "କଥା",
+    "thing"
+   ],
+   [
+    9,
+    "ପଡ଼ୁ",
+    "come (to mind)"
+   ],
+   [
+    14,
+    "ମୂର୍ତ୍ତି",
+    "image"
+   ],
+   [
+    15,
+    "ଆଉ",
+    "any more"
+   ]
+  ]
+ },
+ "251": {
+  "t": "Evening has deepened; darkness has crept out from the foot of the trees, from the branches and boughs, and filled the back garden; nothing more can be seen.",
+  "m": [
+   [
+    2,
+    "ଗଲାଣି",
+    "already"
+   ],
+   [
+    6,
+    "ଉଢ଼ାଳରୁ",
+    "from the boughs"
+   ],
+   [
+    11,
+    "ଗଲାଣି",
+    "already"
+   ],
+   [
+    12,
+    "ଆଉ",
+    "any more"
+   ]
+  ]
+ },
+ "252": {
+  "t": "She looked at the sky; rays were throbbing out from the evening star.",
+  "m": [
+   [
+    2,
+    "ପହରିକିଆ",
+    "early-evening"
+   ],
+   [
+    4,
+    "ଧକ",
+    "throbbing"
+   ],
+   [
+    5,
+    "ଧକ",
+    "throbbing"
+   ]
+  ]
+ },
+ "253": {
+  "t": "Rebati is gazing intently at that star; her eyes no longer even blink.",
+  "m": [
+   [
+    0,
+    "ଏକ",
+    "single"
+   ],
+   [
+    1,
+    "ଧ୍ୟାନରେ",
+    "with attention"
+   ],
+   [
+    4,
+    "ତାରାକୁ",
+    "at the star"
+   ],
+   [
+    7,
+    "ଆଉ",
+    "any more"
+   ]
+  ]
+ },
+ "256": {
+  "t": "The reassuring form of her mother, giver of peace, full of love and joy, sits and tenderly calls her to come into her lap.",
+  "m": [
+   [
+    4,
+    "ଅଭୟା",
+    "reassuring"
+   ],
+   [
+    5,
+    "ମୂର୍ତ୍ତି",
+    "form"
+   ]
+  ]
+ },
+ "257": {
+  "t": "Mother stretched out two hands of light.",
+  "m": [
+   [
+    2,
+    "ଗୋଟି",
+    "(counting word)"
+   ],
+   [
+    6,
+    "ଦେଲେ",
+    "out"
+   ]
+  ]
+ },
+ "258": {
+  "m": [
+   [
+    2,
+    "ଦିଓଟି",
+    "the two"
+   ]
+  ]
+ },
+ "259": {
+  "t": "In that darkness there is no other sound, only the sound of breathing.",
+  "m": [
+   [
+    3,
+    "ଆଉ",
+    "other"
+   ],
+   [
+    5,
+    "ଶବ୍ଦ",
+    "sound"
+   ]
+  ]
+ },
+ "260": {
+  "t": "That sound grew steadily stronger, very long-drawn breaths; at last, twice, a faint sound of “Ma, Ma” was heard.",
+  "m": [
+   [
+    3,
+    "ପ୍ରବଳ",
+    "strong, loud"
+   ],
+   [
+    4,
+    "ଖୁବ",
+    "very"
+   ],
+   [
+    5,
+    "ଦୀର୍ଘନିଶ୍ବାସ",
+    "long deep breath"
+   ]
+  ]
+ },
+ "261": {
+  "t": "The back garden is still and silent.",
+  "m": [
+   [
+    0,
+    "ବାଡ଼ି",
+    "back garden"
+   ]
+  ]
+ },
+ "262": {
+  "t": "Meanwhile the old woman, dragging herself along, went and checked the place where Rebati slept; no one was there.",
+  "m": [
+   [
+    2,
+    "ଘୁଷୁରି",
+    "dragging herself"
+   ],
+   [
+    3,
+    "ଘୁଷୁରି",
+    "dragging herself"
+   ],
+   [
+    8,
+    "ଦେଖିଲା",
+    "checked"
+   ]
+  ]
+ },
+ "263": {
+  "t": "All through the house, the outer courtyard, under the rice-husking pedal, by its tail end: nowhere.",
+  "m": [
+   [
+    4,
+    "ଢେଙ୍କିତଳ",
+    "under husking pedal"
+   ],
+   [
+    5,
+    "ଢେଙ୍କି",
+    "rice-husking pedal"
+   ],
+   [
+    6,
+    "ଲାଞ୍ଜ",
+    "tail end"
+   ],
+   [
+    7,
+    "କାହିଁ",
+    "anywhere"
+   ]
+  ]
+ },
+ "264": {
+  "t": "She thought the fever must have gone and Rebati must be wandering about in the back garden. That same call –",
+  "m": [
+   [
+    0,
+    "ମନେ",
+    "in mind"
+   ]
+  ]
+ },
+ "265": {
+  "t": "“Hey Rebati, hey Rebi, you wretch for the fire, you wretch for the hearth!”",
+  "m": [
+   [
+    3,
+    "ରେବି",
+    "Rebi"
+   ],
+   [
+    5,
+    "ନିଆଁ",
+    "fire (a curse)"
+   ],
+   [
+    7,
+    "ଚୁଲି",
+    "hearth (a curse)"
+   ]
+  ]
+ },
+ "266": {
+  "t": "She went to the back door and, groping her way, climbed up onto the ledge.",
+  "m": [
+   [
+    3,
+    "ଅଣ୍ଡାଳି",
+    "groping"
+   ],
+   [
+    4,
+    "ଅଣ୍ଡାଳି",
+    "groping"
+   ],
+   [
+    5,
+    "ପିଣ୍ଡାକୁ",
+    "onto the ledge"
+   ],
+   [
+    6,
+    "ଉଠିଲା",
+    "climbed up"
+   ]
+  ]
+ },
+ "267": {
+  "t": "The ledge was two cubits high from the ground and one cubit wide.",
+  "m": [
+   [
+    0,
+    "ପିଣ୍ଡାଟା",
+    "the ledge"
+   ],
+   [
+    2,
+    "ଦୁଇହାତ",
+    "two cubits"
+   ],
+   [
+    4,
+    "ହାତେ",
+    "one cubit"
+   ]
+  ]
+ },
+ "268": {
+  "t": "“Oh, drat you, so this is where you're sitting?”",
+  "m": [
+   [
+    0,
+    "ମଲା",
+    "oh, drat you"
+   ],
+   [
+    1,
+    "ତୁ",
+    "you"
+   ]
+  ]
+ },
+ "269": {
+  "t": "Touching the body, the old woman at first started; then once more she carefully ran her hand from the feet to the head,",
+  "m": [
+   [
+    2,
+    "ଦେଇ",
+    "placing"
+   ],
+   [
+    7,
+    "ଆଉ",
+    "again"
+   ],
+   [
+    10,
+    "ଗୋଡ଼ଠାରୁ",
+    "from the feet"
+   ],
+   [
+    12,
+    "ଯାଏ",
+    "up to"
+   ]
+  ]
+ },
+ "270": {
+  "t": "Putting her hand to the nose, she let out a dreadful cry; at once came a heavy thud below the ledge!",
+  "m": [
+   [
+    2,
+    "ଦେଇ",
+    "placing"
+   ],
+   [
+    4,
+    "ଉତ୍କଟ",
+    "dreadful"
+   ],
+   [
+    7,
+    "ସଙ୍ଗେ",
+    "at once"
+   ],
+   [
+    8,
+    "ସଙ୍ଗେ",
+    "at once"
+   ],
+   [
+    10,
+    "ତଳେ",
+    "below"
+   ]
+  ]
+ },
+ "271": {
+  "t": "No one in the world ever again saw any living soul of Shyamabandhu Mohanty's household.",
+  "m": [
+   [
+    4,
+    "ପ୍ରାଣୀକୁ",
+    "living being"
+   ],
+   [
+    6,
+    "ଆଉ",
+    "again"
+   ]
+  ]
+ },
+ "272": {
+  "t": "About one watch into the night, the neighbours had heard the last cry –",
+  "m": [
+   [
+    2,
+    "ପହରକ",
+    "one three-hour watch"
+   ],
+   [
+    5,
+    "ଶବ୍ଦ",
+    "sound, cry"
+   ],
+   [
+    7,
+    "ଥିଲେ",
+    "had"
+   ]
+  ]
+ },
+ "273": {
+  "t": "“Hey Rebati, hey Rebi, you wretch for the fire, you wretch for the hearth!”",
+  "m": [
+   [
+    5,
+    "ନିଆଁ",
+    "fire (a curse)"
+   ],
+   [
+    7,
+    "ଚୁଲି",
+    "hearth (a curse)"
+   ]
+  ]
+ }
+}
