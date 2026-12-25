@@ -13,7 +13,7 @@ Record on your phone with screen recording and microphone on. Hold it upright. R
 | 0:46 | Back to the story, read the next line, stumble, carry on | "It waits for me. It never marks me wrong." |
 | 0:56 | Skip ahead to the end (or cut) | |
 | 1:00 | "Play the radio play" | Let your own voice come in between the cast. Say nothing: this is the moment. |
-| 1:15 | Switch to Rebati, one Odia line | "It does Odia too. Fakir Mohan Senapati's Rebati, a story about a girl who wants to learn to read." |
+| 1:15 | Switch to Rebati, choose the part “Rebati”, start, tap “Skip to my line”, read ମୁଁ ପାଠ ପଢ଼ିବି | "It does Odia too. Fakir Mohan Senapati's Rebati, a story about a girl who wants to learn to read." |
 | 1:25 | Home screen with the URL | "Take a Part. You speak it. Now read it." |
 
 End card text: takeapart.sidkhuntia.in · Built with Sarvam (Bulbul v4 Flash, Saaras v4, sarvam-105b)
