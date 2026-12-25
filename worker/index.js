@@ -33,12 +33,12 @@ export class Meter extends DurableObject {
   begin(visitor, day, visitorSeconds, { atOnce, turns }) {
     this.sql.exec('DELETE FROM open WHERE until < ?', Date.now());
     const mine = this.one('SELECT seconds, turns FROM used WHERE day = ? AND visitor = ?', day, visitor) || { seconds: 0, turns: 0 };
-    const today = this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used WHERE day = ?', day).s;
+    const today = this.one("SELECT COALESCE(SUM(seconds), 0) AS s FROM used WHERE day = ? AND visitor != 'tests'", day).s;
     const ever = this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used').s;
     if (mine.seconds >= visitorSeconds || mine.turns >= turns) return { code: 'cap_visitor' };
-    if (today >= LIMITS.daySeconds || ever >= LIMITS.totalSeconds) return { code: 'cap_day' };
+    if ((visitor !== 'tests' && today >= LIMITS.daySeconds) || ever >= LIMITS.totalSeconds) return { code: 'cap_day' };
     if (this.one('SELECT COUNT(*) AS n FROM open WHERE visitor = ?', visitor).n >= atOnce) return { code: 'busy' };
-    const seconds = Math.min(SESSION_SECONDS, visitorSeconds - mine.seconds, LIMITS.daySeconds - today);
+    const seconds = Math.min(SESSION_SECONDS, visitorSeconds - mine.seconds, visitor === 'tests' ? SESSION_SECONDS : LIMITS.daySeconds - today);
     const id = crypto.randomUUID();
     this.sql.exec('INSERT INTO open VALUES (?, ?, ?, ?)', id, visitor, day, Date.now() + (SESSION_SECONDS + 20) * 1000);
     this.add(day, visitor, seconds, 1);
@@ -85,93 +85,97 @@ async function listen(request, env, ctx, url) {
   const [client, server] = Object.values(new WebSocketPair());
   server.binaryType = 'arraybuffer'; // newer compatibility dates hand binary frames over as Blobs
   server.accept();
-  const reply = new Response(null, { status: 101, webSocket: client });
   const tell = (message) => { try { server.send(JSON.stringify(message)); } catch { /* reader has gone */ } };
-  const refuse = (code) => { tell({ type: 'error', code }); server.close(1000, code); return reply; };
+  const refuse = (code) => { tell({ type: 'error', code }); server.close(1000, code); };
   // listen for a hang-up before the first await, or a reader who leaves early keeps the slot
   let gone = false, hungUp = () => {};
   const leave = () => { gone = true; hungUp(); };
   server.addEventListener('close', leave);
   server.addEventListener('error', leave);
 
-  // The test key lets the automated tests read many scenes; the day and lifetime caps still hold.
-  const testing = env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY;
-  const visitor = testing ? 'tests' : await visitorId(request, env);
-  // `cap` can only lower a caller's own limit; the tests use it to reach an exhausted cap.
-  const asked = Number(url.searchParams.get('cap') ?? Infinity);
-  const limit = Math.min(testing ? LIMITS.daySeconds : LIMITS.visitorSeconds, Number.isFinite(asked) ? Math.max(0, asked) : Infinity);
+  // Answer the upgrade at once and set up afterwards. A reader who gives up while we are still
+  // connecting would otherwise cancel the request, and the reservation would never be handed back.
+  ctx.waitUntil(serve());
+  return new Response(null, { status: 101, webSocket: client });
 
-  const meter = env.METER.get(env.METER.idFromName('all'));
-  const grant = await meter.begin(visitor, istDay(), limit, testing ? { atOnce: 16, turns: 5000 } : { atOnce: LIMITS.atOnce, turns: LIMITS.visitorTurns });
-  if (grant.code) return refuse(grant.code);
+  async function serve() {
+    // The test key lets the automated tests read many scenes; the lifetime ceiling still holds.
+    const testing = env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY;
+    const visitor = testing ? 'tests' : await visitorId(request, env);
+    // `cap` can only lower a caller's own limit; the tests use it to reach an exhausted cap.
+    const asked = Number(url.searchParams.get('cap') ?? Infinity);
+    const limit = Math.min(testing ? LIMITS.totalSeconds : LIMITS.visitorSeconds, Number.isFinite(asked) ? Math.max(0, asked) : Infinity);
 
-  let bytes = 0, upstream = null, over = false, ending = false;
-  const done = () => {
-    if (over) return;
-    over = true;
-    clearTimeout(timer);
-    try { upstream?.send(JSON.stringify({ event: 'end' })); upstream?.close(1000); } catch { /* already closed */ }
-    try { server.close(1000); } catch { /* already closed */ }
-    ctx.waitUntil(meter.end(grant.id, grant.seconds, bytes / BYTES_PER_SECOND));
-  };
-  const finish = () => {
-    if (ending || over) return;
-    ending = true;
-    if (!bytes) return done();
-    upstream?.send(JSON.stringify({ event: 'speech_end' }));
-    setTimeout(done, 2500); // silence never produces a final transcript
-  };
-  const timer = setTimeout(finish, (grant.seconds + 2) * 1000);
+    const meter = env.METER.get(env.METER.idFromName('all'));
+    const grant = await meter.begin(visitor, istDay(), limit, testing ? { atOnce: 16, turns: 5000 } : { atOnce: LIMITS.atOnce, turns: LIMITS.visitorTurns });
+    if (grant.code) return refuse(grant.code);
 
-  hungUp = done;
-  if (gone) { done(); return reply; }
-  server.addEventListener('message', ({ data }) => {
-    if (!upstream || over || ending) return;
-    if (typeof data === 'string') {
-      if (data.includes('"end"')) finish();
-      return;
+    let bytes = 0, upstream = null, over = false, ending = false;
+    const done = () => {
+      if (over) return;
+      over = true;
+      clearTimeout(timer);
+      try { upstream?.send(JSON.stringify({ event: 'end' })); upstream?.close(1000); } catch { /* already closed */ }
+      try { server.close(1000); } catch { /* already closed */ }
+      ctx.waitUntil(meter.end(grant.id, grant.seconds, bytes / BYTES_PER_SECOND));
+    };
+    const finish = () => {
+      if (ending || over) return;
+      ending = true;
+      if (!bytes) return done();
+      upstream?.send(JSON.stringify({ event: 'speech_end' }));
+      setTimeout(done, 2500); // silence never produces a final transcript
+    };
+    const timer = setTimeout(finish, (grant.seconds + 2) * 1000);
+
+    hungUp = done;
+    if (gone) return done();
+    server.addEventListener('message', ({ data }) => {
+      if (!upstream || over || ending) return;
+      if (typeof data === 'string') {
+        if (data.includes('"end"')) finish();
+        return;
+      }
+      const chunk = new Uint8Array(data);
+      if (!chunk.length || chunk.length > 32000 || chunk.length % 2) return;
+      if (bytes + chunk.length > grant.seconds * BYTES_PER_SECOND) return finish();
+      bytes += chunk.length;
+      upstream.send(JSON.stringify({ event: 'audio_input', audio: toBase64(chunk) }));
+    });
+
+    try {
+      const q = new URLSearchParams({ language_code: lang, model: 'saaras:v4', mode: 'transcribe', encoding: 'linear16', sample_rate: '16000', stream_type: 'fast', endpointing: 'manual' });
+      const response = await fetch(`https://api.sarvam.ai/speech-to-text-realtime/ws?${q}`, { headers: { Upgrade: 'websocket', 'api-subscription-key': env.SARVAM_API_KEY } });
+      if (!response.webSocket) throw new Error(`upstream ${response.status}`);
+      upstream = response.webSocket;
+      upstream.accept();
+      if (over) return upstream.close(1000);
+    } catch (error) {
+      console.error('listen', error.message);
+      tell({ type: 'error', code: 'unavailable' });
+      return done();
     }
-    const chunk = new Uint8Array(data);
-    if (!chunk.length || chunk.length > 32000 || chunk.length % 2) return;
-    if (bytes + chunk.length > grant.seconds * BYTES_PER_SECOND) return finish();
-    bytes += chunk.length;
-    upstream.send(JSON.stringify({ event: 'audio_input', audio: toBase64(chunk) }));
-  });
 
-  try {
-    const q = new URLSearchParams({ language_code: lang, model: 'saaras:v4', mode: 'transcribe', encoding: 'linear16', sample_rate: '16000', stream_type: 'fast', endpointing: 'manual' });
-    const response = await fetch(`https://api.sarvam.ai/speech-to-text-realtime/ws?${q}`, { headers: { Upgrade: 'websocket', 'api-subscription-key': env.SARVAM_API_KEY } });
-    if (!response.webSocket) throw new Error(`upstream ${response.status}`);
-    upstream = response.webSocket;
-    upstream.accept();
-    if (over) { upstream.close(1000); return reply; }
-  } catch (error) {
-    console.error('listen', error.message);
-    tell({ type: 'error', code: 'unavailable' });
-    done();
-    return reply;
+    upstream.addEventListener('message', ({ data }) => {
+      let m;
+      try { m = JSON.parse(data); } catch { return; }
+      if (m.event === 'session.begin') {
+        upstream.send(JSON.stringify({ event: 'speech_start' }));
+        tell({ type: 'ready' });
+      } else if (m.event === 'transcript.partial') tell({ type: 'partial', text: m.text });
+      else if (m.event === 'transcript.final') {
+        tell({ type: 'final', text: m.text });
+        if (ending) done();
+      } else if (m.event === 'error') {
+        console.error('listen', m.code, m.message);
+        // a reading with nothing to transcribe fails at the very end; that is not an outage
+        if (!ending) tell({ type: 'error', code: 'unavailable' });
+        done();
+      } else if (m.event === 'session.end') done();
+    });
+    upstream.addEventListener('close', done);
+    upstream.addEventListener('error', done);
   }
-
-  upstream.addEventListener('message', ({ data }) => {
-    let m;
-    try { m = JSON.parse(data); } catch { return; }
-    if (m.event === 'session.begin') {
-      upstream.send(JSON.stringify({ event: 'speech_start' }));
-      tell({ type: 'ready' });
-    } else if (m.event === 'transcript.partial') tell({ type: 'partial', text: m.text });
-    else if (m.event === 'transcript.final') {
-      tell({ type: 'final', text: m.text });
-      if (ending) done();
-    } else if (m.event === 'error') {
-      console.error('listen', m.code, m.message);
-      // a reading with nothing to transcribe fails at the very end; that is not an outage
-      if (!ending) tell({ type: 'error', code: 'unavailable' });
-      done();
-    } else if (m.event === 'session.end') done();
-  });
-  upstream.addEventListener('close', done);
-  upstream.addEventListener('error', done);
-  return reply;
 }
 
 export default {
