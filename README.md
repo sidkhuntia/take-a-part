@@ -7,6 +7,7 @@ Many adults speak an Indian language fluently and read its script slowly. Take a
 No signup. Built for a phone. Made for the Sarvam AI Year-End Hackathon, track "Read More Books".
 
 - **Stories:** Premchand's *Idgah* (Hindi) and Fakir Mohan Senapati's *Rebati* (Odia), both in full, cut into 27 scenes.
+- **The cast goes at your pace.** The line being read is highlighted, and "Slower" slows the voices without changing their pitch.
 - **Your line waits for you.** Words light up as they are heard. Slow reading and long pauses are fine. Restart or skip whenever you like. Nobody is scored.
 - **Tap any word** to hear it, see it in English letters, and get its meaning in this sentence.
 - **The radio play.** At the end the scene replays with your recorded lines in place of the AI voice, and you can save it.

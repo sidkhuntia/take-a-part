@@ -209,6 +209,23 @@ const cases = {
       await browser.close();
     }
   },
+  async 'the cast can be slowed down, and the choice is remembered'() {
+    const { browser, page, problems } = await begin({ speed: 1 });
+    await until(page, (x) => x.kind === 'playing', 20000);
+    await press(page, 'pace');
+    assert(await page.getAttribute('[data-act="pace"]', 'aria-pressed') === 'true', 'not pressed');
+    await press(page, 'next');
+    await listening(page);
+    await press(page, 'skip');
+    await until(page, (x) => x.kind === 'playing', 10000);
+    assert((await page.evaluate(() => window.__rates.at(-1))) === 0.8, 'the next line was not slowed');
+    await press(page, 'leave');
+    await page.waitForSelector('[data-act="start"]');
+    await press(page, 'start').catch(() => page.click('[data-act="start"]'));
+    await page.waitForSelector('[data-act="pace"][aria-pressed="true"]');
+    clean(problems);
+    await browser.close();
+  },
   async 'wrong reading is not waved through, and retry works'() {
     const { browser, page, problems, n, line } = await firstTurn();
     await say(page, clip(data.idgah.lines.find((l) => l.scene === 'tongs' && l.speaker === 'narrator' && l.n > n + 5)));
@@ -502,6 +519,11 @@ const cases = {
     await page.waitForSelector('dialog[open] [data-sheet="leave"]');
     await page.click('[data-sheet="close"]');
     assert((await state(page)).kind !== 'home', 'left although they chose to stay');
+    await page.goBack();
+    await page.waitForSelector('dialog[open] [data-sheet="leave"]');
+    await page.goBack();
+    await page.waitForSelector('dialog[open]', { state: 'detached' }).catch(() => {});
+    assert(await page.locator('dialog[open]').count() === 0 && (await state(page)).kind !== 'home', 'a second Back did not mean stay');
     await page.goBack();
     await page.waitForSelector('dialog[open] [data-sheet="leave"]');
     await page.click('[data-sheet="leave"]');

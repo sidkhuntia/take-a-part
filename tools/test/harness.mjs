@@ -42,7 +42,7 @@ function inPage({ speed, testKey, cap }) {
   };
   // the cast reads fast in tests
   const play = HTMLMediaElement.prototype.play;
-  HTMLMediaElement.prototype.play = function () { this.playbackRate = speed; return play.call(this); };
+  HTMLMediaElement.prototype.play = function () { this.playbackRate = speed * this.defaultPlaybackRate; (window.__rates ||= []).push(this.defaultPlaybackRate); return play.call(this); };
   const Socket = window.WebSocket;
   window.__sockets = [];
   window.WebSocket = class extends Socket {

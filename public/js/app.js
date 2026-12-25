@@ -46,7 +46,7 @@ function stopPlayer() {
   settle = null;
   player.pause();
 }
-function play(url) {
+function play(url, rate = 1) {
   stopPlayer();
   return new Promise((resolve) => {
     settle = resolve;
@@ -54,6 +54,7 @@ function play(url) {
     player.onended = () => end('ended');
     player.onerror = () => end('error');
     player.src = clips.get(url) || url;
+    player.defaultPlaybackRate = player.playbackRate = rate; // pitch is kept by default
     player.play().catch((e) => { if (e.name === 'NotAllowedError') end('blocked'); else if (e.name !== 'AbortError') end('error'); });
   });
 }
@@ -65,6 +66,9 @@ function unlockPlayers() {
   }
 }
 const clipUrl = (line) => `/audio/l/${line.audio}`;
+const SLOW = 0.8;
+const remembered = () => { try { return localStorage.getItem('slow') === '1'; } catch { return false; } };
+const castRate = () => (S.slow ? SLOW : 1);
 async function preload(lines) {
   const queue = lines.map(clipUrl).filter((u) => !clips.has(u));
   await Promise.all(Array.from({ length: 4 }, async () => {
@@ -190,14 +194,15 @@ async function start() {
   const colours = {};
   Object.keys(story.cast).filter((k) => k !== 'narrator').forEach((k, i) => { colours[k] = COLOURS[i % COLOURS.length]; });
   const { listen, tag } = CODE[story.language];
-  S = { story, scene, lines, me: choice.as, colours, listen, tag, i: 0, run: 0, mode: 'opening', takes: new Map(), replay: false, session: null, micOk: true };
+  S = { story, scene, lines, me: choice.as, colours, listen, tag, i: 0, run: 0, mode: 'opening', takes: new Map(), replay: false, session: null, micOk: true, slow: remembered() };
   const mine = S;
   if (!history.state?.stage) history.pushState({ stage: true }, '');
   document.title = `${story.title}: ${scene.title}`;
   app.innerHTML = `
     <header class="bar">
       <button class="quiet" data-act="leave" aria-label="Back to the stories">Back</button>
-      <div><h1>${esc(scene.title)}</h1><p>${esc(story.title)}. Tap any word for help.</p></div>
+      <div><h1>${esc(scene.title)}</h1><p>Tap a word for help</p></div>
+      <button class="pace" data-act="pace" aria-pressed="${S.slow}">Slower</button>
       <span class="count"></span>
       <i class="progress"></i>
     </header>
@@ -290,7 +295,8 @@ async function speak() {
   const line = S.lines[S.i];
   S.mode = 'playing';
   playingDock();
-  const how = await play((S.replay && S.takes.get(line.n)?.url) || clipUrl(line));
+  const own = S.replay && S.takes.get(line.n)?.url;
+  const how = await play(own || clipUrl(line), own ? 1 : castRate());
   if (!S || run !== S.run) return;
   if (how === 'blocked') { S.mode = 'paused'; S.blocked = true; return playingDock(); }
   if (how === 'error') {
@@ -401,7 +407,8 @@ function ready(t) {
   if (!t.live) return t.voiced >= 500 && quiet > 10000;
   if (!t.text) return age > 22000;
   const n = t.want.length, count = t.heard.filter(Boolean).length, share = count / n;
-  if (t.heard[n - 1] && share >= 0.8) return (still > 900 && quiet > 600) || still > 2200;
+  const onlyTinyMissed = t.want.every((w, k) => t.heard[k] || [...w].length <= 2);
+  if (t.heard[n - 1] && (share >= 0.8 || (share >= ACCEPT && onlyTinyMissed))) return (still > 900 && quiet > 600) || still > 2200;
   const enough = n <= 2 ? count >= 1 : share >= ACCEPT;
   const patience = Math.max(enough ? 12000 : 15000, t.pause * 2);
   return (still > patience && quiet > patience - 2000) || still > patience + 6000;
@@ -524,7 +531,7 @@ function sureToLeave(then) {
   sheet.dataset.audio = '';
   sheet.innerHTML = `<div class="sheet">
     <p class="meaning" id="word-text">Leave this scene?</p>
-    <p>Your recorded lines will be lost. To keep them, finish the scene and save the audio.</p>
+    <p>Your recorded lines will be lost. ${S.mode === 'finished' ? 'Save the audio first to keep them.' : 'To keep them, finish the scene and save the audio.'}</p>
     <div class="row"><button data-sheet="leave">Leave</button><button class="primary" data-sheet="close">Stay</button></div>
   </div>`;
   if (!sheet.open) sheet.showModal();
@@ -591,6 +598,12 @@ const actions = {
   start,
   reload: () => location.reload(),
   leave: () => sureToLeave(() => history.back()),
+  pace(button) {
+    S.slow = !S.slow;
+    button.setAttribute('aria-pressed', S.slow);
+    try { localStorage.setItem('slow', S.slow ? '1' : '0'); } catch { /* private browsing */ }
+    if (S.mode === 'hearing' || (S.mode === 'playing' && !(S.replay && S.takes.has(S.lines[S.i].n)))) player.defaultPlaybackRate = player.playbackRate = castRate();
+  },
   end() { S.run++; stopPlayer(); finish(); },
   stop() { S.replay = false; S.run++; stopPlayer(); finish(); },
   pause() { S.mode = 'paused'; player.pause(); playingDock(); },
@@ -616,7 +629,7 @@ const actions = {
     S.mode = 'hearing';
     mark([]);
     dock(`<p class="status" role="status">Listen, then read it yourself.</p>${buttons(['again', 'My turn now', true], ['skip', 'Skip'])}`, true);
-    await play(clipUrl(S.lines[S.i]));
+    await play(clipUrl(S.lines[S.i]), castRate());
     if (S && run === S.run) go(S.i);
   },
   async mic() {
@@ -657,9 +670,10 @@ app.addEventListener('keydown', (e) => {
 // a reload or closed tab would lose the recordings, so the browser asks first
 addEventListener('beforeunload', (e) => { if (unsaved()) { e.preventDefault(); e.returnValue = ''; } });
 addEventListener('popstate', () => {
-  // the browser's own back button: stay put and ask, unless they press it again
-  if (unsaved() && !(sheet.open && S.then)) {
+  // the browser's own back button: stay put and ask. Pressed again, it closes the question.
+  if (unsaved()) {
     history.pushState({ stage: true }, '');
+    if (sheet.open && S.then) return sheet.close();
     return sureToLeave(() => history.back());
   }
   leave();
