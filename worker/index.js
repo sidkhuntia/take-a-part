@@ -3,7 +3,7 @@
 import { DurableObject } from 'cloudflare:workers';
 
 const BYTES_PER_SECOND = 32000; // 16 kHz, 16-bit, mono
-const SESSION_SECONDS = 45;
+const SESSION_SECONDS = 90; // one reading; the unused part is handed back
 const LIMITS = {
   visitorSeconds: 480, // about 15 scenes a day
   visitorTurns: 150,

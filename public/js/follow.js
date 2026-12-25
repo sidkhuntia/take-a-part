@@ -55,8 +55,10 @@ export function align(lineWords, transcript) {
         if (s >= need(want[i - 1])) set(i, j, score[i - 1][j - 1] + s, [1, 1, [i - 1]]);
       }
       if (i > 1 && j) {
-        const s = similar(want[i - 2] + want[i - 1], got[j - 1]);
-        if (s >= 0.7) set(i, j, score[i - 2][j - 1] + 2 * s, [2, 1, [i - 2, i - 1]]);
+        const both = want[i - 2] + want[i - 1];
+        const s = similar(both, got[j - 1]);
+        // long enough to hold both, or "कितने" alone would light "कितने का"
+        if (s >= 0.7 && [...got[j - 1]].length >= [...both].length - 1) set(i, j, score[i - 2][j - 1] + 2 * s, [2, 1, [i - 2, i - 1]]);
       }
       if (i && j > 1) {
         const s = similar(want[i - 1], got[j - 2] + got[j - 1]);

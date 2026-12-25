@@ -14,7 +14,7 @@ Two posts count on the leaderboard. Post them from your account, then submit eac
 
 ## Post 2: a day or two later
 
-> Learned while building Take a Part: hint speech-to-text with the words you expect and it can "hear" them in silence. 2 of 3 silent Odia takes would have passed.
+> Learned building Take a Part: hint speech-to-text with the words you expect and it can "hear" them in silence. A silent clip came back as ମୁଁ ପାଠ ପଢ଼ିବି, "I will study".
 >
 > So the app sends no hints and never marks you wrong.
 >

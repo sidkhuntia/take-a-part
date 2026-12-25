@@ -150,6 +150,65 @@ const cases = {
     clean(problems);
     await browser.close();
   },
+  async 'looking a word up mid-line keeps what was already read'() {
+    const { browser, page, problems, n, line } = await firstTurn();
+    const all = tokens(line.text).map(bare).filter(Boolean);
+    const half = Math.ceil(all.length / 2);
+    const some = (name, list) => {
+      const out = path.join(audio, `${name}.wav`);
+      ffmpeg(...list.flatMap((w) => ['-i', path.join(root, 'public/audio/w', words.idgah.words[w].a)]), '-filter_complex', `concat=n=${list.length}:v=0:a=1`, out);
+      return out;
+    };
+    const first = await say(page, some('first-half', all.slice(0, half)));
+    await page.waitForTimeout(first * 1000 + 800);
+    const before = (await state(page)).heard;
+    assert(before > 0, 'nothing heard before the lookup');
+    await page.locator(`.line[data-n="${n}"] .w`).nth(half).click();
+    await page.waitForSelector('dialog[open]');
+    await page.waitForTimeout(1500);
+    await page.click('[data-sheet="close"]');
+    const back = await until(page, (x) => x.kind === 'turn' && /Carry on|Listening/.test(x.status), 10000, 'listening again');
+    assert(back.heard >= before, `highlights lost: ${before} then ${back.heard}`);
+    await say(page, some('second-half', all.slice(half)));
+    const done = await until(page, (x) => x.status === 'Got it.' || x.kind === 'unsure' || x.n !== n, 40000, 'acceptance');
+    assert(done.status === 'Got it.' && done.heard >= all.length - 1, `${done.status} heard ${done.heard}/${done.words}`);
+    clean(problems);
+    await browser.close();
+  },
+  async 'a reader stuck on a hard word is not hurried'() {
+    const { browser, page, problems, n, line } = await firstTurn();
+    const all = tokens(line.text).map(bare).filter(Boolean).slice(0, -1); // all but the last word
+    const out = path.join(audio, 'stuck.wav');
+    ffmpeg(...all.flatMap((w) => ['-i', path.join(root, 'public/audio/w', words.idgah.words[w].a)]), '-filter_complex', `concat=n=${all.length}:v=0:a=1`, out);
+    const seconds = await say(page, out);
+    await page.waitForTimeout((seconds + 9) * 1000);
+    const s = await state(page);
+    assert(s.n === n && s.kind === 'turn' && s.status !== 'Got it.', `moved on from a stuck reader: ${s.status}`);
+    assert(s.status.includes('Done'), `no hint about Done: ${s.status}`);
+    await press(page, 'done');
+    await moved(page, n);
+    clean(problems);
+    await browser.close();
+  },
+  async 'next scene follows story order, and the closing narration can be skipped'() {
+    for (const [query, expected] of [['story=rebati&scene=study&as=rebati', 'lessons'], ['story=idgah&scene=tongs&as=hamid', 'showdown']]) {
+      const { browser, page, problems } = await open({ url: `/?${query}`, speed: 2 });
+      await page.click('[data-act="start"]');
+      for (let s = await state(page); s.kind !== 'finished';) {
+        s = await until(page, (x) => ['turn', 'finished', 'playing'].includes(x.kind), 60000);
+        if (s.kind === 'turn') { await listening(page); await press(page, 'skip'); await moved(page, s.n); }
+        else if (s.kind === 'playing') {
+          const act = (await page.locator('[data-act="end"]').count()) ? 'end' : (await page.locator('[data-act="mine"]').count()) ? 'mine' : 'next';
+          await press(page, act).catch(() => {});
+        }
+      }
+      await press(page, 'onward');
+      await page.waitForSelector('[data-act="start"]');
+      assert(await page.inputValue('#scene') === expected, `after ${query}: ${await page.inputValue('#scene')}`);
+      clean(problems);
+      await browser.close();
+    }
+  },
   async 'wrong reading is not waved through, and retry works'() {
     const { browser, page, problems, n, line } = await firstTurn();
     await say(page, clip(data.idgah.lines.find((l) => l.scene === 'tongs' && l.speaker === 'narrator' && l.n > n + 5)));

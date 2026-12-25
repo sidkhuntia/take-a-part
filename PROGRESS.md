@@ -55,7 +55,7 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 - Speakers were drafted by 105B, then every unit was reviewed by hand (152/878 drafts were wrong). `tools/cast/verify.mjs` proves the script is verbatim.
 - Source typos (पाठ for आठ, बहत-सी, अहमद) are kept: verbatim beats corrected.
 - Listening goes browser -> Worker WebSocket -> Sarvam realtime, so the key stays server-side and the Worker meters seconds.
-- Acceptance rule (`public/js/follow.js`): 60% of words heard in order; longer waits the less is heard; never grade. No keyterms (they made silence pass: 2/3 Odia). Numbers in README.
+- Acceptance rule (`public/js/follow.js`): 60% of words heard in order; a turn ends quickly only when the last word is heard, else waits 12-15 s; never grade. No keyterms (silence came back as words of the expected line). Numbers in README.
 - Caps (`worker/index.js`): 480 s and 150 readings per visitor per day, 5400 s per day, 60000 s ever.
 - Visitor IP is only stored hashed.
 

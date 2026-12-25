@@ -7,6 +7,7 @@ const sheet = document.querySelector('#word');
 const STORIES = ['idgah', 'rebati'];
 const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati' }; // both speak early in the featured scene
 const CODE = { Hindi: { listen: 'hi', tag: 'hi' }, Odia: { listen: 'od', tag: 'or' } };
+const MAX_TURN_MS = 85000; // a slow reader on a long line; the relay stops at 90 s
 const COLOURS = ['#9a3412', '#0f6b52', '#7a2e86', '#8a1c4a', '#1d5a8f', '#6e5300', '#4a5a12'];
 
 const stories = {};
@@ -256,6 +257,7 @@ function show(i) {
 /** Perform line i: the cast reads it, or it waits for you. */
 function go(i) {
   if (!S) return;
+  S.carry = null;
   clearInterval(S.timer);
   S.session?.cancel();
   S.session = null;
@@ -276,8 +278,10 @@ function playingDock() {
   const say = S.mode === 'paused' ? 'Paused' : own ? '<strong>You</strong> are reading' : `${esc(who)} ${line.speaker === 'villager' ? 'are' : 'is'} reading`;
   let far = 0;
   const next = S.replay ? -1 : S.lines.findIndex((l, k) => k > S.i && l.speaker === S.me);
-  if (next > 0 && line.speaker !== S.me) for (let k = S.i; k < next; k++) far += S.lines[k].dur;
-  const extra = S.replay ? ' <button class="quiet" data-act="stop">Stop</button>' : far > 20 ? ' <button class="quiet" data-act="mine">Skip to my line</button>' : '';
+  const until = next < 0 ? S.lines.length : next;
+  if (!S.replay && line.speaker !== S.me) for (let k = S.i; k < until; k++) far += S.lines[k].dur;
+  const jump = next < 0 ? ['end', 'Skip to the end'] : ['mine', 'Skip to my line'];
+  const extra = S.replay ? ' <button data-act="stop">Stop</button>' : far > 20 ? ` <button data-act="${jump[0]}">${jump[1]}</button>` : '';
   dock(`<p class="status" role="status">${say}${extra}</p>${buttons(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true);
 }
 
@@ -331,10 +335,13 @@ async function turn() {
   const want = lineWords(line.text);
   if (!S.micOk) return micOff();
   S.mode = 'opening';
-  mark([]);
+  mark(S.carry?.n === line.n ? S.carry.heard : []);
   notice(''); // a problem with the last reading shouldn't sit over this one
   turnDock('<strong>Your turn.</strong> Getting the microphone…');
-  const t = { want, heard: new Array(want.length).fill(false), text: '', live: true, started: performance.now(), changed: performance.now(), voice: performance.now(), voiced: 0, floor: 1, pause: 0 };
+  // a word looked up mid-line: carry on from what was already read
+  const carry = S.carry?.n === line.n ? S.carry : null;
+  S.carry = null;
+  const t = { want, carry: carry?.chunks || [], heard: carry ? [...carry.heard] : new Array(want.length).fill(false), text: '', live: true, started: performance.now(), changed: performance.now(), voice: performance.now(), voiced: 0, floor: 1, pause: 0 };
   let session;
   try {
     session = await openTurn(S.listen, {
@@ -374,27 +381,30 @@ async function turn() {
   S.turn = t;
   S.mode = 'listening';
   t.started = t.changed = t.voice = performance.now();
-  turnDock(t.text ? 'Listening. Take your time.' : '<strong>Your turn.</strong> Read it aloud.');
-  S.timer = setInterval(() => { if (ready(t)) endTurn(); }, 150);
+  turnDock(t.text ? 'Listening. Take your time.' : t.carry.length ? '<strong>Carry on</strong> from where you were.' : '<strong>Your turn.</strong> Read it aloud.');
+  S.timer = setInterval(() => {
+    if (ready(t)) return endTurn();
+    const status = app.querySelector('.status');
+    if (t.text && performance.now() - t.changed > 4000 && status) status.textContent = 'Still listening. Tap Done when you’ve finished.';
+  }, 150);
 }
 
 /**
- * Has the reader finished? Only hearing the last word ends a turn quickly. Until then we wait long
- * enough for someone to stop and sound a word out, longer still if they have been pausing longer.
+ * Has the reader finished? Only hearing the last word ends a turn quickly. Until then someone may
+ * be stuck on a hard word, so we wait a long time; Done is there for anyone who has finished.
  */
 function ready(t) {
   const now = performance.now();
   const age = now - t.started, quiet = now - t.voice, still = now - t.changed;
-  if (age > 40000) return true;
-  if (!t.text && t.voiced < 500) return age > 14000;
-  if (!t.live) return t.voiced >= 500 && quiet > 6000;
-  if (!t.text) return age > 20000;
+  if (age > MAX_TURN_MS) return true;
+  if (!t.text && t.voiced < 500) return age > 18000;
+  if (!t.live) return t.voiced >= 500 && quiet > 10000;
+  if (!t.text) return age > 22000;
   const n = t.want.length, count = t.heard.filter(Boolean).length, share = count / n;
-  const enough = n <= 2 ? count >= 1 : share >= ACCEPT;
   if (t.heard[n - 1] && share >= 0.8) return (still > 900 && quiet > 600) || still > 2200;
-  const patience = Math.min(9000, Math.max(5500, t.pause * 1.6));
-  if (enough) return (still > patience && quiet > patience - 1000) || still > patience + 4000;
-  return (still > patience + 2000 && quiet > patience + 1000) || still > patience + 8000;
+  const enough = n <= 2 ? count >= 1 : share >= ACCEPT;
+  const patience = Math.max(enough ? 12000 : 15000, t.pause * 2);
+  return (still > patience && quiet > patience - 2000) || still > patience + 6000;
 }
 
 async function endTurn() {
@@ -403,8 +413,9 @@ async function endTurn() {
   const run = S.run, t = S.turn, line = S.lines[S.i], session = S.session;
   S.mode = 'checking';
   turnDock('One moment…');
-  const { chunks, text, answered } = await session.finish();
+  const { chunks: fresh, text, answered } = await session.finish();
   if (!S || run !== S.run) return;
+  const chunks = [...t.carry, ...fresh];
   S.session = null;
   if (text) {
     judge(t.want, text).hit.forEach((h, k) => { t.heard[k] ||= h; });
@@ -455,11 +466,11 @@ function finish() {
     ${buttons(['save', 'Save audio'], ...(following() ? [['onward', 'Next scene']] : []), ['leave', 'New part'])}`, true);
 }
 
-/** The next scene of the story in which anyone speaks, preferring one with the same part. */
+/** The next scene of the story in which anyone has a part: story order, so nothing is spoiled. */
 function following() {
   const { scenes } = S.story;
   const later = scenes.slice(scenes.findIndex((s) => s.id === S.scene.id) + 1);
-  return (later.find((s) => partsIn(S.story, s.id).has(S.me)) || later.find((s) => partsIn(S.story, s.id).size))?.id;
+  return later.find((s) => partsIn(S.story, s.id).size)?.id;
 }
 
 function replay() {
@@ -493,7 +504,12 @@ async function save(button) {
 function hold() {
   let resume = null;
   if (S.mode === 'playing') { S.mode = 'paused'; player.pause(); resume = 'play'; playingDock(); }
-  else if (['opening', 'listening', 'checking', 'hearing'].includes(S.mode)) { clearInterval(S.timer); S.run++; S.session?.cancel(); S.session = null; stopPlayer(); resume = 'turn'; }
+  else if (['opening', 'listening', 'checking', 'hearing'].includes(S.mode)) {
+    const chunks = ['listening', 'checking'].includes(S.mode) && S.session?.cancel();
+    if (chunks?.length) S.carry = { n: S.lines[S.i].n, chunks: [...S.turn.carry, ...chunks], heard: [...S.turn.heard] };
+    else S.session?.cancel();
+    clearInterval(S.timer); S.run++; S.session = null; stopPlayer(); resume = 'turn';
+  }
   else if (S.mode === 'accepted') { S.run++; resume = 'next'; }
   S.resume = resume;
 }
@@ -575,6 +591,7 @@ const actions = {
   start,
   reload: () => location.reload(),
   leave: () => sureToLeave(() => history.back()),
+  end() { S.run++; stopPlayer(); finish(); },
   stop() { S.replay = false; S.run++; stopPlayer(); finish(); },
   pause() { S.mode = 'paused'; player.pause(); playingDock(); },
   resume() {

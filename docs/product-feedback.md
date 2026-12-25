@@ -12,7 +12,7 @@ For the hackathon's product feedback form. Check it, change anything that isn't 
 
 **What should be better**
 
-1. Keyterms can create words from silence or noise. With the line's words as keyterms, 2 of 3 silent Odia recordings came back with enough of the line to pass. Without keyterms, 0 of 12 did.
+1. Keyterms can create words from silence or noise. With the line's words as keyterms, a silent Odia recording came back as ମୁଁ ପାଠ ପଢ଼ିବି, and noise came back as ପାଠ, both words from the expected line. Without keyterms the same recordings gave only a short filler (ହଁ, हाँ).
 2. Silence sometimes returns a short word (हाँ) instead of an empty transcript.
 3. Odia is `od-IN` for TTS, REST STT and transliteration but `or-IN` for realtime STT. One code everywhere (or accepting both) would avoid a confusing failure.
 4. Transliteration invents spellings. Single words: दिल returned "Theil", Odia ମାଇକିନିଆ "Mycenae", କ’ଣ "K'n". Even within whole Hindi lines: दूकानदार returned "thekandar" and पूछा "puchheya". A spelling-faithful mode would help reading and learning apps.

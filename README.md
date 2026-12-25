@@ -48,10 +48,10 @@ We measured realtime speech to text on synthetic readers (normal, slow, word by 
 
 So the rule is deliberately modest:
 
-- A line is accepted when 60% of its words are heard in order, with spelling differences folded (nukta, long and short vowels, glued words). Below that the app offers another go, and keeping the recording anyway is one tap.
-- The less that has been heard, the longer the app waits before giving up, because slow readers pause.
+- A line is accepted once 60% of its words are heard in order, with spelling differences folded (nukta, long and short vowels, glued words). Below that the app offers another go, and keeping the recording anyway is one tap.
+- Only hearing the last word ends a turn quickly. Until then the app waits 12 seconds or more, because a slow reader stuck on a word has not finished. Done is always there. Looking a word up mid-line keeps what was already read.
 - **The app never tells you a word was right or wrong.** The transcript cannot support that claim, especially in Odia.
-- **No keyterm hints.** Biasing toward the expected words barely changed accuracy, but it made the model hear those words in silence: 2 of 3 silent Odia takes would have passed.
+- **No keyterm hints.** Biasing toward the expected words barely changed accuracy, but it made the model hear those words in silence: one silent Odia recording came back as ମୁଁ ପାଠ ପଢ଼ିବି ("I will study"), straight from the line the reader was meant to say.
 
 The rule is in `public/js/follow.js`.
 
