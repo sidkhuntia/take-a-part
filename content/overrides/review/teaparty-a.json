@@ -1,0 +1,35 @@
+{
+ "24": {
+  "t": "it is set for many more than three people."
+ },
+ "29": {
+  "t": "Alice said, in a rather strict way:",
+  "m": [
+   [
+    0,
+    "Alice",
+    "a girl’s name"
+   ],
+   [
+    1,
+    "said",
+    "spoke"
+   ],
+   [
+    2,
+    "with",
+    "having (that feeling)"
+   ],
+   [
+    3,
+    "some",
+    "a little, a certain amount"
+   ],
+   [
+    4,
+    "severity",
+    "strictness"
+   ]
+  ]
+ }
+}

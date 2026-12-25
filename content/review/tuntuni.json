@@ -1,0 +1,20 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "cat": "7,9,25",
+    "tuntuni": "11,20,23,27",
+    "chicks": "18"
+  },
+  "split": {
+    "16": [
+      [
+        "বললে,"
+      ],
+      [
+        "narrator",
+        "tuntuni"
+      ]
+    ]
+  },
+  "breaks": []
+}

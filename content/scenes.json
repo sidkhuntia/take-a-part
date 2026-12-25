@@ -1,40 +1,325 @@
 {
   "idgah": {
-    "title": "Idgah", "native": "ईदगाह", "author": "Premchand", "language": "Hindi", "featured": "tongs",
+    "title": "Idgah",
+    "native": "ईदगाह",
+    "author": "Premchand",
+    "language": "Hindi",
+    "featured": "tongs",
     "scenes": [
-      {"id": "eid-morning", "from": 0, "title": "The morning of Eid", "blurb": "The village wakes for the fair. Little Hamid has three paise and no shoes."},
-      {"id": "amina", "from": 57, "title": "Amina worries", "blurb": "His grandmother counts her last coins and fears letting him go."},
-      {"id": "road", "from": 86, "title": "The road to town", "blurb": "Gardens, a college, a clubhouse, and boys who know everything."},
-      {"id": "jinns", "from": 131, "title": "Sweets and jinns", "blurb": "Mohsin explains who buys up the sweets at midnight."},
-      {"id": "police", "from": 163, "title": "The police lines", "blurb": "Mohsin reveals what constables really do at night."},
-      {"id": "eidgah", "from": 201, "title": "Prayers and rides", "blurb": "Rows upon rows at the Eidgah, then the merry-go-round."},
-      {"id": "toys", "from": 238, "title": "Toys", "blurb": "A soldier, a water carrier and a lawyer. Hamid only looks."},
-      {"id": "sweets", "from": 276, "title": "Sweets", "blurb": "His friends tease him with a sweet he will not get."},
-      {"id": "stall", "from": 311, "title": "The iron stall", "blurb": "Hamid sees a pair of tongs and thinks of his grandmother's fingers."},
-      {"id": "tongs", "from": 363, "to": 381, "title": "Three paise", "blurb": "Hamid has three paise and wants iron tongs for his grandmother. The shopkeeper wants more."},
-      {"id": "showdown", "from": 381, "title": "Tongs against toys", "blurb": "His friends laugh at the tongs. Hamid does not."},
-      {"id": "debate", "from": 413, "title": "The great debate", "blurb": "Lawyer, soldier and water carrier take on one pair of tongs."},
-      {"id": "truce", "from": 470, "title": "Truce", "blurb": "Everyone wants a turn."},
-      {"id": "broken", "from": 498, "title": "What became of the toys", "blurb": "The water carrier, the lawyer and the soldier meet their ends."},
-      {"id": "home", "from": 543, "title": "Home", "blurb": "Amina sees what Hamid bought."}
+      {
+        "id": "eid-morning",
+        "from": 0,
+        "title": "The morning of Eid",
+        "blurb": "The village wakes for the fair. Little Hamid has three paise and no shoes."
+      },
+      {
+        "id": "amina",
+        "from": 57,
+        "title": "Amina worries",
+        "blurb": "His grandmother counts her last coins and fears letting him go."
+      },
+      {
+        "id": "road",
+        "from": 86,
+        "title": "The road to town",
+        "blurb": "Gardens, a college, a clubhouse, and boys who know everything."
+      },
+      {
+        "id": "jinns",
+        "from": 131,
+        "title": "Sweets and jinns",
+        "blurb": "Mohsin explains who buys up the sweets at midnight."
+      },
+      {
+        "id": "police",
+        "from": 163,
+        "title": "The police lines",
+        "blurb": "Mohsin reveals what constables really do at night."
+      },
+      {
+        "id": "eidgah",
+        "from": 201,
+        "title": "Prayers and rides",
+        "blurb": "Rows upon rows at the Eidgah, then the merry-go-round."
+      },
+      {
+        "id": "toys",
+        "from": 238,
+        "title": "Toys",
+        "blurb": "A soldier, a water carrier and a lawyer. Hamid only looks."
+      },
+      {
+        "id": "sweets",
+        "from": 276,
+        "title": "Sweets",
+        "blurb": "His friends tease him with a sweet he will not get."
+      },
+      {
+        "id": "stall",
+        "from": 311,
+        "title": "The iron stall",
+        "blurb": "Hamid sees a pair of tongs and thinks of his grandmother's fingers."
+      },
+      {
+        "id": "tongs",
+        "from": 363,
+        "to": 381,
+        "title": "Three paise",
+        "blurb": "Hamid has three paise and wants iron tongs for his grandmother. The shopkeeper wants more."
+      },
+      {
+        "id": "showdown",
+        "from": 381,
+        "title": "Tongs against toys",
+        "blurb": "His friends laugh at the tongs. Hamid does not."
+      },
+      {
+        "id": "debate",
+        "from": 413,
+        "title": "The great debate",
+        "blurb": "Lawyer, soldier and water carrier take on one pair of tongs."
+      },
+      {
+        "id": "truce",
+        "from": 470,
+        "title": "Truce",
+        "blurb": "Everyone wants a turn."
+      },
+      {
+        "id": "broken",
+        "from": 498,
+        "title": "What became of the toys",
+        "blurb": "The water carrier, the lawyer and the soldier meet their ends."
+      },
+      {
+        "id": "home",
+        "from": 543,
+        "title": "Home",
+        "blurb": "Amina sees what Hamid bought."
+      }
     ]
   },
   "rebati": {
-    "title": "Rebati", "native": "ରେବତୀ", "author": "Fakir Mohan Senapati", "language": "Odia", "featured": "study",
+    "title": "Rebati",
+    "native": "ରେବତୀ",
+    "author": "Fakir Mohan Senapati",
+    "language": "Odia",
+    "featured": "study",
     "scenes": [
-      {"id": "house", "from": 0, "title": "The house at Patapur", "blurb": "A small household, and a girl who sings at dusk."},
-      {"id": "school", "from": 30, "title": "A school comes to the village", "blurb": "And with it a young teacher, Basudev."},
-      {"id": "basu", "from": 47, "title": "Basu", "blurb": "The teacher becomes family."},
-      {"id": "study", "from": 63, "to": 81, "title": "I want to study", "blurb": "Rebati wants to learn to read. Her grandmother will not hear of it."},
-      {"id": "her-way", "from": 81, "title": "Rebati has her way", "blurb": "She scolds her grandmother and works on her father until he says yes."},
-      {"id": "lessons", "from": 88, "title": "First lessons", "blurb": "A first book, on an auspicious day."},
-      {"id": "match", "from": 102, "title": "A match", "blurb": "Over dinner, mother and son talk of Basu."},
-      {"id": "cholera", "from": 117, "title": "The sickness", "blurb": "Cholera reaches the village."},
-      {"id": "want", "from": 141, "title": "Hard months", "blurb": "The cattle go, then the land, and someone must be blamed."},
-      {"id": "waiting", "from": 176, "title": "Basu leaves", "blurb": "He will be away for five days."},
-      {"id": "news", "from": 210, "title": "The news", "blurb": "Word comes back from the road."},
-      {"id": "fever", "from": 235, "title": "Fever", "blurb": "There is no rice left in the house."},
-      {"id": "night", "from": 275, "title": "The last night", "blurb": "One call is heard until late."}
+      {
+        "id": "house",
+        "from": 0,
+        "title": "The house at Patapur",
+        "blurb": "A small household, and a girl who sings at dusk."
+      },
+      {
+        "id": "school",
+        "from": 30,
+        "title": "A school comes to the village",
+        "blurb": "And with it a young teacher, Basudev."
+      },
+      {
+        "id": "basu",
+        "from": 47,
+        "title": "Basu",
+        "blurb": "The teacher becomes family."
+      },
+      {
+        "id": "study",
+        "from": 63,
+        "to": 81,
+        "title": "I want to study",
+        "blurb": "Rebati wants to learn to read. Her grandmother will not hear of it."
+      },
+      {
+        "id": "her-way",
+        "from": 81,
+        "title": "Rebati has her way",
+        "blurb": "She scolds her grandmother and works on her father until he says yes."
+      },
+      {
+        "id": "lessons",
+        "from": 88,
+        "title": "First lessons",
+        "blurb": "A first book, on an auspicious day."
+      },
+      {
+        "id": "match",
+        "from": 102,
+        "title": "A match",
+        "blurb": "Over dinner, mother and son talk of Basu."
+      },
+      {
+        "id": "cholera",
+        "from": 117,
+        "title": "The sickness",
+        "blurb": "Cholera reaches the village."
+      },
+      {
+        "id": "want",
+        "from": 141,
+        "title": "Hard months",
+        "blurb": "The cattle go, then the land, and someone must be blamed."
+      },
+      {
+        "id": "waiting",
+        "from": 176,
+        "title": "Basu leaves",
+        "blurb": "He will be away for five days."
+      },
+      {
+        "id": "news",
+        "from": 210,
+        "title": "The news",
+        "blurb": "Word comes back from the road."
+      },
+      {
+        "id": "fever",
+        "from": 235,
+        "title": "Fever",
+        "blurb": "There is no rice left in the house."
+      },
+      {
+        "id": "night",
+        "from": 275,
+        "title": "The last night",
+        "blurb": "One call is heard until late."
+      }
+    ]
+  },
+  "tuntuni": {
+    "title": "Tuntuni and the Cat",
+    "native": "টুনটুনি আর বিড়াল",
+    "author": "Upendrakishore Ray Chowdhury",
+    "language": "Bengali",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Tuntuni and the cat",
+        "blurb": "A tiny bird bows to a wicked cat until her chicks can fly."
+      }
+    ]
+  },
+  "kagdo": {
+    "title": "The Cheerful Crow",
+    "native": "આનંદી કાગડો",
+    "author": "Gijubhai Badheka",
+    "language": "Gujarati",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The cheerful crow",
+        "blurb": "A king tries one punishment after another. The crow enjoys each."
+      }
+    ]
+  },
+  "kavi": {
+    "title": "The Poet and the Blacksmith",
+    "native": "கவிராயனும் கொல்லனும்",
+    "author": "Subramania Bharati",
+    "language": "Tamil",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The poet and the blacksmith",
+        "blurb": "A famous poet hears a blacksmith singing his song all wrong."
+      }
+    ]
+  },
+  "diddubatu": {
+    "title": "Diddubatu",
+    "native": "దిద్దుబాటు",
+    "author": "Gurajada Apparao",
+    "language": "Telugu",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "An empty house",
+        "blurb": "Gopalarao comes home late and finds that his wife has gone."
+      }
+    ]
+  },
+  "wolf": {
+    "title": "The Wolf and the Lamb",
+    "native": "ചെന്നായും ആട്ടിൻ കുട്ടിയും",
+    "author": "Aesop",
+    "language": "Malayalam",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The wolf and the lamb",
+        "blurb": "A wolf looks for a good reason to eat a lamb."
+      }
+    ]
+  },
+  "sakhar": {
+    "title": "Sugar and the Raw Mango",
+    "native": "साखर व कैरी",
+    "author": "a 1907 Bombay school reader",
+    "language": "Marathi",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Sugar and the raw mango quarrel",
+        "blurb": "Which of the two is worth more? A crowd gathers to hear."
+      }
+    ]
+  },
+  "koti": {
+    "title": "Koti Chennaya",
+    "native": "ಕೋಟಿ ಚೆನ್ನಯ",
+    "author": "Panje Mangesha Rao",
+    "language": "Kannada",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "A stranger’s family story",
+        "blurb": "Twin brothers ask a woman about her family, question by question."
+      }
+    ]
+  },
+  "sawal": {
+    "title": "Three Questions",
+    "native": "ਤਿੰਨ ਸਵਾਲ",
+    "author": "Leo Tolstoy, in Punjabi by Abhai Singh",
+    "language": "Punjabi",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The king and the hermit",
+        "blurb": "A king brings three questions to a hermit who is busy digging."
+      }
+    ]
+  },
+  "teaparty": {
+    "title": "A Mad Tea-Party",
+    "native": "A Mad Tea-Party",
+    "author": "Lewis Carroll",
+    "language": "English",
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "No room, no room",
+        "blurb": "Alice sits down uninvited with a Hare, a Hatter and a sleepy Dormouse."
+      }
     ]
   }
 }

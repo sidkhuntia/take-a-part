@@ -1,22 +1,360 @@
 {
   "idgah": {
-    "narrator": {"name": "Narrator", "role": "tells the story", "voice": "ratan_hi_documentary", "pace": 0.92},
-    "hamid": {"name": "Hamid", "native": "हामिद", "role": "a poor boy of four or five", "voice": "chhavi_hi_kids", "pace": 1.0},
-    "amina": {"name": "Amina", "native": "अमीना", "role": "his grandmother", "voice": "roopa_hi_narration", "pace": 0.9, "pitch": -0.15},
-    "shopkeeper": {"name": "Shopkeeper", "native": "दुकानदार", "role": "sells iron goods", "voice": "ashok_hi_character", "pace": 0.95},
-    "mohsin": {"name": "Mohsin", "native": "मोहसिन", "role": "knows everything", "voice": "kunal_hi_kids", "pace": 1.05, "pitch": 0.15},
-    "mahmood": {"name": "Mahmood", "native": "महमूद", "role": "bought a soldier", "voice": "ritu_hi_kids", "pace": 1.0, "pitch": -0.1},
-    "noore": {"name": "Noore", "native": "नूरे", "role": "bought a lawyer", "voice": "tanya_hi_narration", "pace": 1.0, "pitch": 0.15},
-    "sammi": {"name": "Sammi", "native": "सम्मी", "role": "bought a tambourine", "voice": "vandana_hi_ecomm", "pace": 1.0, "pitch": 0.2}
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "ratan_hi_documentary",
+      "pace": 0.92
+    },
+    "hamid": {
+      "name": "Hamid",
+      "native": "हामिद",
+      "role": "a poor boy of four or five",
+      "voice": "chhavi_hi_kids",
+      "pace": 1
+    },
+    "amina": {
+      "name": "Amina",
+      "native": "अमीना",
+      "role": "his grandmother",
+      "voice": "roopa_hi_narration",
+      "pace": 0.9,
+      "pitch": -0.15
+    },
+    "shopkeeper": {
+      "name": "Shopkeeper",
+      "native": "दुकानदार",
+      "role": "sells iron goods",
+      "voice": "ashok_hi_character",
+      "pace": 0.95
+    },
+    "mohsin": {
+      "name": "Mohsin",
+      "native": "मोहसिन",
+      "role": "knows everything",
+      "voice": "kunal_hi_kids",
+      "pace": 1.05,
+      "pitch": 0.15
+    },
+    "mahmood": {
+      "name": "Mahmood",
+      "native": "महमूद",
+      "role": "bought a soldier",
+      "voice": "ritu_hi_kids",
+      "pace": 1,
+      "pitch": -0.1
+    },
+    "noore": {
+      "name": "Noore",
+      "native": "नूरे",
+      "role": "bought a lawyer",
+      "voice": "tanya_hi_narration",
+      "pace": 1,
+      "pitch": 0.15
+    },
+    "sammi": {
+      "name": "Sammi",
+      "native": "सम्मी",
+      "role": "bought a tambourine",
+      "voice": "vandana_hi_ecomm",
+      "pace": 1,
+      "pitch": 0.2
+    }
   },
   "rebati": {
-    "narrator": {"name": "Narrator", "role": "tells the story", "voice": "debasish_or_narration", "pace": 0.92},
-    "shyambandhu": {"name": "Shyambandhu", "native": "ଶ୍ୟାମବନ୍ଧୁ", "role": "Rebati's father", "voice": "manas_or_customer", "pace": 0.95},
-    "grandmother": {"name": "Grandmother", "native": "ଜେଜୀ", "role": "against girls reading", "voice": "snigdha_or_customer", "pace": 0.9, "pitch": -0.2},
-    "rebati": {"name": "Rebati", "native": "ରେବତୀ", "role": "a girl who wants to read", "voice": "barsha_or_stories", "pace": 0.95},
-    "mother": {"name": "Mother", "native": "ମା’", "role": "Rebati's mother", "voice": "rashmita_or_companion", "pace": 0.95},
-    "basu": {"name": "Basu", "native": "ବାସୁ", "role": "the young teacher", "voice": "niranjan_or_companion", "pace": 0.95},
-    "hari": {"name": "Hari Sa", "native": "ହରି", "role": "sells rice", "voice": "ashis_or_customer", "pace": 0.95},
-    "villager": {"name": "Villagers", "role": "neighbours", "voice": "soumya_or_stories", "pace": 0.95}
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "debasish_or_narration",
+      "pace": 0.92
+    },
+    "shyambandhu": {
+      "name": "Shyambandhu",
+      "native": "ଶ୍ୟାମବନ୍ଧୁ",
+      "role": "Rebati's father",
+      "voice": "manas_or_customer",
+      "pace": 0.95
+    },
+    "grandmother": {
+      "name": "Grandmother",
+      "native": "ଜେଜୀ",
+      "role": "against girls reading",
+      "voice": "snigdha_or_customer",
+      "pace": 0.9,
+      "pitch": -0.2
+    },
+    "rebati": {
+      "name": "Rebati",
+      "native": "ରେବତୀ",
+      "role": "a girl who wants to read",
+      "voice": "barsha_or_stories",
+      "pace": 0.95
+    },
+    "mother": {
+      "name": "Mother",
+      "native": "ମା’",
+      "role": "Rebati's mother",
+      "voice": "rashmita_or_companion",
+      "pace": 0.95
+    },
+    "basu": {
+      "name": "Basu",
+      "native": "ବାସୁ",
+      "role": "the young teacher",
+      "voice": "niranjan_or_companion",
+      "pace": 0.95
+    },
+    "hari": {
+      "name": "Hari Sa",
+      "native": "ହରି",
+      "role": "sells rice",
+      "voice": "ashis_or_customer",
+      "pace": 0.95
+    },
+    "villager": {
+      "name": "Villagers",
+      "role": "neighbours",
+      "voice": "soumya_or_stories",
+      "pace": 0.95
+    }
+  },
+  "tuntuni": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "arnab_bn_conversation",
+      "pace": 0.92
+    },
+    "cat": {
+      "name": "Cat",
+      "native": "বিড়ালনী",
+      "role": "wants the chicks for supper",
+      "voice": "roopa_bn_conversational",
+      "pace": 0.92,
+      "pitch": -0.25
+    },
+    "tuntuni": {
+      "name": "Tuntuni",
+      "native": "টুনটুনি",
+      "role": "a small, clever bird",
+      "voice": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0.25
+    },
+    "chicks": {
+      "name": "Chicks",
+      "native": "ছানারা",
+      "role": "learning to fly",
+      "voice": "arnab_bn_conversation",
+      "pace": 1.05,
+      "pitch": 0.3
+    }
+  },
+  "kagdo": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "pooja_gu_customer",
+      "pace": 0.92
+    },
+    "raja": {
+      "name": "King",
+      "native": "રાજા",
+      "role": "wants the crow to suffer",
+      "voice": "bhavik_gu_conversation",
+      "pace": 0.92,
+      "pitch": -0.2
+    },
+    "kagdo": {
+      "name": "Crow",
+      "native": "કાગડો",
+      "role": "cannot be made unhappy",
+      "voice": "bhavik_gu_conversation",
+      "pace": 1.02,
+      "pitch": 0.3
+    }
+  },
+  "kavi": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "gokul_ta_narration",
+      "pace": 0.92
+    },
+    "kollan": {
+      "name": "Blacksmith",
+      "native": "கொல்லன்",
+      "role": "sings as he pleases",
+      "voice": "ilango_ta_customer",
+      "pace": 0.95
+    },
+    "kavi": {
+      "name": "Poet",
+      "native": "கவிராயர்",
+      "role": "wrote the song",
+      "voice": "vijay_ta_narration",
+      "pace": 0.93
+    }
+  },
+  "diddubatu": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "lavanya_te_narration",
+      "pace": 0.92
+    },
+    "gopal": {
+      "name": "Gopalarao",
+      "native": "గోపాలరావు",
+      "role": "home late again",
+      "voice": "raviteja_te_narration",
+      "pace": 0.93
+    },
+    "ramudu": {
+      "name": "Ramudu",
+      "native": "రాముడు",
+      "role": "the family servant",
+      "voice": "charan_te_companion",
+      "pace": 0.95
+    }
+  },
+  "wolf": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "nimisha_ml_companion",
+      "pace": 0.92
+    },
+    "wolf": {
+      "name": "Wolf",
+      "native": "ചെന്നായ",
+      "role": "looking for a reason",
+      "voice": "sreejith_ml_customer",
+      "pace": 0.92,
+      "pitch": -0.2
+    },
+    "lamb": {
+      "name": "Lamb",
+      "native": "ആട്ടിൻ കുട്ടി",
+      "role": "has an answer each time",
+      "voice": "anagha_ml_companion",
+      "pace": 0.98,
+      "pitch": 0.25
+    }
+  },
+  "sakhar": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "neha_mr_narration",
+      "pace": 0.92
+    },
+    "sakhar": {
+      "name": "Sugar",
+      "native": "साखर",
+      "role": "sweet and costly",
+      "voice": "rupali_mr_stories",
+      "pace": 0.95
+    },
+    "kairi": {
+      "name": "Raw mango",
+      "native": "कैरी",
+      "role": "sour and cheap",
+      "voice": "ritu_mr_narration",
+      "pace": 0.97,
+      "pitch": 0.15
+    },
+    "elder": {
+      "name": "Elder",
+      "native": "गृहस्थ",
+      "role": "settles the quarrel",
+      "voice": "mukul_mr_stories",
+      "pace": 0.92
+    }
+  },
+  "koti": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "suchitra_kn_narration",
+      "pace": 0.92
+    },
+    "woman": {
+      "name": "Woman",
+      "native": "ಹೆಂಗಸು",
+      "role": "tells her story",
+      "voice": "hamsa_kn_narration",
+      "pace": 0.95
+    },
+    "koti": {
+      "name": "Koti",
+      "native": "ಕೋಟಿ",
+      "role": "one of the twins",
+      "voice": "prajwal_kn_narration",
+      "pace": 0.95
+    },
+    "chennaya": {
+      "name": "Chennaya",
+      "native": "ಚೆನ್ನಯ",
+      "role": "his brother",
+      "voice": "chetan_kn_conversation",
+      "pace": 0.95
+    }
+  },
+  "sawal": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "harpreet_pa_narration",
+      "pace": 0.92
+    },
+    "raja": {
+      "name": "King",
+      "native": "ਰਾਜਾ",
+      "role": "wants three answers",
+      "voice": "anand_pa_conversation",
+      "pace": 0.95
+    },
+    "tapi": {
+      "name": "Hermit",
+      "native": "ਤਪੀਸ਼ਰ",
+      "role": "keeps digging",
+      "voice": "jaspal_pa_banking",
+      "pace": 0.9,
+      "pitch": -0.2
+    }
+  },
+  "teaparty": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "sarang_en_narration",
+      "pace": 0.92
+    },
+    "alice": {
+      "name": "Alice",
+      "role": "uninvited",
+      "voice": "nupur_en_kids",
+      "pace": 0.95
+    },
+    "hare": {
+      "name": "March Hare",
+      "role": "offers wine there is none of",
+      "voice": "dev_en_conversational",
+      "pace": 0.98
+    },
+    "hatter": {
+      "name": "Hatter",
+      "role": "asks riddles",
+      "voice": "rustom_en_suspense",
+      "pace": 0.95
+    },
+    "dormouse": {
+      "name": "Dormouse",
+      "role": "talks in their sleep",
+      "voice": "aparna_en_companion",
+      "pace": 0.82,
+      "pitch": -0.2
+    }
   }
 }

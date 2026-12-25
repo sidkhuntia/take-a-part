@@ -4,10 +4,19 @@ import { take, wav, joinClips } from './wav.js';
 
 const app = document.querySelector('#app');
 const sheet = document.querySelector('#word');
-const STORIES = ['idgah', 'rebati'];
-const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati' };
-const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother' }; // whose turns are spread evenly through the first scene
-const CODE = { Hindi: { listen: 'hi', tag: 'hi' }, Odia: { listen: 'od', tag: 'or' } };
+// one story or more per language; the button shows the language in its own script
+const LANGUAGES = [
+  ['idgah', 'हिन्दी', 'Hindi'], ['rebati', 'ଓଡ଼ିଆ', 'Odia'], ['tuntuni', 'বাংলা', 'Bengali'], ['kavi', 'தமிழ்', 'Tamil'],
+  ['diddubatu', 'తెలుగు', 'Telugu'], ['sakhar', 'मराठी', 'Marathi'], ['kagdo', 'ગુજરાતી', 'Gujarati'], ['koti', 'ಕನ್ನಡ', 'Kannada'],
+  ['wolf', 'മലയാളം', 'Malayalam'], ['sawal', 'ਪੰਜਾਬੀ', 'Punjabi'], ['teaparty', 'English', 'English'],
+];
+const STORIES = LANGUAGES.map(([id]) => id);
+const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati', koti: 'koti' };
+const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother', koti: 'koti' }; // whose turns are spread evenly through the first scene
+// listen: the Worker's code; tag: the HTML lang attribute
+const CODE = Object.fromEntries([['Hindi', 'hi'], ['Odia', 'od', 'or'], ['Bengali', 'bn'], ['Gujarati', 'gu'], ['Kannada', 'kn'], ['Malayalam', 'ml'], ['Marathi', 'mr'], ['Punjabi', 'pa'], ['Tamil', 'ta'], ['Telugu', 'te'], ['English', 'en']]
+  .map(([name, listen, tag = listen]) => [name, { listen, tag }]));
+const PLURAL = new Set(['villager', 'chicks']); // "are reading"
 const MAX_TURN_MS = 85000; // a slow reader on a long line; the relay stops at 90 s
 const COLOURS = ['#9a3412', '#0f6b52', '#7a2e86', '#8a1c4a', '#1d5a8f', '#6e5300', '#4a5a12'];
 
@@ -115,10 +124,12 @@ function remember() {
 
 async function home(focus) {
   let story;
+  const wanted = choice.story;
   try {
-    story = await load(choice.story);
-    await Promise.all(STORIES.map(load));
+    story = await load(wanted);
+    if (wanted !== choice.story) return; // another language was tapped while this one loaded
   } catch {
+    if (wanted !== choice.story) return;
     app.innerHTML = `<div class="home"><p class="notice">The story didn't load. Check your connection.</p><button class="primary" data-act="reload">Try again</button></div>`;
     return;
   }
@@ -133,14 +144,16 @@ async function home(focus) {
       <h1>Take a Part</h1>
       <p>You speak it. <mark>Now read it.</mark></p>
     </header>
-    <div class="stories" role="group" aria-label="Story">
-      ${STORIES.map((id) => `<button data-story="${id}" aria-pressed="${id === story.id}">
-        <strong lang="${CODE[stories[id].language].tag}">${esc(stories[id].native)}</strong>
-        <span>${esc(stories[id].title)}, in ${esc(stories[id].language)}</span></button>`).join('')}
+    <div class="langs" role="group" aria-label="Language">
+      ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${id === story.id}" aria-label="${name}">${native}</button>`).join('')}
+    </div>
+    <div class="story">
+      <strong lang="${tag}">${esc(story.native)}</strong>
+      <span>${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}, in ${esc(story.language)}</span>
     </div>
     <div class="field">
-      <label for="scene">${choice.next ? 'Next scene' : 'Scene'} from ${esc(story.author)}'s “${esc(story.title)}”</label>
-      <select id="scene">${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>
+      ${playable.length > 1 ? `<label for="scene">${choice.next ? 'Next scene' : 'Scene'}</label>
+      <select id="scene">${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>${esc(scene.title)}</h3>`}
       <p class="blurb">${esc(scene.blurb)}</p>
     </div>
     <div class="field">
@@ -152,12 +165,12 @@ async function home(focus) {
     </div>
     <div class="start">
       <button class="primary" data-act="start">Start the scene</button>
-      <p>Read your lines aloud; AI voices read the rest. Tap a word for its meaning in English.</p>
+      <p>Read your lines aloud; AI voices read the rest. Tap a word to see what it means.</p>
     </div>
     <details>
       <summary>Your voice, and where the stories come from</summary>
       <p>While it is your turn, your voice goes to Sarvam AI's speech-to-text so the page can follow your reading. Nobody is graded. The recording for the replay stays in this tab and is gone when you close it.</p>
-      <p>Story text is verbatim from Wikisource: <a href="https://hi.wikisource.org/wiki/प्रेमचंद_की_सर्वश्रेष्ठ_कहानियां/ईदगाह" target="_blank" rel="noopener">ईदगाह</a> and <a href="https://or.wikisource.org/wiki/ଗଳ୍ପସ୍ଵଳ୍ପ/ରେବତୀ" target="_blank" rel="noopener">ରେବତୀ</a> (public domain works; transcriptions CC BY-SA 4.0).</p>
+      <p>Story text is verbatim from Wikisource: <a href="${esc(story.source)}" target="_blank" rel="noopener" lang="${tag}">${esc(story.native)}</a> (a public domain work; transcription CC BY-SA 4.0).</p>
       <p>Voices, listening and word meanings are by Sarvam. Meanings are machine-written and can be wrong. <a href="https://github.com/sidkhuntia/take-a-part" target="_blank" rel="noopener">Code on GitHub</a>.</p>
     </details>
   </div>`;
@@ -282,7 +295,7 @@ function playingDock() {
   const line = S.lines[S.i];
   const who = S.story.cast[line.speaker].name;
   const own = S.replay && S.takes.has(line.n);
-  const say = S.mode === 'paused' ? 'Paused' : own ? '<strong>You</strong> are reading' : `${esc(who)} ${line.speaker === 'villager' ? 'are' : 'is'} reading`;
+  const say = S.mode === 'paused' ? 'Paused' : own ? '<strong>You</strong> are reading' : `${esc(who)} ${PLURAL.has(line.speaker) ? 'are' : 'is'} reading`;
   let far = 0;
   const next = S.replay ? -1 : S.lines.findIndex((l, k) => k > S.i && l.speaker === S.me);
   const until = next < 0 ? S.lines.length : next;
@@ -557,7 +570,7 @@ async function openWord(el) {
     <p class="word" id="word-text" lang="${S.tag}">${esc(word)}</p>
     ${english.r?.[i] ? `<p class="roman">${esc(english.r[i])}</p>` : ''}
     <p class="meaning">${english.m?.[i] ? esc(english.m[i]) : 'No meaning stored for this word.'}</p>
-    ${english.t ? `<p class="context"><b>This line in English</b>${esc(english.t)}</p>` : ''}
+    ${english.t ? `<p class="context"><b>This line in ${S.story.language === 'English' ? 'simple words' : 'English'}</b>${esc(english.t)}</p>` : ''}
     <p class="notice" role="status" hidden></p>
     <div class="row">${info.a ? '<button data-sheet="play">Play word</button>' : ''}<button class="primary" data-sheet="close">Back to the story</button></div>
   </div>`;

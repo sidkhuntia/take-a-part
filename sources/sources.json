@@ -28,5 +28,147 @@
     "retrieved": "2026-12-25",
     "sha256": "018bbfe80c9476ce5dfdb757664c32d0df58a060cc84fb8ef5d943843dc9af68",
     "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "tuntuni": {
+    "lang": "bn",
+    "site": "bn.wikisource.org",
+    "page": "টুনটুনির বই/টুনটুনি আর বিড়ালের কথা",
+    "author": "Upendrakishore Ray Chowdhury (1863-1915)",
+    "note": "Transcribed from a scanned 1964 printing.",
+    "start": "গৃহস্থের ঘরের পিছনে",
+    "end": "নাকাল হয়ে ঘরে ফিরল।",
+    "fixes": [
+      [
+        "\n‘প্রণাম হই মহারানী!’ [ পৃষ্ঠা ২",
+        ""
+      ],
+      [
+        "\n‘দূর হ, লক্ষীছাড়ী বিড়ালনী!’\nদুষ্টু",
+        "\nদুষ্টু"
+      ]
+    ],
+    "url": "https://bn.wikisource.org/wiki/%E0%A6%9F%E0%A7%81%E0%A6%A8%E0%A6%9F%E0%A7%81%E0%A6%A8%E0%A6%BF%E0%A6%B0_%E0%A6%AC%E0%A6%87/%E0%A6%9F%E0%A7%81%E0%A6%A8%E0%A6%9F%E0%A7%81%E0%A6%A8%E0%A6%BF_%E0%A6%86%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0_%E0%A6%95%E0%A6%A5%E0%A6%BE",
+    "revision": 1705184,
+    "retrieved": "2026-12-26",
+    "sha256": "bd13d2417f5a2018008a614cf895736d7d7d5ede9f3517b292343e9525094ba6",
+    "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "kagdo": {
+    "lang": "gu",
+    "site": "gu.wikisource.org",
+    "page": "આનંદી કાગડો",
+    "author": "Gijubhai Badheka (1885-1939)",
+    "note": "Typed transcription.",
+    "start": "એક કાગડો હતો.",
+    "end": "કાગડાને ઉડાડી મૂક્યો.",
+    "url": "https://gu.wikisource.org/wiki/%E0%AA%86%E0%AA%A8%E0%AA%82%E0%AA%A6%E0%AB%80_%E0%AA%95%E0%AA%BE%E0%AA%97%E0%AA%A1%E0%AB%8B",
+    "revision": 208458,
+    "retrieved": "2026-12-26",
+    "sha256": "357cffda075b04138cce8fe362e53abe6acffa56e49ab0464343cb6527f0e41f",
+    "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "kavi": {
+    "lang": "ta",
+    "site": "ta.wikisource.org",
+    "page": "பாரதியார் கதைகள்/கவிராயனும் கொல்லனும்",
+    "author": "Subramania Bharati (1882-1921)",
+    "note": "Transcribed from a scanned edition.",
+    "start": "ஐரோப்பாவிலே",
+    "end": "சொல்லிவிட்டுப் போனார்.",
+    "url": "https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D/%E0%AE%95%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AE%BE%E0%AE%AF%E0%AE%A9%E0%AF%81%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8A%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AE%A9%E0%AF%81%E0%AE%AE%E0%AF%8D",
+    "revision": 1764140,
+    "retrieved": "2026-12-26",
+    "sha256": "35986e975a31ea4caa5485dc10be5f19de40378ae037dc1ad3212c40a113a097",
+    "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "diddubatu": {
+    "lang": "te",
+    "site": "te.wikisource.org",
+    "page": "దిద్దుబాటు",
+    "author": "Gurajada Apparao (1862-1915)",
+    "note": "The opening of the story, first published 1910.",
+    "start": "“మీ అమ్మేదిరా?”",
+    "end": "దానిని చదువసాగెను.",
+    "url": "https://te.wikisource.org/wiki/%E0%B0%A6%E0%B0%BF%E0%B0%A6%E0%B1%8D%E0%B0%A6%E0%B1%81%E0%B0%AC%E0%B0%BE%E0%B0%9F%E0%B1%81",
+    "revision": 274161,
+    "retrieved": "2026-12-26",
+    "sha256": "6bab14f4fccde5c09344ea504a7577f66bef2df97570ace6b731e7e2727ed6b4",
+    "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "wolf": {
+    "lang": "ml",
+    "site": "ml.wikisource.org",
+    "page": "ഈസോപ്പ് കഥകൾ/ചെന്നായും ആട്ടിൻ കുട്ടിയും",
+    "author": "Aesop, in Malayalam by Wikisource contributors",
+    "note": "A wiki translation of G. F. Townsend's English.",
+    "start": "കൂട്ടം തെറ്റി",
+    "end": "ന്യായങ്ങളുണ്ടാവും",
+    "url": "https://ml.wikisource.org/wiki/%E0%B4%88%E0%B4%B8%E0%B5%8B%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8D_%E0%B4%95%E0%B4%A5%E0%B4%95%E0%B5%BE/%E0%B4%9A%E0%B5%86%E0%B4%A8%E0%B5%8D%E0%B4%A8%E0%B4%BE%E0%B4%AF%E0%B5%81%E0%B4%82_%E0%B4%86%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B4%BF%E0%B5%BB_%E0%B4%95%E0%B5%81%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B4%BF%E0%B4%AF%E0%B5%81%E0%B4%82",
+    "revision": 152142,
+    "retrieved": "2026-12-26",
+    "sha256": "eb6fd4c32fc1ee5e0b0422364b33da81bac1e6aef39133bcd6aa38235f711298",
+    "licence": "Fable in the public domain; Malayalam translation from Wikisource, CC BY-SA 4.0."
+  },
+  "sakhar": {
+    "lang": "mr",
+    "site": "mr.wikisource.org",
+    "page": "मराठी दुसरें पुस्तक (बालबोध)",
+    "author": "Vernacular Text Books Revision Committee, Bombay (1907)",
+    "note": "Lesson 29 of a 1907 school reader.",
+    "start": "एके दिवशी साखर",
+    "end": "जास्त चाहतील!\"",
+    "url": "https://mr.wikisource.org/wiki/%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80_%E0%A4%A6%E0%A5%81%E0%A4%B8%E0%A4%B0%E0%A5%87%E0%A4%82_%E0%A4%AA%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%95_%28%E0%A4%AC%E0%A4%BE%E0%A4%B2%E0%A4%AC%E0%A5%8B%E0%A4%A7%29",
+    "revision": 230148,
+    "retrieved": "2026-12-26",
+    "sha256": "0a53ce951b48616014e8624c1605a18594a3ef8bfbcb5cf2d71ca701a4cc25e2",
+    "licence": "Public domain (published 1907); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "koti": {
+    "lang": "kn",
+    "site": "kn.wikisource.org",
+    "page": "ಕೋಟಿ ಚೆನ್ನಯ",
+    "author": "Panje Mangesha Rao (1874-1937)",
+    "note": "A dialogue from the 1924 book.",
+    "start": "ಚೆನ್ನಯ- “ಕಥೆ ಕೇಳೋಣ”",
+    "end": "ಹಡೆದಳಂತೆ.”",
+    "fixes": [
+      [
+        "ಕೇಳಿ\nದ್ದೇನೆ",
+        "ಕೇಳಿದ್ದೇನೆ"
+      ]
+    ],
+    "url": "https://kn.wikisource.org/wiki/%E0%B2%95%E0%B3%8B%E0%B2%9F%E0%B2%BF_%E0%B2%9A%E0%B3%86%E0%B2%A8%E0%B3%8D%E0%B2%A8%E0%B2%AF",
+    "revision": 236040,
+    "retrieved": "2026-12-26",
+    "sha256": "757296bdb62c9bc8c2e8388e954dbac1f6c4b3dd627f7bc621608fba46b5aa15",
+    "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "teaparty": {
+    "lang": "en",
+    "site": "en.wikisource.org",
+    "page": "Alice's Adventures in Wonderland (1866)/Chapter 7",
+    "author": "Lewis Carroll (1832-1898)",
+    "note": "The opening of the chapter, from the 1866 edition.",
+    "start": "There was a table set out",
+    "end": "'I sleep when I breathe'!\"",
+    "url": "https://en.wikisource.org/wiki/Alice%27s_Adventures_in_Wonderland_%281866%29/Chapter_7",
+    "revision": 11236001,
+    "retrieved": "2026-12-26",
+    "sha256": "29c39600d711733460cda9c72802456907b28342fcfb04e4a53c91d7888edc88",
+    "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "sawal": {
+    "lang": "pa",
+    "site": "pa.wikisource.org",
+    "page": "ਚੰਬੇ ਦੀਆਂ ਕਲੀਆਂ/ਤਿੰਨ ਸਵਾਲ",
+    "author": "Leo Tolstoy (1828-1910), in Punjabi by Abhai Singh",
+    "note": "The king at the hermit's hut, from the 1933 book.",
+    "start": "ਜਦ ਰਾਜਾ ਆਇਆ ਤਾਂ",
+    "end": "ਵੇਖੀਏ ਇਸ ਵਿਚਾਰੇ ਤੇ ਕੀ ਬਿਪਤਾ ਪਈ ਹੈ।\"",
+    "url": "https://pa.wikisource.org/wiki/%E0%A8%9A%E0%A9%B0%E0%A8%AC%E0%A9%87_%E0%A8%A6%E0%A9%80%E0%A8%86%E0%A8%82_%E0%A8%95%E0%A8%B2%E0%A9%80%E0%A8%86%E0%A8%82/%E0%A8%A4%E0%A8%BF%E0%A9%B0%E0%A8%A8_%E0%A8%B8%E0%A8%B5%E0%A8%BE%E0%A8%B2",
+    "revision": 137149,
+    "retrieved": "2026-12-26",
+    "sha256": "428d93c906152bde7ccb3f67a03a432cbbe4de1e6926ef39c93fe5717b52d48b",
+    "licence": "Tolstoy's story is in the public domain; this 1933 Punjabi version is hosted by Wikisource, CC BY-SA 4.0."
   }
 }

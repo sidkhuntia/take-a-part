@@ -1,0 +1,30 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "raja": "1,8,14,21",
+    "kagdo": "4,5,11,12,18,19,25,26,29,30,33,34,36,37"
+  },
+  "split": {
+    "20": [
+      [
+        "કહે :"
+      ],
+      [
+        "narrator",
+        "raja"
+      ]
+    ],
+    "38": [
+      [
+        "કહે :",
+        "મૂકો.’"
+      ],
+      [
+        "narrator",
+        "raja",
+        "narrator"
+      ]
+    ]
+  },
+  "breaks": []
+}

@@ -7,11 +7,13 @@ export const bare = (token) => token.normalize('NFC').replace(/^[^\p{L}\p{M}\p{N
 // Spelling differences that are not reading mistakes (speech-to-text picks its own spelling).
 export function fold(word) {
   return word.normalize('NFD')
-    .replace(/[\u093C\u0B3C\u200C\u200D]/g, '') // nukta, joiners
-    .replace(/[\u0901]/g, '\u0902').replace(/[\u0B01]/g, '') // chandrabindu
+    .replace(/[\u093C\u09BC\u0A3C\u0ABC\u0B3C\u0CBC\u200C\u200D]/g, '') // nukta, joiners
+    .replace(/\u0901/g, '\u0902').replace(/\u0A81/g, '\u0A82').replace(/\u0A70/g, '\u0A02').replace(/[\u0981\u0B01\u0A71]/g, '') // chandrabindu, tippi, addak
+    .replace(/[\u0D7A-\u0D7E]/g, (c) => ['\u0D23', '\u0D28', '\u0D30', '\u0D32', '\u0D33'][c.charCodeAt(0) - 0x0D7A] + '\u0D4D') // Malayalam chillu letters
     .replace(/\u092F\u0947/g, '\u090F').replace(/\u092F\u0940/g, '\u0908') // ये/ए, यी/ई
     .replace(/\u0940/g, '\u093F').replace(/\u0942/g, '\u0941') // long/short i and u
     .replace(/\u0B40/g, '\u0B3F').replace(/\u0B42/g, '\u0B41')
+    .replace(/\u09C0/g, '\u09BF').replace(/\u09C2/g, '\u09C1').replace(/\u0A40/g, '\u0A3F').replace(/\u0A42/g, '\u0A41').replace(/\u0AC0/g, '\u0ABF').replace(/\u0AC2/g, '\u0AC1')
     .replace(/\u0B5F/g, '\u0B2F') // ୟ/ଯ
     .replace(/[^\p{L}\p{M}\p{N}]/gu, '')
     .toLowerCase();

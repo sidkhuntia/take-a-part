@@ -8,7 +8,8 @@ import { master, duration } from './master.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
-const LANG = { Hindi: 'hi-IN', Odia: 'od-IN' };
+import { LANGUAGES } from '../lib/languages.mjs';
+const sources = JSON.parse(fs.readFileSync(new URL('../../sources/sources.json', import.meta.url), 'utf8'));
 fs.mkdirSync(path.join(root, 'public/audio/l'), { recursive: true });
 fs.mkdirSync(path.join(root, 'public/data'), { recursive: true });
 
@@ -26,7 +27,7 @@ for (const [id, story] of Object.entries(scenes)) {
   async function one(line) {
     const v = voices[id][line.speaker];
     if (!v) throw new Error(`${id}: no voice for ${line.speaker}`);
-    const params = { text: line.text, language: LANG[story.language], speaker: v.voice, pace: v.pace, pitch: v.pitch };
+    const params = { text: line.text, language: LANGUAGES[story.language].tts, speaker: v.voice, pace: v.pace, pitch: v.pitch };
     const name = crypto.createHash('sha256').update(JSON.stringify(params)).digest('hex').slice(0, 16) + '.mp3';
     const out = path.join(root, 'public/audio/l', name);
     let dur = known.get(name);
@@ -41,6 +42,6 @@ for (const [id, story] of Object.entries(scenes)) {
   // lines generated on an earlier run but not part of this pass keep their audio
   for (const l of lines) if (!l.audio) { const p = previous.lines[l.n]; if (p && p.text === l.text && p.speaker === l.speaker && p.audio) { l.audio = p.audio; l.dur = p.dur; } }
   const cast = Object.fromEntries(Object.entries(voices[id]).map(([k, { name, native, role }]) => [k, { name, native, role }]));
-  fs.writeFileSync(dataFile, JSON.stringify({ id, ...story, scenes: story.scenes.map(({ from, to, ...s }) => s), cast, lines }));
+  fs.writeFileSync(dataFile, JSON.stringify({ id, ...story, scenes: story.scenes.map(({ from, to, ...s }) => s), cast, lines, source: sources[id].url }));
   console.log(id, 'done:', jobs.length, 'clips; spent', spent().toFixed(2));
 }

@@ -1,0 +1,193 @@
+{
+ "0": {
+  "t": "“Where is your mother?”",
+  "m": [
+   [
+    1,
+    "అమ్మేదిరా",
+    "where is mother"
+   ]
+  ]
+ },
+ "1": {
+  "t": "“My mother? She is at home, sir.”",
+  "m": [
+   [
+    1,
+    "యమ్మా",
+    "my mother?"
+   ],
+   [
+    2,
+    "యింటున్నది",
+    "is at home"
+   ],
+   [
+    3,
+    "బాబూ",
+    "sir"
+   ]
+  ]
+ },
+ "2": {
+  "t": "“Not your mother, you fool, my wife!”",
+  "m": [
+   [
+    2,
+    "కాదురా",
+    "not (it is not)"
+   ]
+  ]
+ },
+ "3": {
+  "t": "“Your lady? Where would she be, sir? Asleep.”",
+  "m": [
+   [
+    0,
+    "అమ్మగారా",
+    "the lady?"
+   ],
+   [
+    1,
+    "యెక్కడుంటారు",
+    "where would be"
+   ],
+   [
+    2,
+    "బాబూ",
+    "sir"
+   ],
+   [
+    3,
+    "పడుకున్నారు",
+    "is asleep"
+   ]
+  ]
+ },
+ "4": {
+  "t": "“She isn’t in the house.”"
+ },
+ "6": {
+  "t": "As soon as Ramudu stepped into the doorway, two heavy blows landed on his back.",
+  "m": [
+   [
+    3,
+    "రాముని",
+    "of Ramudu"
+   ],
+   [
+    5,
+    "వీశ",
+    "heavy (a great weight)"
+   ]
+  ]
+ },
+ "7": {
+  "t": "“You’ve killed me, sir!”",
+  "m": [
+   [
+    0,
+    "చంపేస్తిరి",
+    "you have killed me"
+   ]
+  ]
+ },
+ "8": {
+  "t": "and Ramudu fell to the ground.",
+  "m": [
+   [
+    1,
+    "రాముఁడు",
+    "Ramudu"
+   ]
+  ]
+ },
+ "10": {
+  "t": "At once he saw he had done wrong; his anger drained away and he was sorry.",
+  "m": [
+   [
+    3,
+    "పొడమి",
+    "arose (came up)"
+   ]
+  ]
+ },
+ "11": {
+  "t": "He lifted Ramudu up, stroked his back and, thinking he had behaved like a brute, took him into the room.",
+  "m": [
+   [
+    0,
+    "రాముని",
+    "Ramudu (object)"
+   ],
+   [
+    1,
+    "చేత",
+    "by hand"
+   ]
+  ]
+ },
+ "14": {
+  "t": "he asked miserably.",
+  "m": [
+   [
+    2,
+    "ననేను",
+    "said"
+   ]
+  ]
+ },
+ "15": {
+  "t": "“It’s like magic, sir.”"
+ },
+ "16": {
+  "t": "“Could she have gone to her parents’ home?”",
+  "m": [
+   [
+    1,
+    "వెళ్లియుండునా",
+    "would she have gone"
+   ]
+  ]
+ },
+ "17": {
+  "t": "“Why wouldn’t she? I daren’t say it if you’ll be angry, but she’s a woman. What comes of learning to read?”",
+  "m": [
+   [
+    0,
+    "అంత",
+    "that (kind of)"
+   ],
+   [
+    1,
+    "వారు",
+    "person"
+   ],
+   [
+    2,
+    "కారనా",
+    "is she not?"
+   ],
+   [
+    7,
+    "ఆడారు",
+    "a woman"
+   ]
+  ]
+ },
+ "19": {
+  "t": "said Gopalarao, and as he sat thinking with his elbows on the table and his head in his hands, a letter in Kamalini’s writing caught his eye.",
+  "m": [
+   [
+    9,
+    "చేవ్రాత",
+    "handwriting"
+   ],
+   [
+    12,
+    "కానవచ్చేను",
+    "came into sight"
+   ]
+  ]
+ }
+}

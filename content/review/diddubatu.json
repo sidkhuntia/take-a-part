@@ -1,0 +1,9 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "gopal": "0,3,7,16,19,23",
+    "ramudu": "1,2,4-6,10,18,20-22"
+  },
+  "split": {},
+  "breaks": []
+}

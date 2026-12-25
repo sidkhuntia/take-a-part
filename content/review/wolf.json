@@ -1,0 +1,19 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "wolf": "3,4,9,19,20",
+    "lamb": "6,7,11,12,15,16"
+  },
+  "split": {
+    "14": [
+      [
+        "കുടിക്കുന്നത്"
+      ],
+      [
+        "wolf",
+        "narrator"
+      ]
+    ]
+  },
+  "breaks": []
+}

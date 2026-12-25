@@ -1,0 +1,28 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "raja": "5-10,14,22-24",
+    "tapi": "18,26"
+  },
+  "split": {
+    "4": [
+      [
+        "ਜਾਕੇ ਆਖਿਆ,"
+      ],
+      [
+        "narrator",
+        "raja"
+      ]
+    ],
+    "25": [
+      [
+        "ਤਪੀਸ਼ਰ ਬੋਲਿਆ"
+      ],
+      [
+        "narrator",
+        "tapi"
+      ]
+    ]
+  },
+  "breaks": []
+}

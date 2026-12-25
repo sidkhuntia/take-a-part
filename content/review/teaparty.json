@@ -1,0 +1,11 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "alice": "3,5,10,15,19,23,25,29,31,34,36,40,44,46",
+    "hare": "7,8,12,17,21,38,42,53,55-58",
+    "hatter": "26,33,47,49-52",
+    "dormouse": "59,61-64"
+  },
+  "split": {},
+  "breaks": []
+}

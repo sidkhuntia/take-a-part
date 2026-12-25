@@ -1,0 +1,10 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "sakhar": "3-5",
+    "kairi": "7-12",
+    "elder": "17-21"
+  },
+  "split": {},
+  "breaks": []
+}

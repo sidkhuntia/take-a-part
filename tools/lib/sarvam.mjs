@@ -8,7 +8,9 @@ import crypto from 'node:crypto';
 export const HOME = process.env.TAKE_A_PART_HOME || path.join(os.homedir(), '.config/take-a-part');
 const CACHE = path.join(HOME, 'cache');
 const LEDGER = path.join(HOME, 'ledger.jsonl');
-const CAP = 390; // credits (rupees); the owner's hard limit for building and testing is 400
+// credits (rupees). 400 was the limit for the first build (206 on this ledger, the rest in live tests);
+// then 100 more for nine languages: 80 for generating (206.3 + 80) and 20 kept for testing.
+const CAP = 286;
 fs.mkdirSync(CACHE, { recursive: true, mode: 0o700 });
 
 export function apiKey() {

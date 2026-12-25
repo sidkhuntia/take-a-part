@@ -11,7 +11,8 @@ const LIMITS = {
   totalSeconds: 60000, // about Rs 490 for the whole life of the site
   atOnce: 6, // people behind one address share these
 };
-const LANG = { hi: 'hi-IN', od: 'or-IN' }; // Odia is or-IN on the realtime API only
+// Odia is or-IN on the realtime API only
+const LANG = { hi: 'hi-IN', od: 'or-IN', bn: 'bn-IN', gu: 'gu-IN', kn: 'kn-IN', ml: 'ml-IN', mr: 'mr-IN', pa: 'pa-IN', ta: 'ta-IN', te: 'te-IN', en: 'en-IN' };
 
 export class Meter extends DurableObject {
   constructor(ctx, env) {
