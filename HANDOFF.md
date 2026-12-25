@@ -65,6 +65,6 @@ A browser plays audio into the page in place of a microphone, and the page talks
 
 ## Left running on this Mac
 
-- `caffeinate` (ends by itself around 27 December; the later check-ins only run if the Mac is still awake).
+- `caffeinate` (ends by itself around 27 December; this Mac is already set never to sleep, so the check-ins don't depend on it).
 - The recorder on 127.0.0.1:8787.
 - Daily check-ins scheduled into this thread for 26–29 December at 11:00 IST. They do a cheap live check, not full test passes.
