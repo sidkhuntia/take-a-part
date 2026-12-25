@@ -26,7 +26,7 @@ export async function askForMic() {
 
 /**
  * handlers: onText(text), onLevel(rms), onLive(isLive, reason)
- * Returns { finish(): Promise<{chunks, text}>, cancel() }.
+ * Returns { finish(): Promise<{chunks, text, answered}>, cancel() }. answered: the relay had the last word.
  */
 export async function openTurn(lang, handlers) {
   unlockAudio();
@@ -89,7 +89,7 @@ export async function openTurn(lang, handlers) {
 
   return {
     async finish() {
-      if (closed) return { chunks, text: finalText || partial };
+      if (closed) return { chunks, text: finalText || partial, answered: finalText !== null };
       release();
       ending = true;
       if (ws && ready) {
@@ -103,7 +103,7 @@ export async function openTurn(lang, handlers) {
       }
       closed = true;
       hangUp();
-      return { chunks, text: finalText || partial };
+      return { chunks, text: finalText || partial, answered: finalText !== null };
     },
     cancel() {
       if (closed) return;

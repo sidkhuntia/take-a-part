@@ -16,6 +16,6 @@ Record on your phone with screen recording and microphone on. Hold it upright. R
 | 1:15 | Switch to Rebati, one Odia line | "It does Odia too. Fakir Mohan Senapati's Rebati, a story about a girl who wants to learn to read." |
 | 1:25 | Home screen with the URL | "Take a Part. You speak it. Now read it." |
 
-End card text: takeapart.sidkhuntia.in · Built with Sarvam (Bulbul v4 Flash, Saaras v4, sarvam-105b, Transliteration)
+End card text: takeapart.sidkhuntia.in · Built with Sarvam (Bulbul v4 Flash, Saaras v4, sarvam-105b)
 
 Before recording: quiet room, media volume up, silent mode off, and allow the microphone once in advance so the permission prompt is not in the video.

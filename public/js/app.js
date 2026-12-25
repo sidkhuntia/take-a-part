@@ -277,7 +277,8 @@ function playingDock() {
   let far = 0;
   const next = S.replay ? -1 : S.lines.findIndex((l, k) => k > S.i && l.speaker === S.me);
   if (next > 0 && line.speaker !== S.me) for (let k = S.i; k < next; k++) far += S.lines[k].dur;
-  dock(`<p class="status" role="status">${say}${far > 20 ? ' <button class="quiet" data-act="mine">Skip to my line</button>' : ''}</p>${buttons(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true);
+  const extra = S.replay ? ' <button class="quiet" data-act="stop">Stop</button>' : far > 20 ? ' <button class="quiet" data-act="mine">Skip to my line</button>' : '';
+  dock(`<p class="status" role="status">${say}${extra}</p>${buttons(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true);
 }
 
 async function speak() {
@@ -310,7 +311,7 @@ const LIVE_OFF = {
 function turnDock(status) {
   dock(`<p class="status" role="status">${status}</p>
     <div class="meter" aria-hidden="true"><i></i></div>
-    ${buttons(['hear', 'Hear it'], ['again', 'Restart'], ['skip', 'Skip'], ['done', 'Done', true])}`, true);
+    ${buttons(['hear', 'Hear it'], ['again', 'Retry'], ['skip', 'Skip'], ['done', 'Done', true])}`, true);
 }
 
 function micOff() {
@@ -370,7 +371,7 @@ async function turn() {
   S.mode = 'listening';
   t.started = t.changed = t.voice = performance.now();
   turnDock(t.text ? 'Listening. Take your time.' : '<strong>Your turn.</strong> Read it aloud.');
-  S.timer = setInterval(() => { if (ready(t)) endTurn(false); }, 150);
+  S.timer = setInterval(() => { if (ready(t)) endTurn(); }, 150);
 }
 
 /** Has the reader finished? Slow readers pause a lot, so the less we've heard the longer we wait. */
@@ -390,13 +391,13 @@ function ready(t) {
   return (still > 7000 && quiet > 6000) || still > 14000;
 }
 
-async function endTurn(pressed) {
+async function endTurn() {
   if (!S || S.mode !== 'listening') return;
   clearInterval(S.timer);
   const run = S.run, t = S.turn, line = S.lines[S.i], session = S.session;
   S.mode = 'checking';
   turnDock('One moment…');
-  const { chunks, text } = await session.finish();
+  const { chunks, text, answered } = await session.finish();
   if (!S || run !== S.run) return;
   S.session = null;
   if (text) {
@@ -411,8 +412,10 @@ async function endTurn(pressed) {
   const n = t.want.length, count = t.heard.filter(Boolean).length;
   const enough = n <= 2 ? count >= 1 : count / n >= ACCEPT;
   S.pending = reading;
-  // pressing Done is the reader's call; without live listening there is nothing to check against
-  if (pressed || !t.live || enough) return accept();
+  // Without live listening (or if nothing at all came back, as on a dead connection) there is
+  // nothing to check against. Otherwise, if little was caught, offer another go (keeping it is
+  // one tap), whether the reader pressed Done or just stopped.
+  if (!t.live || (!answered && !text) || enough) return accept();
   S.mode = 'unsure';
   dock(`<p class="status" role="status">${count ? 'I caught the marked words.' : 'I couldn’t make out the line.'} Another go?</p>${buttons(['keep', 'Keep it'], ['skip', 'Skip'], ['again', 'Read again', true])}`, true);
 }
@@ -422,6 +425,7 @@ async function accept() {
   const old = S.takes.get(line.n);
   if (old) URL.revokeObjectURL(old.url);
   S.takes.set(line.n, S.pending);
+  S.saved = false;
   S.mode = 'accepted';
   dock('<p class="status" role="status"><strong>Got it.</strong></p>');
   await wait(700);
@@ -444,23 +448,9 @@ function finish() {
 
 /** The next scene of the story in which anyone speaks, preferring one with the same part. */
 function following() {
-  const { scenes, id } = S.story;
+  const { scenes } = S.story;
   const later = scenes.slice(scenes.findIndex((s) => s.id === S.scene.id) + 1);
-  const scene = later.find((s) => partsIn(S.story, s.id).has(S.me)) || later.find((s) => partsIn(S.story, s.id).size);
-  return scene && { id, scene: scene.id };
-}
-
-function onward() {
-  const next = following();
-  S.run++;
-  stopPlayer();
-  S.lock?.release().catch(() => {});
-  for (const t of S.takes.values()) URL.revokeObjectURL(t.url);
-  choice.scene = next.scene;
-  settleChoice(S.story);
-  S = null;
-  remember();
-  start();
+  return (later.find((s) => partsIn(S.story, s.id).has(S.me)) || later.find((s) => partsIn(S.story, s.id).size))?.id;
 }
 
 function replay() {
@@ -480,6 +470,7 @@ async function save(button) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     button.textContent = 'Saved';
+    S.saved = true;
   } catch {
     notice('The audio couldn’t be put together. Check your connection and try again.');
     button.textContent = 'Save audio';
@@ -487,7 +478,32 @@ async function save(button) {
   button.disabled = false;
 }
 
-/* ---------- word help ---------- */
+/* ---------- word help, and leaving ---------- */
+
+/** Stop the story where it is, remembering how to carry on when the sheet closes. */
+function hold() {
+  let resume = null;
+  if (S.mode === 'playing') { S.mode = 'paused'; player.pause(); resume = 'play'; playingDock(); }
+  else if (['opening', 'listening', 'checking', 'hearing'].includes(S.mode)) { clearInterval(S.timer); S.run++; S.session?.cancel(); S.session = null; stopPlayer(); resume = 'turn'; }
+  else if (S.mode === 'accepted') { S.run++; resume = 'next'; }
+  S.resume = resume;
+}
+
+const unsaved = () => S && S.takes.size > 0 && !S.saved && !S.confirmed;
+
+/** A recording lives only in this tab, so ask before throwing it away. */
+function sureToLeave(then) {
+  if (!unsaved()) return then();
+  if (!sheet.open) hold();
+  S.then = then;
+  sheet.dataset.audio = '';
+  sheet.innerHTML = `<div class="sheet">
+    <p class="meaning" id="word-text">Leave this scene?</p>
+    <p>Your recorded lines will be lost. To keep them, finish the scene and save the audio.</p>
+    <div class="row"><button data-sheet="leave">Leave</button><button class="primary" data-sheet="close">Stay</button></div>
+  </div>`;
+  if (!sheet.open) sheet.showModal();
+}
 
 async function openWord(el) {
   const line = S.lines.find((l) => l.n === +el.closest('.line').dataset.n);
@@ -496,13 +512,8 @@ async function openWord(el) {
   const info = S.story.words[word] || {};
   const english = S.story.english[line.n] || {};
 
-  // hold the story while the word is open
-  let resume = null;
-  if (S.mode === 'playing') { S.mode = 'paused'; player.pause(); resume = 'play'; playingDock(); }
-  else if (['opening', 'listening', 'checking', 'hearing'].includes(S.mode)) { clearInterval(S.timer); S.run++; S.session?.cancel(); S.session = null; stopPlayer(); resume = 'turn'; }
-  else if (S.mode === 'accepted') { S.run++; resume = 'next'; }
-  S.resume = resume;
-
+  hold();
+  S.then = null;
   sheet.innerHTML = `<div class="sheet">
     <p class="word" id="word-text" lang="${S.tag}">${esc(word)}</p>
     ${english.r?.[i] ? `<p class="roman">${esc(english.r[i])}</p>` : ''}
@@ -531,6 +542,13 @@ function playWord() {
 sheet.addEventListener('click', (e) => {
   if (e.target === sheet || e.target.closest('[data-sheet="close"]')) sheet.close();
   else if (e.target.closest('[data-sheet="play"]')) playWord();
+  else if (e.target.closest('[data-sheet="leave"]')) {
+    const then = S.then;
+    S.confirmed = true;
+    S.resume = null;
+    sheet.close();
+    then();
+  }
 });
 sheet.addEventListener('close', () => {
   wordPlayer.pause();
@@ -547,7 +565,8 @@ sheet.addEventListener('close', () => {
 const actions = {
   start,
   reload: () => location.reload(),
-  leave: () => history.back(),
+  leave: () => sureToLeave(() => history.back()),
+  stop() { S.replay = false; S.run++; stopPlayer(); finish(); },
   pause() { S.mode = 'paused'; player.pause(); playingDock(); },
   resume() {
     S.mode = 'playing';
@@ -561,7 +580,7 @@ const actions = {
   back: () => go(Math.max(0, S.i - 1)),
   again: () => go(S.i),
   skip: () => go(S.i + 1),
-  done: () => endTurn(true),
+  done: () => endTurn(),
   keep: () => accept(),
   async hear() {
     clearInterval(S.timer);
@@ -581,15 +600,16 @@ const actions = {
     else notice('The browser is still blocking the microphone. Allow it in the address bar or site settings, then try again.');
   },
   replay,
-  onward,
+  // back to the start screen with the next scene chosen, to see what happens and pick a part
+  onward: () => { const next = following(); sureToLeave(() => { choice.scene = next; history.back(); }); },
   save: (b) => save(b),
 };
 
 let tapped = -Infinity; // when a button that redraws the screen was last pressed
 app.addEventListener('click', (e) => {
-  const redraws = e.target.closest('.dock [data-act], [data-act="start"], .script .w');
+  const redraws = e.target.closest('.dock [data-act], [data-act="start"]');
   if (redraws && performance.now() - tapped < 450) return;
-  if (redraws && !e.target.closest('.w')) tapped = performance.now();
+  if (redraws) tapped = performance.now();
   const word = e.target.closest('.w');
   if (word && S) return openWord(word);
   const story = e.target.closest('[data-story]');
@@ -607,7 +627,14 @@ app.addEventListener('change', (e) => {
 app.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('w')) { e.preventDefault(); openWord(e.target); }
 });
-addEventListener('popstate', leave);
+addEventListener('popstate', () => {
+  // the browser's own back button: stay put and ask, unless they press it again
+  if (unsaved() && !(sheet.open && S.then)) {
+    history.pushState({ stage: true }, '');
+    return sureToLeave(() => history.back());
+  }
+  leave();
+});
 
 const params = new URLSearchParams(location.search);
 if (STORIES.includes(params.get('story'))) choice.story = params.get('story');

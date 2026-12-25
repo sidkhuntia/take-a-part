@@ -321,6 +321,7 @@ const cases = {
         await moved(page, now.n);
         now = await until(page, (x) => ['turn', 'playing'].includes(x.kind), 10000);
       }
+      await page.waitForTimeout(500);
       await page.locator('.w').first().click();
       await page.waitForSelector('dialog[open]');
       const held = (await state(page)).n;
@@ -374,7 +375,7 @@ const cases = {
     await browser.close();
   },
   async 'quick restarts do not use up the listening slots'() {
-    const { browser, page, problems } = await firstTurn({ cap: 200 });
+    const { browser, page, problems } = await firstTurn();
     for (let i = 0; i < 12; i++) await press(page, 'again');
     const s = await listening(page);
     await page.waitForTimeout(2500);
@@ -400,10 +401,55 @@ const cases = {
     const [download] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), press(page, 'save')]);
     assert(download.suggestedFilename().endsWith('.wav'), download.suggestedFilename());
     await press(page, 'onward');
-    await page.waitForSelector('.line.now');
-    assert(!page.url().includes('scene=eid-morning'), page.url());
-    await page.goBack();
     await page.waitForSelector('[data-act="start"]');
+    assert(await page.inputValue('#scene') !== 'eid-morning', 'the next scene is not selected');
+    clean(problems);
+    await browser.close();
+  },
+  async 'Done after the wrong words offers another go'() {
+    const { browser, page, problems, n } = await firstTurn();
+    const other = data.idgah.lines.find((l) => l.scene === 'tongs' && l.speaker === 'narrator' && l.n > n + 5);
+    const seconds = await say(page, clip(other));
+    await page.waitForTimeout(Math.min(seconds, 2.5) * 1000);
+    await press(page, 'done');
+    const s = await until(page, (x) => x.kind === 'unsure' || x.status === 'Got it.' || x.n !== n, 30000, 'the offer');
+    assert(s.kind === 'unsure' && s.n === n, `${s.kind}: ${s.status}`);
+    await press(page, 'keep');
+    await moved(page, n);
+    clean(problems);
+    await browser.close();
+  },
+  async 'leaving with a recording asks first'() {
+    const { browser, page, problems, n, line } = await firstTurn();
+    await say(page, clip(line));
+    await moved(page, n);
+    await press(page, 'leave');
+    await page.waitForSelector('dialog[open] [data-sheet="leave"]');
+    await page.click('[data-sheet="close"]');
+    assert((await state(page)).kind !== 'home', 'left although they chose to stay');
+    await page.goBack();
+    await page.waitForSelector('dialog[open] [data-sheet="leave"]');
+    await page.click('[data-sheet="leave"]');
+    await page.waitForSelector('[data-act="start"]');
+    assert(await page.evaluate(() => window.__mic.live) === 0, 'microphone left open');
+    clean(problems);
+    await browser.close();
+  },
+  async 'the radio play can be stopped'() {
+    const { browser, page, problems } = await begin({ speed: 1 });
+    let s = await listening(page);
+    while (s.kind !== 'finished') {
+      await press(page, 'skip');
+      await moved(page, s.n);
+      s = await until(page, (x) => ['turn', 'finished', 'playing'].includes(x.kind), 60000);
+      while (s.kind === 'playing') { await press(page, 'next'); s = await until(page, (x) => ['turn', 'finished', 'playing'].includes(x.kind), 60000); }
+    }
+    await press(page, 'replay');
+    await until(page, (x) => x.kind === 'playing', 10000);
+    await press(page, 'stop');
+    await until(page, (x) => x.kind === 'finished', 5000, 'the end-of-scene choices');
+    await page.waitForTimeout(3000);
+    assert((await state(page)).kind === 'finished', 'the play carried on');
     clean(problems);
     await browser.close();
   },

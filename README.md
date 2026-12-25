@@ -18,7 +18,6 @@ No signup. Built for a phone. Made for the Sarvam AI Year-End Hackathon, track "
 | Cast voices, word pronunciation | Bulbul v4 Flash (text to speech) | Once, ahead of time |
 | Following your reading | Saaras v4 realtime speech to text | Live, only during your line |
 | Speaker labels, word meanings, line translations | sarvam-105b-conversations | Once, ahead of time |
-| Hindi in English letters | Transliteration API | Once, ahead of time |
 
 Everything except listening is generated once and served as static files, so a visitor costs only speech to text. The whole library (672 lines, 2,813 words with audio and meanings) and the measurements below cost about 200 credits.
 
@@ -49,7 +48,7 @@ We measured realtime speech to text on synthetic readers (normal, slow, word by 
 
 So the rule is deliberately modest:
 
-- A line is accepted when 60% of its words are heard in order, with spelling differences folded (nukta, long and short vowels, glued words).
+- A line is accepted when 60% of its words are heard in order, with spelling differences folded (nukta, long and short vowels, glued words). Below that the app offers another go, and keeping the recording anyway is one tap.
 - The less that has been heard, the longer the app waits before giving up, because slow readers pause.
 - **The app never tells you a word was right or wrong.** The transcript cannot support that claim, especially in Odia.
 - **No keyterm hints.** Biasing toward the expected words barely changed accuracy, but it made the model hear those words in silence: 2 of 3 silent Odia takes would have passed.
@@ -60,7 +59,7 @@ The rule is in `public/js/follow.js`.
 
 - Realtime STT is quick and accurate for both languages. Odia is `or-IN` there and `od-IN` everywhere else.
 - Keyterms can produce text from silence (above). Silence can also come back as a short word, such as हाँ.
-- Transliteration is good on a whole line and unreliable on a lone word (दिल came back as "Theil"; Odia ମାଇକିନିଆ as "Mycenae"). Hindi is sent line by line and aligned; Odia uses a small spelling-based romanizer in `tools/words/`.
+- We planned to use the Transliteration API for the English letters and moved to spelling rules (`tools/words/romanize_*.mjs`). It is often natural on a whole Hindi line, but it also invented spellings (दूकानदार as "thekandar", पूछा as "puchheya", Odia ମାଇକିନିଆ as "Mycenae"). A learner cannot tell an invented spelling from a real one; plain rules can't invent.
 - For literary lines, the translation models (mayura and sarvam-translate) often missed the meaning. A chat model given the story context did much better.
 - `sarvam-105b` reasons by default and can spend the whole token budget before answering. `sarvam-105b-conversations` was accurate and far cheaper for labelling and glossing.
 

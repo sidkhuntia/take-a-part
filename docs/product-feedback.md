@@ -2,7 +2,7 @@
 
 For the hackathon's product feedback form. Check it, change anything that isn't how you'd say it, and submit.
 
-**Products used:** Bulbul v4 Flash (TTS), Saaras v4 (realtime speech to text), sarvam-105b-conversations (chat), Transliteration.
+**Products used:** Bulbul v4 Flash (TTS), Saaras v4 (realtime speech to text), sarvam-105b-conversations (chat). Transliteration and translation were tried and replaced (see 4 and 5).
 
 **What worked well**
 
@@ -15,7 +15,7 @@ For the hackathon's product feedback form. Check it, change anything that isn't 
 1. Keyterms can create words from silence or noise. With the line's words as keyterms, 2 of 3 silent Odia recordings came back with enough of the line to pass. Without keyterms, 0 of 12 did.
 2. Silence sometimes returns a short word (हाँ) instead of an empty transcript.
 3. Odia is `od-IN` for TTS, REST STT and transliteration but `or-IN` for realtime STT. One code everywhere (or accepting both) would avoid a confusing failure.
-4. Transliteration is unreliable on single words: दिल returned "Theil", Odia ମାଇକିନିଆ returned "Mycenae", କ’ଣ returned "K'n". Whole Hindi lines work well.
+4. Transliteration invents spellings. Single words: दिल returned "Theil", Odia ମାଇକିନିଆ "Mycenae", କ’ଣ "K'n". Even within whole Hindi lines: दूकानदार returned "thekandar" and पूछा "puchheya". A spelling-faithful mode would help reading and learning apps.
 5. Translation of literary Hindi and Odia (mayura, sarvam-translate) often changed the meaning; some outputs invented content. A chat model with story context did much better.
 6. `sarvam-105b` reasons by default and can use the entire `max_tokens` without returning an answer. A clearer default or warning would save credits.
 7. A word-level timestamp option on TTS would let apps highlight words as a voice reads them.

@@ -8,7 +8,7 @@ const NUKTA = '\u0B3C', VIRAMA = '\u0B4D';
 const FLAP = { 'ଡ': 'r', 'ଢ': 'rh' };
 
 export function romanizeOdia(word) {
-  const chars = [...word.normalize('NFD').replace(/[\u200c\u200d]/g, '')];
+  const chars = [...word.normalize('NFC').replace(/[\u200c\u200d]/g, '')];
   let out = '';
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i];

@@ -3,10 +3,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { tts, chat, transliterate, spent } from '../lib/sarvam.mjs';
+import { tts, chat, spent } from '../lib/sarvam.mjs';
 import { master } from '../audio/master.mjs';
 import { tokens, bare } from '../lib/words.mjs';
 import { romanizeOdia } from './romanize_odia.mjs';
+import { romanizeHindi } from './romanize_hindi.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -71,18 +72,6 @@ Reply with JSON only: {"lines":[{"n":1,"t":"...","m":["..."]}]}`;
   return out;
 }
 
-// The transliteration API is accurate with a whole line for context but mangles some lone words
-// (दिल came back as "Theil"), so Hindi is sent line by line and aligned word for word.
-const latinWords = (s) => tokens(s).map(bare).filter(Boolean).map((w) => w.toLowerCase());
-async function romanizeWords(words, input = words.join(' ')) {
-  const out = latinWords(await transliterate(input, 'hi-IN'));
-  if (out.length === words.length) return out;
-  if (words.length === 1) return [out.join(' ')];
-  const mid = Math.ceil(words.length / 2);
-  return [...await romanizeWords(words.slice(0, mid)), ...await romanizeWords(words.slice(mid))];
-}
-const romanizeLine = (l) => romanizeWords(l.words, l.text);
-
 // Hand corrections where the model got a line wrong (our English, never story text).
 function applyOverrides(data, id, lines) {
   const file = `content/overrides/${id}.json`;
@@ -106,9 +95,7 @@ for (const [id, story] of Object.entries(scenes)) {
 
   if (stage === 'text') {
     for (const [n, got] of Object.entries(await meanings(id, story.language, lines))) Object.assign((data.lines[n] ??= {}), got);
-    await pool(lines, 3, async (l) => {
-      (data.lines[l.n] ??= {}).r = id === 'rebati' ? l.words.map(romanizeOdia) : await romanizeLine(l);
-    });
+    for (const l of lines) (data.lines[l.n] ??= {}).r = l.words.map(id === 'rebati' ? romanizeOdia : romanizeHindi);
     for (const w of unique) if (data.words[w]) delete data.words[w].r;
     applyOverrides(data, id, lines);
     save();

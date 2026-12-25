@@ -50,7 +50,7 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 
 - Chat model is `sarvam-105b-conversations` (no reasoning): the reasoning model cost ~7x and returned nothing.
 - Word meanings and line translations use 105B with context, not the translate API: mayura and sarvam-translate got literary lines wrong.
-- English letters: Hindi is transliterated a whole line at a time (single words come back wrong, दिल -> "Theil"). Odia uses our own spelling-based romanizer (the API returns "Mycenae" for ମାଇକିନିଆ).
+- English letters (differs from the brief): spelling rules for both languages (`tools/words/romanize_*.mjs`), not the Transliteration API, which invented spellings (दूकानदार -> "thekandar", ମାଇକିନିଆ -> "Mycenae"). So leaderboard products = TTS, STT, chat.
 - Speakers were drafted by 105B, then every unit was reviewed by hand (152/878 drafts were wrong). `tools/cast/verify.mjs` proves the script is verbatim.
 - Source typos (पाठ for आठ, बहत-सी, अहमद) are kept: verbatim beats corrected.
 - Listening goes browser -> Worker WebSocket -> Sarvam realtime, so the key stays server-side and the Worker meters seconds.
