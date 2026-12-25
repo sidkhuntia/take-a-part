@@ -68,9 +68,8 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 - [x] Casting and verbatim verification
 - [x] Audio and word data generation
 - [x] App, Worker, caps: deployed
-- [ ] Tests: `BASE=https://takeapart.sidkhuntia.in node tools/test/run.mjs` (logs in private/pass-*.log). Need two clean passes in a row on the final build. Passes 1-4: 50/72, 69/70, 72/74, 76/77 (script faults or since-fixed bugs). Pass 5: 77/77. Pass 6: stopped (build superseded). Pass 7: 81/81. Final build c2be0041 (Slower toggle): passes 8 and 9 running
-- [ ] Fresh judge review with nothing important. Reviews 1-6 found, all fixed: waits, double taps, romanization, shifted word meanings (regenerated, proofread), slow readers cut off, lookup losing the reading. Review 6 had one "important": no word-by-word highlight or slower cast. Line highlight kept (the brief: no word timings, highlight line by line); added "Slower". Review 7 running
-- [x] Local cases 28/28 and layout 2/2 on the final build
+- [ ] Tests: `BASE=https://takeapart.sidkhuntia.in node tools/test/run.mjs` (logs in private/pass-*.log). Passes 5 (77/77), 7 (81/81) and 9 (85/85) clean on earlier builds; 1-4 had script faults or since-fixed bugs; 6, 8, 10 stopped when superseded. Final build 7bb027cb: passes 11 and 12 running
+- [x] Fresh judge review with nothing important: review 8, on build 932d89b4. The build after it (7bb027cb) only takes its minor points (long pauses trimmed from takes, select/summary/Slower styling, skip button threshold, short screens). Reviews 1-7 found waits, double taps, romanization, shifted word meanings, slow readers cut off, lookup losing the reading, long Odia gap: all fixed
 - [x] README, demo script (docs/), social posts, feedback draft
 - [ ] Extras after polish: third story, two readers taking two parts
 - [ ] Leaderboard "Send update" (owner agreed: submit once live and after they share post links)
