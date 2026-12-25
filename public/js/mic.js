@@ -73,6 +73,13 @@ export async function openTurn(lang, handlers) {
   source.connect(node);
   node.connect(ctx.destination); // the worklet writes silence; connecting keeps it running
 
+  // closing a socket that is still connecting can leave the relay unaware, holding its slot
+  const hangUp = () => {
+    const socket = ws;
+    if (socket?.readyState === 0) socket.onopen = () => socket.close();
+    else socket?.close();
+  };
+
   const release = () => {
     node.port.onmessage = null;
     source.disconnect();
@@ -95,14 +102,14 @@ export async function openTurn(lang, handlers) {
         });
       }
       closed = true;
-      ws?.close();
+      hangUp();
       return { chunks, text: finalText || partial };
     },
     cancel() {
       if (closed) return;
       closed = true;
       release();
-      ws?.close();
+      hangUp();
     },
   };
 }

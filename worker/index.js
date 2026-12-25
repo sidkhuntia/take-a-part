@@ -9,7 +9,7 @@ const LIMITS = {
   visitorTurns: 150,
   daySeconds: 5400, // about Rs 44 a day
   totalSeconds: 60000, // about Rs 490 for the whole life of the site
-  atOnce: 2,
+  atOnce: 6, // people behind one address share these
 };
 const LANG = { hi: 'hi-IN', od: 'or-IN' }; // Odia is or-IN on the realtime API only
 
@@ -88,6 +88,11 @@ async function listen(request, env, ctx, url) {
   const reply = new Response(null, { status: 101, webSocket: client });
   const tell = (message) => { try { server.send(JSON.stringify(message)); } catch { /* reader has gone */ } };
   const refuse = (code) => { tell({ type: 'error', code }); server.close(1000, code); return reply; };
+  // listen for a hang-up before the first await, or a reader who leaves early keeps the slot
+  let gone = false, hungUp = () => {};
+  const leave = () => { gone = true; hungUp(); };
+  server.addEventListener('close', leave);
+  server.addEventListener('error', leave);
 
   // The test key lets the automated tests read many scenes; the day and lifetime caps still hold.
   const testing = env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY;
@@ -97,7 +102,7 @@ async function listen(request, env, ctx, url) {
   const limit = Math.min(testing ? LIMITS.daySeconds : LIMITS.visitorSeconds, Number.isFinite(asked) ? Math.max(0, asked) : Infinity);
 
   const meter = env.METER.get(env.METER.idFromName('all'));
-  const grant = await meter.begin(visitor, istDay(), limit, testing ? { atOnce: 8, turns: 5000 } : { atOnce: LIMITS.atOnce, turns: LIMITS.visitorTurns });
+  const grant = await meter.begin(visitor, istDay(), limit, testing ? { atOnce: 16, turns: 5000 } : { atOnce: LIMITS.atOnce, turns: LIMITS.visitorTurns });
   if (grant.code) return refuse(grant.code);
 
   let bytes = 0, upstream = null, over = false, ending = false;
@@ -118,8 +123,8 @@ async function listen(request, env, ctx, url) {
   };
   const timer = setTimeout(finish, (grant.seconds + 2) * 1000);
 
-  server.addEventListener('close', done);
-  server.addEventListener('error', done);
+  hungUp = done;
+  if (gone) { done(); return reply; }
   server.addEventListener('message', ({ data }) => {
     if (!upstream || over || ending) return;
     if (typeof data === 'string') {
@@ -139,6 +144,7 @@ async function listen(request, env, ctx, url) {
     if (!response.webSocket) throw new Error(`upstream ${response.status}`);
     upstream = response.webSocket;
     upstream.accept();
+    if (over) { upstream.close(1000); return reply; }
   } catch (error) {
     console.error('listen', error.message);
     tell({ type: 'error', code: 'unavailable' });

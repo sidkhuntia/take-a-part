@@ -20,6 +20,8 @@ const lineOf = (id, n) => data[id].lines.find((l) => l.n === n);
 const listening = (page) => until(page, (s) => s.kind === 'turn' && /Read it aloud|Listening/.test(s.status), 60000, 'listening');
 const moved = (page, n, timeout = 40000) => until(page, (s) => s.kind === 'finished' || s.n !== n, timeout, `moving past line ${n}`);
 const finished = (page) => until(page, (s) => s.kind === 'finished', 120000, 'the end of the scene');
+// a person's pace: the app ignores a second tap that follows within half a second
+const press = async (page, act) => { await page.waitForTimeout(500); await page.click(`[data-act="${act}"]`, { timeout: 8000 }); };
 const ffmpeg = (...args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args]);
 
 /* ---------- audio for the awkward cases ---------- */
@@ -68,7 +70,7 @@ async function readScene({ id, scene, part }) {
       let outcome = 'accepted';
       if (next.kind === 'unsure' && next.n === s.n) {
         outcome = 'asked again';
-        await page.click('[data-act="keep"], [data-act="skip"]');
+        await press(page, 'keep').catch(() => press(page, 'skip'));
       }
       readings.push({ id, n: s.n, outcome, heard: heard.n === s.n ? heard.heard : next.heard, words: heard.words || next.words, text: line.text, notice: next.notice });
       assert(!next.notice, `notice during line ${s.n}: ${next.notice}`);
@@ -79,7 +81,7 @@ async function readScene({ id, scene, part }) {
     const end = await state(page);
     assert(end.status.includes(`your ${mine.length === 1 ? 'line' : `${mine.length} lines`}`), `end says: ${end.status}`);
     assert(await page.evaluate(() => window.__mic.live) === 0, 'microphone left open');
-    await page.click('[data-act="replay"]');
+    await press(page, 'replay');
     await until(page, (x) => x.kind === 'finished' && x.status.includes('end'), 180000, 'the end of the radio play');
     assert(!problems.length, problems.join('; '));
   } finally {
@@ -138,7 +140,7 @@ const cases = {
     const s = await until(page, (x) => x.kind === 'unsure' || x.n !== n, 60000, 'the retry offer');
     assert(s.kind === 'unsure' && s.n === n, 'a different sentence was accepted');
     assert(!/score|wrong|incorrect|mistake/i.test(s.status), `grading language: ${s.status}`);
-    await page.click('[data-act="again"]');
+    await press(page, 'again');
     await listening(page);
     await say(page, clip(line));
     await until(page, (x) => x.status === 'Got it.' || x.n !== n, 30000, 'acceptance after retry');
@@ -151,7 +153,7 @@ const cases = {
     const s = await until(page, (x) => x.kind === 'unsure' || x.n !== n, 40000, 'the silence prompt');
     assert(s.n === n && s.status.includes('anything'), s.status);
     assert(await page.evaluate(() => window.__mic.live) === 0, 'microphone left open');
-    await page.click('[data-act="skip"]');
+    await press(page, 'skip');
     await moved(page, n);
     clean(problems);
     await browser.close();
@@ -168,19 +170,19 @@ const cases = {
     const { browser, page, problems, n, line } = await firstTurn();
     await say(page, clip(line));
     await page.waitForTimeout(500);
-    await page.click('[data-act="again"]');
+    await press(page, 'again');
     let s = await listening(page);
     assert(s.n === n, 'restart left the line');
-    await page.click('[data-act="hear"]');
+    await press(page, 'hear');
     await until(page, (x) => x.status.includes('Listen, then'), 5000, 'the hear-it state');
     await listening(page);
     await say(page, clip(line));
     await page.waitForTimeout(line.dur * 1000 + 200);
     s = await state(page);
-    if (s.n === n && s.kind === 'turn' && s.status !== 'Got it.') await page.click('[data-act="done"]').catch(() => {});
+    if (s.n === n && s.kind === 'turn' && s.status !== 'Got it.') await press(page, 'done').catch(() => {});
     s = await moved(page, n);
     s = await listening(page);
-    await page.click('[data-act="skip"]');
+    await press(page, 'skip');
     await moved(page, s.n);
     clean(problems);
     await browser.close();
@@ -188,20 +190,20 @@ const cases = {
   async 'pause, resume, previous and next'() {
     const { browser, page, problems } = await begin({ speed: 1 });
     await until(page, (x) => x.kind === 'playing', 20000);
-    await page.click('[data-act="pause"]');
+    await press(page, 'pause');
     const paused = await state(page);
     await page.waitForTimeout(9000);
     const still = await state(page);
     assert(still.kind === 'paused' && still.n === paused.n, 'the story moved while paused');
-    await page.click('[data-act="resume"]');
+    await press(page, 'resume');
     await until(page, (x) => x.kind !== 'paused', 5000);
-    await page.click('[data-act="next"]').catch(() => {});
+    await press(page, 'next').catch(() => {});
     await moved(page, paused.n);
     await listening(page);
-    await page.click('[data-act="skip"]');
+    await press(page, 'skip');
     await until(page, (x) => x.kind === 'playing', 10000);
     const at = (await state(page)).n;
-    await page.click('[data-act="back"]');
+    await press(page, 'back');
     await until(page, (x) => x.n === at - 1, 5000, 'the previous line');
     clean(problems);
     await browser.close();
@@ -213,24 +215,24 @@ const cases = {
     let s = await until(page, (x) => x.kind === 'micoff', 60000, 'the mic-off dock');
     assert(s.notice.includes('microphone is off'), s.notice);
     await page.screenshot({ path: `${shots}/micoff.png` });
-    await page.click('[data-act="mic"]');
+    await press(page, 'mic');
     await until(page, (x) => x.notice.includes('still blocking'), 5000, 'the still-blocked message');
-    await page.click('[data-act="skip"]');
+    await press(page, 'skip');
     await moved(page, s.n);
     s = await until(page, (x) => x.kind === 'micoff', 60000, 'the next own line');
     await page.evaluate(() => { window.__mic.deny = false; });
-    await page.click('[data-act="mic"]');
+    await press(page, 'mic');
     s = await listening(page);
     await say(page, clip(lineOf('idgah', s.n)));
     await moved(page, s.n);
     for (let i = 0; i < 6; i++) {
       s = await until(page, (x) => ['turn', 'finished'].includes(x.kind), 60000);
       if (s.kind === 'finished') break;
-      await page.click('[data-act="skip"]');
+      await press(page, 'skip');
       await moved(page, s.n);
     }
     assert(s.kind === 'finished', 'did not finish');
-    await page.click('[data-act="replay"]');
+    await press(page, 'replay');
     await until(page, (x) => x.status.includes('end'), 120000, 'replay');
     clean(problems);
     await browser.close();
@@ -245,21 +247,21 @@ const cases = {
       await say(page, clip(lineOf('idgah', s.n)));
       await page.waitForTimeout(lineOf('idgah', s.n).dur * 1000 + 300);
       const now = await state(page);
-      if (now.n === s.n && now.kind === 'turn' && now.status !== 'Got it.') await page.click('[data-act="done"]').catch(() => {});
+      if (now.n === s.n && now.kind === 'turn' && now.status !== 'Got it.') await press(page, 'done').catch(() => {});
       await moved(page, s.n);
       s = await listening(page);
     }
     assert(s.notice.includes('offline') || s.notice.includes('tap Done'), `no offline notice: "${s.notice}"`);
     await page.screenshot({ path: `${shots}/offline.png` });
     while (s.kind !== 'finished') {
-      if (s.kind === 'turn') { await page.click('[data-act="skip"]'); await moved(page, s.n); }
+      if (s.kind === 'turn') { await press(page, 'skip'); await moved(page, s.n); }
       s = await until(page, (x) => ['turn', 'finished'].includes(x.kind), 60000);
     }
     assert(s.status.includes('your 2 lines'), s.status);
     await page.locator('.w').first().click();
     await page.waitForSelector('dialog[open]');
     await page.click('[data-sheet="close"]');
-    await page.click('[data-act="replay"]');
+    await press(page, 'replay');
     await until(page, (x) => x.status.includes('end'), 120000, 'offline replay');
     await context.setOffline(false);
     clean(problems, /ERR_INTERNET_DISCONNECTED|Failed to load resource|WebSocket/i);
@@ -271,7 +273,7 @@ const cases = {
     await until(page, (x) => x.notice.includes('tap Done'), 8000, 'the notice');
     await say(page, clip(line));
     await page.waitForTimeout(line.dur * 1000 + 300);
-    await page.click('[data-act="done"]').catch(() => {});
+    await press(page, 'done').catch(() => {});
     await moved(page, n);
     const s = await listening(page);
     assert(!s.notice, `notice stayed after listening came back: ${s.notice}`);
@@ -287,12 +289,12 @@ const cases = {
     await moved(page, n, 30000); // silence after speech moves on by itself
     let x = await until(page, (y) => ['turn', 'finished'].includes(y.kind), 60000);
     while (x.kind !== 'finished') {
-      await page.click('[data-act="skip"]');
+      await press(page, 'skip');
       await moved(page, x.n);
       x = await until(page, (y) => ['turn', 'finished'].includes(y.kind), 60000);
     }
     assert(x.status.includes('your line'), x.status);
-    await page.click('[data-act="replay"]');
+    await press(page, 'replay');
     await until(page, (y) => y.status.includes('end'), 120000, 'replay');
     clean(problems);
     await browser.close();
@@ -315,7 +317,7 @@ const cases = {
       // skip past any further lines of one's own until the cast is reading again
       let now = back;
       while (now.kind === 'turn') {
-        await page.click('[data-act="skip"]');
+        await press(page, 'skip');
         await moved(page, now.n);
         now = await until(page, (x) => ['turn', 'playing'].includes(x.kind), 10000);
       }
@@ -332,11 +334,74 @@ const cases = {
   },
   async 'leaving mid-scene releases the mic and returns home'() {
     const { browser, page, problems } = await firstTurn();
-    await page.click('[data-act="leave"]');
+    await press(page, 'leave');
     await page.waitForSelector('[data-act="start"]');
     assert(await page.evaluate(() => window.__mic.live) === 0, 'microphone left open');
     await page.click('[data-act="start"]');
     await listening(page);
+    await page.goBack();
+    await page.waitForSelector('[data-act="start"]');
+    clean(problems);
+    await browser.close();
+  },
+  async 'a word tapped during Hear it holds the story'() {
+    const { browser, page, problems, n } = await firstTurn({ speed: 1 });
+    await press(page, 'hear');
+    await page.waitForTimeout(500);
+    await page.locator(`.line[data-n="${n}"] .w`).first().click();
+    await page.waitForSelector('dialog[open]');
+    await page.waitForTimeout(4000);
+    const held = await state(page);
+    assert(held.n === n && held.kind !== 'turn', `behind the sheet: ${held.kind} on line ${held.n}`);
+    assert(await page.evaluate(() => window.__mic.live) === 0, 'microphone live behind the sheet');
+    await page.click('[data-sheet="close"]');
+    await listening(page);
+    clean(problems);
+    await browser.close();
+  },
+  async 'double taps do not press the next button'() {
+    const { browser, page, problems, n } = await firstTurn();
+    await page.waitForTimeout(600);
+    const box = await page.locator('[data-act="skip"]').boundingBox();
+    const at = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.touchscreen.tap(...at);
+    await page.waitForTimeout(150);
+    await page.touchscreen.tap(...at);
+    await page.waitForTimeout(400);
+    const s = await state(page);
+    assert(s.kind !== 'paused' && s.n !== n, `after a double tap on Skip: ${s.kind} on line ${s.n}`);
+    clean(problems);
+    await browser.close();
+  },
+  async 'quick restarts do not use up the listening slots'() {
+    const { browser, page, problems } = await firstTurn({ cap: 200 });
+    for (let i = 0; i < 12; i++) await press(page, 'again');
+    const s = await listening(page);
+    await page.waitForTimeout(2500);
+    assert(!(await state(page)).notice, (await state(page)).notice);
+    assert(s.kind === 'turn', s.kind);
+    clean(problems);
+    await browser.close();
+  },
+  async 'skip to my line, next scene, and save before the replay'() {
+    const { browser, page, problems } = await open({ url: '/?story=idgah&scene=eid-morning&as=hamid', speed: 2 });
+    await page.click('[data-act="start"]');
+    await until(page, (x) => x.kind === 'playing', 20000);
+    await press(page, 'mine');
+    const s = await listening(page);
+    assert(lineOf('idgah', s.n).speaker === 'hamid', `skipped to ${lineOf('idgah', s.n).speaker}`);
+    await press(page, 'skip');
+    let x = await state(page);
+    while (x.kind !== 'finished') {
+      x = await until(page, (y) => ['turn', 'finished', 'playing'].includes(y.kind), 60000);
+      if (x.kind === 'turn') { await press(page, 'skip'); await moved(page, x.n); }
+      else if (x.kind === 'playing') { await press(page, 'next'); }
+    }
+    const [download] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), press(page, 'save')]);
+    assert(download.suggestedFilename().endsWith('.wav'), download.suggestedFilename());
+    await press(page, 'onward');
+    await page.waitForSelector('.line.now');
+    assert(!page.url().includes('scene=eid-morning'), page.url());
     await page.goBack();
     await page.waitForSelector('[data-act="start"]');
     clean(problems);
@@ -348,13 +413,13 @@ const cases = {
     await moved(page, n);
     let s = await until(page, (x) => ['turn', 'finished'].includes(x.kind), 60000);
     while (s.kind !== 'finished') {
-      await page.click('[data-act="skip"]');
+      await press(page, 'skip');
       await moved(page, s.n);
       s = await until(page, (x) => ['turn', 'finished'].includes(x.kind), 60000);
     }
-    await page.click('[data-act="replay"]');
+    await press(page, 'replay');
     await until(page, (x) => x.status.includes('end'), 120000, 'replay');
-    const [download] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('[data-act="save"]')]);
+    const [download] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), press(page, 'save')]);
     const file = path.join(audio, 'play.wav');
     await download.saveAs(file);
     const seconds = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString();
@@ -369,7 +434,7 @@ const cases = {
     assert(await page.getAttribute('[data-story="idgah"]', 'aria-pressed') === 'true', 'Hindi is not the default');
     assert((await page.getAttribute('[data-part="hamid"]', 'aria-checked')) === 'true', 'Hamid is not the default part');
     await page.click('[data-story="rebati"]');
-    await page.waitForSelector('[data-part="shyambandhu"][aria-checked="true"]');
+    await page.waitForSelector('[data-part="rebati"][aria-checked="true"]');
     await page.selectOption('#scene', 'news');
     await page.waitForSelector('[data-part="villager"]');
     await page.click('[data-part="villager"]');
@@ -393,7 +458,7 @@ const cases = {
       assert(after.kind !== 'unsure' && !after.notice, `line ${s.n}: ${after.status} ${after.notice}`);
       await moved(page, s.n);
     }
-    await page.click('[data-act="replay"]');
+    await press(page, 'replay');
     await until(page, (x) => x.status.includes('end'), 180000, 'replay');
     clean(problems);
     await browser.close();

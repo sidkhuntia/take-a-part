@@ -40,23 +40,35 @@ Exact per-call ledger: `~/.config/take-a-part/ledger.jsonl` (the client in `tool
 | 0.01 | setup test call |
 | ~8 | wasted: sarvam-105b reasoning ate max_tokens during casting |
 | ~132 | casting, voice audition, 651 line clips, featured-scene word data |
+| ~176 | all word data, speech measurement (280 synthetic readings) |
+| ~201 | 2,813 word clips |
+| + about 10 per full live test pass | STT only, counted by the site's meter, not the local ledger |
+
+Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.config/take-a-part/test.key)"` (seconds x 0.49/60 = credits).
 
 ## Decisions
 
 - Chat model is `sarvam-105b-conversations` (no reasoning): the reasoning model cost ~7x and returned nothing.
 - Word meanings and line translations use 105B with context, not the translate API: mayura and sarvam-translate got literary lines wrong.
-- English letters: Hindi is transliterated a whole line at a time (single words come back wrong, दिल -> "Theil"). Odia uses our own spelling-based romanizer (the API returns "Mycenae" for ମାଇକିନିଆ). Both go in the feedback form and README.
-- Speakers were drafted by 105B, then every unit was reviewed by hand (109/570 and 43/308 drafts were wrong). `tools/cast/verify.mjs` proves the script is verbatim.
+- English letters: Hindi is transliterated a whole line at a time (single words come back wrong, दिल -> "Theil"). Odia uses our own spelling-based romanizer (the API returns "Mycenae" for ମାଇକିନିଆ).
+- Speakers were drafted by 105B, then every unit was reviewed by hand (152/878 drafts were wrong). `tools/cast/verify.mjs` proves the script is verbatim.
 - Source typos (पाठ for आठ, बहत-सी, अहमद) are kept: verbatim beats corrected.
 - Listening goes browser -> Worker WebSocket -> Sarvam realtime, so the key stays server-side and the Worker meters seconds.
+- Acceptance rule (`public/js/follow.js`): 60% of words heard in order; longer waits the less is heard; never grade. No keyterms (they made silence pass: 2/3 Odia). Numbers in README.
+- Caps (`worker/index.js`): 480 s and 150 readings per visitor per day, 5400 s per day, 60000 s ever.
+- Visitor IP is only stored hashed.
 
 ## Status
 
 - [x] Setup: key, access, deploy test, sources, recorder
-- [ ] Owner recordings (61 takes; none yet). Synthetic readers stand in; run `node tools/stt/measure.mjs mine` if takes appear
-- [ ] STT measurement and acceptance rule (running: `tools/stt/measure.mjs synth`)
+- [ ] Owner recordings (61 takes; none yet). Synthetic readers stand in; run `node tools/stt/measure.mjs mine` if takes appear, then recheck the rule
+- [x] STT measurement and acceptance rule
 - [x] Casting and verbatim verification
-- [ ] Audio and word data generation (line audio done; `tools/words/gen.mjs text` running, then `audio`)
-- [ ] App, Worker, caps
-- [ ] Tests, two clean passes, judge review
-- [ ] README, demo script, social posts, HANDOFF
+- [x] Audio and word data generation
+- [x] App, Worker, caps: deployed
+- [ ] Tests: `BASE=https://takeapart.sidkhuntia.in node tools/test/run.mjs` (logs in private/pass-*.log). Need two clean passes in a row
+- [ ] Fresh judge review (first one running)
+- [x] README, demo script (docs/), social posts, feedback draft
+- [ ] Extras after polish: third story, two readers taking two parts
+- [ ] Leaderboard "Send update" (owner agreed: submit once live and after they share post links)
+- [ ] HANDOFF.md, stop the loop

@@ -5,7 +5,7 @@ import { take, wav, joinClips } from './wav.js';
 const app = document.querySelector('#app');
 const sheet = document.querySelector('#word');
 const STORIES = ['idgah', 'rebati'];
-const DEFAULT_PART = { idgah: 'hamid', rebati: 'shyambandhu' };
+const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati' }; // both speak early in the featured scene
 const CODE = { Hindi: { listen: 'hi', tag: 'hi' }, Odia: { listen: 'od', tag: 'or' } };
 const COLOURS = ['#9a3412', '#0f6b52', '#7a2e86', '#8a1c4a', '#1d5a8f', '#6e5300', '#4a5a12'];
 
@@ -91,6 +91,17 @@ function settleChoice(story) {
   if (!parts.has(choice.as)) choice.as = parts.has(DEFAULT_PART[story.id]) ? DEFAULT_PART[story.id] : [...parts].sort((a, b) => b[1] - a[1])[0][0];
   return { playable, parts };
 }
+/** How long the cast reads before this part's first line. */
+function wait4(story, sceneId, part) {
+  let seconds = 0;
+  for (const l of story.lines) {
+    if (l.scene !== sceneId) continue;
+    if (l.speaker === part) break;
+    seconds += l.dur;
+  }
+  if (seconds < 45) return `first in ${Math.max(5, Math.round(seconds / 5) * 5)} s`;
+  return `first after ${Math.round(seconds / 60)} min`;
+}
 function remember() {
   history.replaceState(history.state, '', `?${new URLSearchParams({ story: choice.story, scene: choice.scene, as: choice.as })}`);
 }
@@ -129,12 +140,12 @@ async function home(focus) {
       <h2 id="parts-label">Your part</h2>
       <div class="parts" role="radiogroup" aria-labelledby="parts-label">
         ${[...parts].map(([key, n]) => `<button class="part" role="radio" aria-checked="${key === choice.as}" data-part="${key}">
-          <span><b lang="${tag}">${esc(story.cast[key].native || '')}</b> ${esc(story.cast[key].name)}</span><small>${n} ${n === 1 ? 'line' : 'lines'}</small></button>`).join('')}
+          <span><b lang="${tag}">${esc(story.cast[key].native || '')}</b> ${esc(story.cast[key].name)}</span><small>${n} ${n === 1 ? 'line' : 'lines'}<br>${wait4(story, scene.id, key)}</small></button>`).join('')}
       </div>
     </div>
     <div class="start">
       <button class="primary" data-act="start">Start the scene</button>
-      <p>AI voices read the other parts and wait for yours.</p>
+      <p>Read your lines aloud into the microphone. AI voices read the rest.</p>
     </div>
     <details>
       <summary>Your voice, and where the stories come from</summary>
@@ -180,7 +191,7 @@ async function start() {
   const { listen, tag } = CODE[story.language];
   S = { story, scene, lines, me: choice.as, colours, listen, tag, i: 0, run: 0, mode: 'opening', takes: new Map(), replay: false, session: null, micOk: true };
   const mine = S;
-  history.pushState({ stage: true }, '');
+  if (!history.state?.stage) history.pushState({ stage: true }, '');
   document.title = `${story.title}: ${scene.title}`;
   app.innerHTML = `
     <header class="bar">
@@ -263,7 +274,10 @@ function playingDock() {
   const who = S.story.cast[line.speaker].name;
   const own = S.replay && S.takes.has(line.n);
   const say = S.mode === 'paused' ? 'Paused' : own ? '<strong>You</strong> are reading' : `${esc(who)} ${line.speaker === 'villager' ? 'are' : 'is'} reading`;
-  dock(`<p class="status" role="status">${say}</p>${buttons(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true);
+  let far = 0;
+  const next = S.replay ? -1 : S.lines.findIndex((l, k) => k > S.i && l.speaker === S.me);
+  if (next > 0 && line.speaker !== S.me) for (let k = S.i; k < next; k++) far += S.lines[k].dur;
+  dock(`<p class="status" role="status">${say}${far > 20 ? ' <button class="quiet" data-act="mine">Skip to my line</button>' : ''}</p>${buttons(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true);
 }
 
 async function speak() {
@@ -424,7 +438,29 @@ function finish() {
   const voice = n ? `with your ${n === 1 ? 'line' : `${n} lines`} in it` : 'all in AI voices';
   const played = S.replay;
   dock(`<p class="status" role="status">${played ? '<strong>The end.</strong>' : `<strong>Scene done.</strong> Now hear it ${voice}.`}</p>
-    ${buttons(['leave', 'New part'], ...(played ? [['save', 'Save audio']] : []), ['replay', played ? 'Play again' : 'Play the radio play', true])}`, true);
+    ${buttons(['replay', played ? 'Play it again' : 'Play the radio play', true])}
+    ${buttons(['save', 'Save audio'], ...(following() ? [['onward', 'Next scene']] : []), ['leave', 'New part'])}`, true);
+}
+
+/** The next scene of the story in which anyone speaks, preferring one with the same part. */
+function following() {
+  const { scenes, id } = S.story;
+  const later = scenes.slice(scenes.findIndex((s) => s.id === S.scene.id) + 1);
+  const scene = later.find((s) => partsIn(S.story, s.id).has(S.me)) || later.find((s) => partsIn(S.story, s.id).size);
+  return scene && { id, scene: scene.id };
+}
+
+function onward() {
+  const next = following();
+  S.run++;
+  stopPlayer();
+  S.lock?.release().catch(() => {});
+  for (const t of S.takes.values()) URL.revokeObjectURL(t.url);
+  choice.scene = next.scene;
+  settleChoice(S.story);
+  S = null;
+  remember();
+  start();
 }
 
 function replay() {
@@ -463,7 +499,7 @@ async function openWord(el) {
   // hold the story while the word is open
   let resume = null;
   if (S.mode === 'playing') { S.mode = 'paused'; player.pause(); resume = 'play'; playingDock(); }
-  else if (['opening', 'listening', 'checking'].includes(S.mode)) { clearInterval(S.timer); S.run++; S.session?.cancel(); S.session = null; resume = 'turn'; }
+  else if (['opening', 'listening', 'checking', 'hearing'].includes(S.mode)) { clearInterval(S.timer); S.run++; S.session?.cancel(); S.session = null; stopPlayer(); resume = 'turn'; }
   else if (S.mode === 'accepted') { S.run++; resume = 'next'; }
   S.resume = resume;
 
@@ -521,6 +557,7 @@ const actions = {
     player.play().catch(() => {});
   },
   next: () => go(S.i + 1),
+  mine: () => go(S.lines.findIndex((l, k) => k > S.i && l.speaker === S.me)),
   back: () => go(Math.max(0, S.i - 1)),
   again: () => go(S.i),
   skip: () => go(S.i + 1),
@@ -544,10 +581,15 @@ const actions = {
     else notice('The browser is still blocking the microphone. Allow it in the address bar or site settings, then try again.');
   },
   replay,
+  onward,
   save: (b) => save(b),
 };
 
+let tapped = -Infinity; // when a button that redraws the screen was last pressed
 app.addEventListener('click', (e) => {
+  const redraws = e.target.closest('.dock [data-act], [data-act="start"], .script .w');
+  if (redraws && performance.now() - tapped < 450) return;
+  if (redraws && !e.target.closest('.w')) tapped = performance.now();
   const word = e.target.closest('.w');
   if (word && S) return openWord(word);
   const story = e.target.closest('[data-story]');
