@@ -567,6 +567,18 @@ const cases = {
     clean(problems);
     await browser.close();
   },
+  async 'long pauses in a reading are shortened for the play'() {
+    const { browser, page, problems } = await open();
+    const seconds = await page.evaluate(async () => {
+      const { take } = await import('/js/wav.js');
+      const chunk = (s, level) => Int16Array.from({ length: s * 16000 }, (_, i) => level * Math.sin(i / 6)).buffer;
+      return take([chunk(1, 8000), chunk(5, 20), chunk(1, 8000), chunk(1, 20), chunk(1, 8000)]).dur;
+    });
+    // 1 + 0.8 (was 5) + 1 + 1 (short enough to keep) + 1
+    assert(Math.abs(seconds - 4.8) < 0.1, `take lasts ${seconds} s`);
+    clean(problems);
+    await browser.close();
+  },
   async 'save audio gives a playable file'() {
     const { browser, page, problems, n, line } = await firstTurn({ speed: 8 });
     await say(page, clip(line));

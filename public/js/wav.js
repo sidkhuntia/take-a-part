@@ -11,7 +11,26 @@ export function wav(samples, rate) {
   return new Blob([view], { type: 'audio/wav' });
 }
 
-/** Trim the silence around a reading and bring it to the cast's level. Returns null if nothing was said. */
+/** A slow reader's long gaps are fine while reading, but the play shouldn't sit in them: keep 0.8 s of each. */
+function closeGaps(samples, quiet, size) {
+  const parts = [];
+  let from = 0;
+  for (let i = 0; i < quiet.length;) {
+    let j = i;
+    while (j < quiet.length && quiet[j]) j++;
+    if (j - i > 60) { // over 1.2 s: cut the middle, leaving 0.4 s at each side
+      parts.push(samples.subarray(from, (i + 20) * size));
+      from = (j - 20) * size;
+    }
+    i = j + 1;
+  }
+  parts.push(samples.subarray(from));
+  const out = new Int16Array(parts.reduce((n, p) => n + p.length, 0));
+  parts.reduce((at, p) => (out.set(p, at), at + p.length), 0);
+  return out;
+}
+
+/** Trim the silence around a reading, shorten long pauses and match the cast's level. Returns null if nothing was said. */
 export function take(chunks) {
   const all = new Int16Array(chunks.reduce((n, c) => n + c.byteLength / 2, 0));
   let at = 0;
@@ -30,7 +49,8 @@ export function take(chunks) {
   if (first < 0) return null;
   let last = loud.length - 1;
   while (loud[last] <= gate) last--;
-  const cut = all.slice(Math.max(0, (first - 10) * size), Math.min(all.length, (last + 14) * size));
+  const from = Math.max(0, first - 10), to = last + 14;
+  const cut = closeGaps(all.slice(from * size, Math.min(all.length, to * size)), loud.slice(from, to).map((v) => v <= gate), size);
   const voiced = loud.filter((v) => v > gate);
   const rms = Math.sqrt(voiced.reduce((s, v) => s + v * v, 0) / voiced.length);
   let peak = 1;

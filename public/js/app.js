@@ -288,7 +288,7 @@ function playingDock() {
   const until = next < 0 ? S.lines.length : next;
   if (!S.replay && line.speaker !== S.me) for (let k = S.i; k < until; k++) far += S.lines[k].dur;
   const jump = next < 0 ? ['end', 'Skip to the end'] : ['mine', 'Skip to my line'];
-  const extra = S.replay ? ' <button data-act="stop">Stop</button>' : far > 20 ? ` <button data-act="${jump[0]}">${jump[1]}</button>` : '';
+  const extra = S.replay ? ' <button data-act="stop">Stop</button>' : far > 10 ? ` <button data-act="${jump[0]}">${jump[1]}</button>` : '';
   dock(`<p class="status" role="status">${say}${extra}</p>${buttons(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true);
 }
 
