@@ -6,7 +6,9 @@ Two posts count on the leaderboard. Post them from your account, then submit eac
 
 > I speak Hindi and Odia. I read both slowly.
 >
-> So I built Take a Part: a Premchand story, an AI cast, and one character is you. It waits at your line until you read it aloud.
+> So I built Take a Part: a classic story, an AI cast, and one character is you. It waits at your line until you read it aloud.
+>
+> 11 languages, from Premchand in Hindi to Alice in English.
 >
 > https://takeapart.sidkhuntia.in
 >

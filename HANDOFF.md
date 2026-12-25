@@ -8,6 +8,14 @@
 
 The leaderboard update was sent on 25 December and accepted for review (about 3 hours). It contained your registered email, the repo link, the live link and three products: Sarvam 105B, Saaras and Bulbul. Name, team, Discord and demo video were left blank.
 
+## Added 26 December: nine more languages
+
+Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and English are live, one short scene each, next to Hindi and Odia. That is every language Bulbul v4 Flash speaks. Scripts are the Wikisource text letter for letter (`tools/cast/verify.mjs`), speakers were labelled by hand, and meanings are machine-written.
+
+This cost about **37 of the 100 credits** you allowed (36.3 for voices and word data, under 1 for listening).
+
+Testing was deliberately light: one line per language read on the live site with the app's own voice as the reader (all 11 accepted), and screenshots at phone and desktop width. The nine new scenes have not been played to the end, and the full test passes below ran on the Hindi and Odia build before this change.
+
 ## What only you can do
 
 In order of value:
@@ -22,7 +30,7 @@ In order of value:
 
 ## Credits
 
-**About 351 of the 400 cap.** Sarvam's billing page showed 748.83 of 1,100 credits left on 25 December, which matches the running estimate (206 for voices, word data and measurement; about 148 for listening during tests and reviews). That is over the target of 300: the extra went on repeat full test passes after each round of fixes. A full pass costs about 14, so leave testing light from here.
+**About 388 in total:** 351 against your first cap of 400, then about 37 against the later 100. Sarvam's billing page showed 748.83 of 1,100 credits left on 25 December, so expect about 712 now (an estimate; the page has not been checked since). The first 351 were 206 for voices, word data and measurement and about 148 for listening during tests and reviews. That is over the target of 300: the extra went on repeat full test passes after each round of fixes. A full pass costs about 14, so leave testing light from here.
 
 Judges' listening is capped in `worker/index.js`: about 43,000 seconds remain under the lifetime limit (roughly 350 credits). Raise `totalSeconds` if the site gets busy.
 
@@ -30,14 +38,14 @@ Judges' listening is capped in `worker/index.js`: about 43,000 seconds remain un
 
 A browser plays audio into the page in place of a microphone, and the page talks to the real Sarvam API (`tools/test/run.mjs`).
 
-**The final build passed two full runs in a row on the live site: 86 of 86 both times, with 165 lines read in each and none asked for another go.** The readers are the app's own text-to-speech clips, so this shows the app works, not how well it follows a real person.
+**The Hindi and Odia build passed two full runs in a row on the live site: 86 of 86 both times, with 165 lines read in each and none asked for another go.** The readers are the app's own text-to-speech clips, so this shows the app works, not how well it follows a real person.
 
 - Every line of every character in both stories.
 - Slow, word-by-word, wrong, half-finished, silent and noisy readings; a long pause; a stuck reader; late transcript rewrites.
 - Restart, skip, pause, previous and next, word tap mid-line, the radio play, saving the audio.
 - Denied microphone, lost network, dropped listening socket, exhausted usage cap, double taps, leaving with a recording.
 - One WebKit run of a whole scene, and layout checks on phone and desktop.
-- `tools/cast/verify.mjs` proves both performed scripts are the source text, letter for letter.
+- `tools/cast/verify.mjs` proves all 11 performed scripts are the source text, letter for letter.
 - Eight reviews by a fresh AI agent acting as a first-time judge. The eighth found nothing important. The final build only adds fixes for its minor points and has not had a ninth review.
 
 ## Decisions I made
@@ -51,11 +59,12 @@ A browser plays audio into the page in place of a microphone, and the page talks
 - **The Odia opening scene starts you as the grandmother.** Rebati's own lines there were too far apart. You can still pick Rebati.
 - **Printed oddities are kept:** के पैसे, पाठ for आठ, ପାଟ and others.
 - **Limits:** 480 seconds of listening per visitor per day, 90 minutes a day for everyone, 60,000 seconds ever (testing has used part of it).
-- **Not built:** a third story, and two friends taking two parts.
+- **Not built:** two friends taking two parts.
 
 ## Known weaknesses
 
 - Tested only with synthetic readers. Real hesitation, accents and room noise are untested.
+- The nine new languages are barely tested, their acceptance rule is unmeasured, and no native speaker has checked their meanings or romanization. Telugu, Kannada, Marathi and Punjabi use older or literary language.
 - Not tried on a real iPhone or Android phone.
 - Word meanings are machine-written and proofread by an AI, not a native speaker. Expect mistakes, mostly in Odia.
 - A mumbled Odia line may be accepted.
@@ -67,4 +76,4 @@ A browser plays audio into the page in place of a microphone, and the page talks
 
 - `caffeinate` (ends by itself around 27 December; this Mac is already set never to sleep, so the check-ins don't depend on it).
 - The recorder on 127.0.0.1:8787.
-- Daily check-ins scheduled into this thread for 26–29 December at 11:00 IST. They do a cheap live check, not full test passes.
+- Daily check-ins scheduled into this thread for 26–29 December at 11:00 IST. They make no paid Sarvam calls.

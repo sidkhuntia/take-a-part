@@ -71,6 +71,7 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 - [x] Tests: final build 7bb027cb passed two full live runs in a row (passes 11 and 12, 86/86 each, 165 lines, 0 retries)
 - [x] Fresh judge review with nothing important: review 8, on build 932d89b4. The build after it (7bb027cb) only takes its minor points (long pauses trimmed from takes, select/summary/Slower styling, skip button threshold, short screens). Reviews 1-7 found waits, double taps, romanization, shifted word meanings, slow readers cut off, lookup losing the reading, long Odia gap: all fixed
 - [x] README, demo script (docs/), social posts, feedback draft
-- [ ] Extras, not built (credit budget): third story, two readers taking two parts
+- [x] 26 Dec, owner asked for as many languages as possible including English, with 100 credits for all new paid calls: nine short scenes added (bn ta te mr gu kn ml pa en), deployed (efd08c4). One live line per story accepted (11/11). Spent ~37 of 100. No full test passes
+- [ ] Extras, not built: two readers taking two parts
 - [x] Leaderboard "Send update" sent 25 Dec, accepted for review. Post links still to submit when the owner shares them
 - [x] HANDOFF.md written, loop stopped. Credits: ~351 of 400 used (Indus balance 748.83)
