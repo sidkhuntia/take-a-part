@@ -25,6 +25,47 @@ export const BOOKS = [
   ['magi', 'English', 'The Gift of the Magi', 'O. Henry'],
 ];
 
+// Names as Wikidata gives them in each language; a picture where Commons has a free one
+// (public/authors/credits.txt).
+export const AUTHORS = {
+  premchand: { native: 'प्रेमचंद', picture: true, ink: true }, // a drawing on white, blended differently
+  fakir: { native: 'ଫକୀର ମୋହନ ସେନାପତି', picture: true },
+  upendra: { native: 'উপেন্দ্রকিশোর রায়চৌধুরী', picture: true },
+  tagore: { native: 'রবীন্দ্রনাথ ঠাকুর', picture: true },
+  bharati: { native: 'சுப்பிரமணிய பாரதி', picture: true },
+  kalki: { native: 'கல்கி', picture: true },
+  gurajada: { native: 'గురజాడ అప్పారావు', picture: true },
+  school: { native: 'School reader', about: 'Bombay, 1907', badge: '1907' },
+  gijubhai: { native: 'ગિજુભાઈ બધેકા' },
+  panje: { native: 'ಪಂಜೆ ಮಂಗೇಶರಾವ್' },
+  aesop: { native: 'ഈസോപ്പ്', picture: true },
+  tolstoy: { native: 'ਲਿਉ ਤਾਲਸਤਾਏ', picture: true },
+  carroll: { native: 'Lewis Carroll', picture: true },
+  baum: { native: 'L. Frank Baum', picture: true },
+  henry: { native: 'O. Henry', picture: true },
+};
+
+// id: [author, cover colour (dark enough for white text), the letter on the cover if not the title's first]
+const COVERS = {
+  idgah: ['premchand', '#0d5b47'], panch: ['premchand', '#b83a24'], bade: ['premchand', '#23399f'], bail: ['premchand', '#7d5200'],
+  rebati: ['fakir', '#76193a'], patent: ['fakir', '#075f73'],
+  tuntuni: ['upendra', '#8f4700'], kabuli: ['tagore', '#4a5a10'],
+  kavi: ['bharati', '#8c2f0b'], ponni: ['kalki', '#14543c'],
+  diddubatu: ['gurajada', '#123f6b'], kanya: ['gurajada', '#8f1d2c'],
+  sakhar: ['school', '#2f5d1e'], kagdo: ['gijubhai', '#005c5c'], koti: ['panje', '#7a3b10'], wolf: ['aesop', '#2c4a7c'], sawal: ['tolstoy', '#5c3a21'],
+  teaparty: ['carroll', '#8a1c4a', 'T'], oz: ['baum', '#14632f', 'Oz'], magi: ['henry', '#9a2a22', 'M'],
+};
+
+const first = (text) => (Intl.Segmenter ? [...new Intl.Segmenter().segment(text)][0].segment : [...text][0]);
+
+/** How a book looks on the shelf. A reader's own page is not on it and keeps the app's colour. */
+export function coverOf(id) {
+  const book = BOOKS.find((b) => b[0] === id);
+  if (!book) return null;
+  const [author, colour, letter] = COVERS[id];
+  return { author, colour, letter: letter || first(book[2]), ...AUTHORS[author] };
+}
+
 const PROBLEMS = {
   cap_visitor: 'You’ve used today’s new voices. Lines voiced before still play, and you can read on.',
   cap_day: 'New voices for these scenes are used up for today. Idgah and Rebati have all theirs.',

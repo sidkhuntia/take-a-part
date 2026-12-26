@@ -39,12 +39,12 @@ const last = {}; // view -> the last result, so reading it again costs nothing
 /** True while one of these screens is showing, so the start screen doesn't draw over it. */
 export const ownShowing = () => view !== null;
 
-/** The two buttons on the start screen. */
-export const ownEntry = () => `<div class="own-entry">
-  <button data-own="page">Read your own page</button>
-  <button data-own="tell">Say it, then read it</button>
-  <button data-own="text">Paste text or open a book file</button>
-</div>`;
+/** The three ways to bring your own, along the bottom of the shelf. */
+export const ownEntry = () => `<nav class="own-entry" aria-label="Bring your own">
+  <button data-own="page">${icon.camera}Photo of a page</button>
+  <button data-own="text">${icon.file}Text or a book</button>
+  <button data-own="tell">${icon.mic}Your own words</button>
+</nav>`;
 
 async function call(path, init) {
   let res;

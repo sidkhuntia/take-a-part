@@ -1,0 +1,66 @@
+Author pictures, all from Wikimedia Commons. Each was cropped and turned to greyscale.
+
+Premchand
+  By: Super nabla
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:Prem%C4%89and.jpg
+
+Fakir Mohan Senapati
+  By: Troubadorian
+  Licence: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Fakir_Mohan_Senapati.jpg
+
+Upendrakishore Ray Chowdhury
+  By: unknown
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:Upendrokishor-ray.gif
+
+Rabindranath Tagore
+  By: Generalstabens litografiska anstalt
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg
+
+Subramania Bharati
+  By: unknown
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:Subramanya_Bharathi.jpg
+
+Kalki
+  By: India Post, Government of India
+  Licence: GODL-India
+  https://commons.wikimedia.org/wiki/File:Kalki_Krishnamurthy_1999_stamp_of_India.jpg
+
+Gurajada Apparao
+  By: India Post, Government of India
+  Licence: GODL-India
+  https://commons.wikimedia.org/wiki/File:Gurajada_Apparao_2013_stamp_of_India.jpg
+
+Aesop (a bust)
+  By: user:shakko
+  Licence: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Aesop_pushkin01.jpg
+
+Leo Tolstoy
+  By: Sergei Prokudin-Gorskii
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:L.N.Tolstoy_Prokudin-Gorsky.jpg
+
+Lewis Carroll
+  By: Lewis Carroll
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:LewisCarrollSelfPhoto.jpg
+
+L. Frank Baum
+  By: George Steckel
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:L._Frank_Baum_(1911).jpg
+
+O. Henry
+  By: W.M. Vanderweyde, New York
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:William_Sydney_Porter_by_doubleday.jpg
+
+Licences: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ (the cropped copies are shared under the same licence).
+GODL-India is the Government Open Data Licence of India: https://data.gov.in/government-open-data-license-india
+
+Author names in each script are from Wikidata (CC0).

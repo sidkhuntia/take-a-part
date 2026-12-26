@@ -602,11 +602,16 @@ const cases = {
   },
   async 'home: stories, scenes and parts'() {
     const { browser, page, problems } = await open();
-    await page.waitForSelector('[data-act="start"]');
+    await page.waitForSelector('[data-book="idgah"]');
     assert(await page.getAttribute('[data-story="idgah"]', 'aria-pressed') === 'true', 'Hindi is not the default');
     assert((await page.getAttribute('[data-part="hamid"]', 'aria-checked')) === 'true', 'Hamid is not the default part');
+    // a language puts its shelves first; a cover opens the book, and back returns to the shelf
     await page.click('[data-story="rebati"]');
+    await page.click('[data-book="rebati"]');
     await page.waitForSelector('[data-part="grandmother"][aria-checked="true"]');
+    await page.click('[data-act="shelf"]');
+    await page.waitForSelector('[data-book="rebati"]');
+    await page.click('[data-book="rebati"]');
     await page.selectOption('#scene', 'news');
     await page.waitForSelector('[data-part="villager"]');
     await page.click('[data-part="villager"]');
@@ -645,7 +650,8 @@ const overflow = (page) => page.evaluate(() => {
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`page is ${document.documentElement.scrollWidth}px wide`);
   for (const el of document.querySelectorAll('h1,h2,p,button,select,span,strong,small,label,summary,li')) {
     const r = el.getBoundingClientRect();
-    if (!r.width) continue;
+    // the language row scrolls sideways, and a cover's big letter runs off it on purpose
+    if (!r.width || el.closest('.langs') || el.matches('.cover')) continue;
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off screen: ${el.textContent.trim().slice(0, 40)}`);
     if (!['inline'].includes(getComputedStyle(el).display) && el.scrollWidth > el.clientWidth + 2) out.push(`clipped: ${el.textContent.trim().slice(0, 40)}`);
     if (parseFloat(getComputedStyle(el).fontSize) < 13) out.push(`small text: ${el.textContent.trim().slice(0, 40)}`);
@@ -679,8 +685,10 @@ async function layout([label, viewport, mobile]) {
         await check(`${id} turn`);
         await page.screenshot({ path: `${shots}/${label}-${id}-turn.png` });
         // the longest word in the scene is the worst case for the sheet
-        const longest = await page.evaluate(() => { const all = [...document.querySelectorAll('.w')]; return all.indexOf(all.reduce((a, b) => (b.textContent.length > a.textContent.length ? b : a))); });
-        await page.locator('.w').nth(longest).click();
+        // (of the words on show: what comes after your turn is hidden until then)
+        const seen = '.slot .w, .line:not(.after) .w';
+        const longest = await page.evaluate((q) => { const all = [...document.querySelectorAll(q)]; return all.indexOf(all.reduce((a, b) => (b.textContent.length > a.textContent.length ? b : a))); }, seen);
+        await page.locator(seen).nth(longest).click();
         await page.waitForSelector('dialog[open]');
         await check(`${id} sheet`);
         await page.screenshot({ path: `${shots}/${label}-${id}-sheet.png` });

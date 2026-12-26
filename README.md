@@ -82,6 +82,8 @@ The nine newer scenes ship as text only. Their voices and word meanings are made
 
 Your own text: a pasted or opened passage (up to about 900 characters) goes through the same path as a photographed page, without the photograph: Prism checks it, 105B labels who speaks, Bulbul voices each line as it is heard. A PDF page is drawn on the phone (with pdf.js) and read by Document AI like a photo, which handles Indian scripts better than a PDF's text layer.
 
+The shelf, the book page and the stage are plain HTML and CSS (`public/js/app.js`). Titles use a condensed cut of Anek trimmed to the letters on the shelf (`tools/fonts.py`); author pictures are from Wikimedia Commons (`public/authors/credits.txt`).
+
 ## The story text is the author's, to the letter
 
 `tools/fetch_sources.py` downloads every story from Wikisource (page, revision and checksum are recorded in `sources/sources.json`). The performed script is a list of exact slices of that file, and `tools/cast/verify.mjs` fails the deploy if anything is invented, dropped or reordered. Printed oddities are kept rather than "corrected". The nine short scenes are unbroken excerpts between a recorded start and end; the few fixes (picture captions, a word broken across a line) are listed in `sources/sources.json`.
@@ -181,4 +183,4 @@ It reads the test key from `~/.config/take-a-part/test.key`. The nine short scen
 
 ## Credits and licences
 
-The original works are in the public domain. Transcriptions and the Malayalam translation are from Wikisource, CC BY-SA 4.0; each story's page and licence are recorded in `sources/sources.json`. Typeface: Anek by Ek Type, SIL Open Font License. PDF pages are drawn with [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0). Voices, listening and language models by [Sarvam AI](https://www.sarvam.ai).
+The original works are in the public domain. Transcriptions and the Malayalam translation are from Wikisource, CC BY-SA 4.0; each story's page and licence are recorded in `sources/sources.json`. Typeface: Anek by Ek Type, SIL Open Font License. Author pictures are from Wikimedia Commons, each with its licence in `public/authors/credits.txt`. PDF pages are drawn with [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0). Voices, listening and language models by [Sarvam AI](https://www.sarvam.ai).

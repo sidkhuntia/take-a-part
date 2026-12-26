@@ -8,9 +8,17 @@
 
 The leaderboard update was sent on 25 December and accepted for review (about 3 hours). It contained your registered email, the repo link, the live link and three products: Sarvam 105B, Saaras and Bulbul. Name, team, Discord and demo video were left blank.
 
+## Added 26 December: the shelf design
+
+You picked design B. A phone now has three screens: the shelf (books under their authors' pictures, your language first), the book (scene and part) and the stage, where your line moves into a large panel in the book's colour. A wide window shows the shelf and the book side by side.
+
+- **After adding a book or author,** run `uv run --with fonttools --with brotli --with uharfbuzz python tools/fonts.py`. The title font keeps only the letters on the shelf.
+- **Pictures** are from Wikimedia Commons; credits are in `public/authors/credits.txt`. Gijubhai Badheka, Panje Mangesha Rao and the 1907 school reader have none.
+- **Tested** with listening and paid calls faked, in Chromium and WebKit: **not on a real phone**, and no real reading has gone through the new panel.
+
 ## Added 26 December: a shelf of books, and import
 
-- **Nine new scenes** (three Premchand, Fakir Mohan, Tagore, Kalki, Gurajada, Baum, O. Henry), chosen under "Choose a book". Voices are made on first listen and kept (`worker/books.js`), capped at 6 credits per visitor per day, 15 a day, 40 ever. To see the total: the `bookEver` field of `/api/usage`.
+- **Nine new scenes** (three Premchand, Fakir Mohan, Tagore, Kalki, Gurajada, Baum, O. Henry), chosen from the shelf. Voices are made on first listen and kept (`worker/books.js`), capped at 6 credits per visitor per day, 15 a day, 40 ever. To see the total: the `bookEver` field of `/api/usage`.
 - **Paste text or open a .txt, EPUB or PDF**, then pick a passage and a part. Uses the own-page caps, plus 6 texts per visitor per day.
 - **Not tested:** a real phone, a real published EPUB or a scanned PDF, and the new caps at their daily and lifetime limits. No native speaker has checked the speaker labels or the voices of the new scenes.
 

@@ -2,8 +2,8 @@ import { tokens, bare, fold, similar, judge, ACCEPT } from './follow.js';
 import { unlockAudio, askForMic, openTurn, dialAhead, micAhead, dropAhead } from './mic.js';
 import { take, wav, joinClips } from './wav.js';
 import { setupOwn, ownEntry, ownShowing } from './own.js';
-import { BOOKS, attachBook } from './shelf.js';
-import { icon, eq, ear, score, excerpt, marked } from './view.js';
+import { BOOKS, attachBook, coverOf } from './shelf.js';
+import { icon, eq, score, excerpt, marked } from './view.js';
 
 const app = document.querySelector('#app');
 const sheet = document.querySelector('#word');
@@ -20,10 +20,13 @@ const CODE = Object.fromEntries([['Hindi', 'hi'], ['Odia', 'od', 'or'], ['Bengal
   .map(([name, listen, tag = listen]) => [name, { listen, tag }]));
 const PLURAL = new Set(['villager', 'chicks']); // "are reading"
 const MAX_TURN_MS = 85000; // a slow reader on a long line; the relay stops at 90 s
-const COLOURS = ['#9a3412', '#0f6b52', '#7a2e86', '#8a1c4a', '#1d5a8f', '#6e5300', '#4a5a12'];
 
 const stories = {};
-const choice = { story: 'idgah', scene: null, as: null };
+// view: on a phone the shelf and the chosen book are two screens; a wide window shows both
+// lang: whose shelves come first; it stays put when a book in another language is opened
+const choice = { story: 'idgah', scene: null, as: null, view: 'shelf', lang: 'Hindi' };
+let shelfAt = 0; // where the shelf was scrolled to when a book was opened
+const wide = matchMedia('(min-width: 900px)');
 let S = null; // the scene being performed
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -125,21 +128,83 @@ function wait4(story, sceneId, part) {
   if (seconds < 45) return `you start after ${Math.max(5, Math.round(seconds / 5) * 5)} s`;
   return `you start after ${Math.round(seconds / 60)} min`;
 }
-/** The language's books to choose from, or just the title where there is one. */
-function shelfOf(story, tag) {
-  const books = BOOKS.filter((b) => b[1] === story.language);
-  const about = `${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}, in ${esc(story.language)}`;
-  if (books.length < 2) return `<div class="story"><h2 lang="${tag}">${esc(story.native)}</h2><p>${about}</p></div>`;
-  return `<div class="story">
-    <h2 id="book-label">Choose a book</h2>
-    <div class="books" role="radiogroup" aria-labelledby="book-label">
-      ${books.map(([id, , native, author]) => `<button class="book" role="radio" aria-checked="${id === story.id}" data-book="${id}"><b lang="${tag}">${esc(native)}</b><small>${esc(author)}</small></button>`).join('')}
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** A language's books, in shelves headed by their authors. */
+function shelvesOf(language, open) {
+  const tag = CODE[language].tag;
+  const by = new Map();
+  for (const b of BOOKS) if (b[1] === language) {
+    const look = coverOf(b[0]);
+    if (!by.has(look.author)) by.set(look.author, { look, name: b[3], books: [] });
+    by.get(look.author).books.push(b);
+  }
+  return [...by.values()].map(({ look, name, books }) => `<section class="shelf"${books.length > 2 ? ' data-wide' : ''}>
+    <div class="author">
+      ${look.picture ? `<img src="/authors/${look.author}.jpg" alt="" width="56" height="56" loading="lazy">` : `<i aria-hidden="true">${look.badge || look.letter}</i>`}
+      <div><h2 lang="${tag}">${esc(look.native)}</h2><p>${look.about ? `${look.about}, ` : look.native === name ? '' : `${esc(name)}, `}${count(books.length, 'story', 'stories')}</p></div>
     </div>
-    <p>${about}</p>
-  </div>`;
+    <div class="covers">${books.map(([id, , native]) => {
+      const cover = coverOf(id);
+      return `<button class="cover" data-book="${id}" aria-current="${id === open}" style="--c:${cover.colour}"><b lang="${tag}">${esc(native)}</b><i aria-hidden="true" lang="${tag}">${cover.letter}</i></button>`;
+    }).join('')}</div>
+  </section>`).join('');
 }
+/** The chosen language's shelves first, then the rest of the library. */
+function library(open) {
+  const rest = LANGUAGES.map(([, , name]) => name).filter((name) => name !== choice.lang);
+  return `${shelvesOf(choice.lang, open)}<h2 class="others">In other languages</h2>${rest.map((name) => shelvesOf(name, open)).join('')}`;
+}
+
+/** The open book: who wrote it, which scene, and which part is yours. */
+function bookPage(story, tag) {
+  const { playable, parts } = settleChoice(story);
+  const scene = story.scenes.find((s) => s.id === choice.scene);
+  const look = coverOf(story.id);
+  const first = (part) => story.lines.find((l) => l.scene === scene.id && l.speaker === part).text;
+  const initial = (part) => [...(story.cast[part].native || story.cast[part].name)].slice(0, 1).join('');
+  return `<section class="choose" style="--c:${look.colour}">
+    <header class="hero">
+      <button class="back" data-act="shelf" aria-label="Back to the books">${icon.back}</button>
+      ${look.picture ? `<img src="/authors/${look.author}.jpg" alt=""${look.ink ? ' class="ink"' : ''}>` : `<i aria-hidden="true" lang="${tag}">${look.letter}</i>`}
+      <div class="title">
+        <h2 lang="${tag}"${story.native.length > 11 ? ' class="long"' : ''}>${esc(story.native)}</h2>
+        <p>${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}</p>
+      </div>
+    </header>
+    <div class="details">
+      <div class="field">
+        ${playable.length > 1 ? `${choice.next ? '<label for="scene">Next scene</label>' : ''}
+        <select id="scene"${choice.next ? '' : ' aria-label="Scene"'}>${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>${esc(scene.title)}</h3>`}
+        <p>${esc(scene.blurb)}</p>
+      </div>
+      <div class="field">
+        <h3 id="parts-label">Your part</h3>
+        <div class="parts" role="radiogroup" aria-labelledby="parts-label">
+          ${[...parts].map(([key, n]) => `<button class="part" role="radio" aria-checked="${key === choice.as}" data-part="${key}">
+            <i class="face" aria-hidden="true" lang="${tag}">${esc(initial(key))}</i>
+            <span><b lang="${tag}">${esc(story.cast[key].native || '')}</b> ${esc(story.cast[key].name)}</span><small>${count(n, 'line')}, ${wait4(story, scene.id, key)}</small>${key === choice.as ? `<span class="first" lang="${tag}">${esc(excerpt(first(key)))}</span>` : ''}</button>`).join('')}
+        </div>
+      </div>
+      <details>
+        <summary>Your voice, and where the stories come from</summary>
+        <p>While it is your turn, your voice goes to Sarvam AI's speech-to-text so the page can follow your reading. Nobody is graded. The recording for the replay stays in this tab and is gone when you close it.</p>
+        <p>Story text is verbatim from Wikisource: <a href="${esc(story.source)}" target="_blank" rel="noopener" lang="${tag}">${esc(story.native)}</a> (a public domain work; transcription CC BY-SA 4.0).</p>
+        <p>Voices, listening and word meanings are by Sarvam. Meanings are machine-written and can be wrong. <a href="https://github.com/sidkhuntia/take-a-part" target="_blank" rel="noopener">Code on GitHub</a>.</p>
+      </details>
+    </div>
+    <div class="start">
+      <button class="primary" data-act="start">Start as ${esc(story.cast[choice.as].name)}</button>
+      <p>AI voices read the story and wait while you read your lines.</p>
+    </div>
+  </section>`;
+}
+
+/** The address says what is on screen, so a reload or a shared link opens the same thing. */
 function remember() {
-  history.replaceState(history.state, '', `?${new URLSearchParams({ story: choice.story, scene: choice.scene, as: choice.as })}`);
+  const query = choice.view === 'book' ? `?${new URLSearchParams({ story: choice.story, scene: choice.scene, as: choice.as })}`
+    : choice.lang === 'Hindi' ? location.pathname : `?${new URLSearchParams({ lang: choice.lang })}`;
+  history.replaceState(history.state, '', query);
 }
 
 async function home(focus) {
@@ -154,51 +219,38 @@ async function home(focus) {
     return;
   }
   if (S || ownShowing()) return;
-  const { playable, parts } = settleChoice(story);
-  const scene = story.scenes.find((s) => s.id === choice.scene);
   const tag = CODE[story.language].tag;
   document.title = 'Take a Part: you speak it, now read it';
-  const first = (part) => story.lines.find((l) => l.scene === scene.id && l.speaker === part).text;
+  theme();
   app.innerHTML = `
-  <div class="home">
-    <div class="intro">
-      <header class="brand">
+  <div class="home library" data-view="${choice.view}">
+    <header class="masthead">
+      <div class="brand">
         <h1>Take a Part</h1>
-        <p>You speak it. <mark>Now read it.</mark></p>
-      </header>
-      <div class="langs" role="group" aria-label="Language">
-        ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${name === story.language}" aria-label="${name}"><span lang="${CODE[name].tag}">${native}</span>${native === name ? '' : `<small>${name}</small>`}</button>`).join('')}
+        <p>You speak it. Now read it.</p>
       </div>
       ${ownEntry()}
+      <div class="langs" role="group" aria-label="Language">
+        ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${name === choice.lang}" aria-label="${name}"><span lang="${CODE[name].tag}">${native}</span></button>`).join('')}
+      </div>
+    </header>
+    <div class="shelves">
+      <div class="racks">${library(story.id)}</div>
+      <p class="credit">Author pictures from Wikimedia Commons. <a href="/authors/credits.txt">Who made them, and their licences</a>.</p>
     </div>
-    <div class="pick">
-      ${shelfOf(story, tag)}
-      <div class="field">
-        ${playable.length > 1 ? `${choice.next ? '<label for="scene">Next scene</label>' : ''}
-        <select id="scene"${choice.next ? '' : ' aria-label="Scene"'}>${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>${esc(scene.title)}</h3>`}
-        <p class="blurb">${esc(scene.blurb)}</p>
-      </div>
-      <div class="field">
-        <h2 id="parts-label">Your part</h2>
-        <div class="parts" role="radiogroup" aria-labelledby="parts-label">
-          ${[...parts].map(([key, n]) => `<button class="part" role="radio" aria-checked="${key === choice.as}" data-part="${key}">
-            <span><b lang="${tag}">${esc(story.cast[key].native || '')}</b> ${esc(story.cast[key].name)}</span><small>${n} ${n === 1 ? 'line' : 'lines'}, ${wait4(story, scene.id, key)}</small>${key === choice.as ? `<span class="first" lang="${tag}"><mark>${esc(excerpt(first(key)))}</mark></span>` : ''}</button>`).join('')}
-        </div>
-      </div>
-      <div class="start">
-        <button class="primary" data-act="start">Start as ${esc(story.cast[choice.as].name)}</button>
-        <p>AI voices read the story and wait while you read your lines.</p>
-      </div>
-      <details>
-        <summary>Your voice, and where the stories come from</summary>
-        <p>While it is your turn, your voice goes to Sarvam AI's speech-to-text so the page can follow your reading. Nobody is graded. The recording for the replay stays in this tab and is gone when you close it.</p>
-        <p>Story text is verbatim from Wikisource: <a href="${esc(story.source)}" target="_blank" rel="noopener" lang="${tag}">${esc(story.native)}</a> (a public domain work; transcription CC BY-SA 4.0).</p>
-        <p>Voices, listening and word meanings are by Sarvam. Meanings are machine-written and can be wrong. <a href="https://github.com/sidkhuntia/take-a-part" target="_blank" rel="noopener">Code on GitHub</a>.</p>
-      </details>
-    </div>
+    ${bookPage(story, tag)}
   </div>`;
+  const langs = app.querySelector('.langs');
+  const on = langs.querySelector('[aria-pressed="true"]');
+  langs.scrollLeft = on.offsetLeft - (langs.clientWidth - on.offsetWidth) / 2;
   remember();
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
+}
+
+/** The browser's own bar takes the colour of the book being read. */
+function theme(colour) {
+  document.querySelector('meta[name="theme-color"]').content = colour || '#ffffff';
+  app.style.setProperty('--c', colour || 'var(--accent)');
 }
 
 /* ---------- the scene ---------- */
@@ -219,7 +271,7 @@ function lineHtml(line, prev) {
     html += `${esc(token.slice(0, Math.max(from, 0)))}<span class="w" role="button" tabindex="0" data-i="${word++}">${esc(shown)}</span>${from < 0 ? '' : esc(token.slice(from + core.length))}`;
   }
   html += esc(line.text.slice(at));
-  const who = prev?.speaker === line.speaker ? '' : `<span class="who" ${mine || line.speaker === 'narrator' ? '' : `style="color:${S.colours[line.speaker]}"`}>${esc(cast.name)}${mine ? ' (you)' : ''}</span>`;
+  const who = prev?.speaker === line.speaker ? '' : `<span class="who">${esc(cast.name)}${mine ? ' (you)' : ''}</span>`;
   return `<li class="line${mine ? ' mine' : ''}${line.speaker === 'narrator' ? ' narration' : ''}" data-n="${line.n}">${who}<p class="text" lang="${S.tag}">${html}</p></li>`;
 }
 
@@ -229,13 +281,13 @@ async function start() {
   const story = stories[choice.story];
   const scene = story.scenes.find((s) => s.id === choice.scene);
   const lines = story.lines.filter((l) => l.scene === scene.id);
-  const colours = {};
-  Object.keys(story.cast).filter((k) => k !== 'narrator').forEach((k, i) => { colours[k] = COLOURS[i % COLOURS.length]; });
   const { listen, tag } = CODE[story.language];
-  S = { story, scene, lines, me: choice.as, colours, listen, tag, i: 0, run: 0, mode: 'opening', takes: new Map(), replay: false, session: null, micOk: true, slow: remembered() };
+  S = { story, scene, lines, me: choice.as, listen, tag, slot: document.createElement('ol'), marks: [], i: 0, run: 0, mode: 'opening', takes: new Map(), replay: false, session: null, micOk: true, slow: remembered() };
   const mine = S;
   if (!history.state?.stage) history.pushState({ stage: true }, '');
   document.title = `${story.title}: ${scene.title}`;
+  theme(coverOf(story.id)?.colour);
+  S.slot.className = 'slot';
   app.innerHTML = `
     <header class="bar">
       <button class="quiet back" data-act="leave" aria-label="Back to the stories">${icon.back}</button>
@@ -244,7 +296,7 @@ async function start() {
       <span class="count"></span>
       ${score(lines, (l) => l.speaker === S.me)}
     </header>
-    <ol class="script">${lines.map((l, i) => lineHtml(l, lines[i - 1])).join('')}</ol>
+    <ol class="script">${scene.blurb ? `<li class="about">${esc(scene.blurb)}</li>` : ''}${lines.map((l, i) => lineHtml(l, lines[i - 1])).join('')}</ol>
     <div class="dock"><p class="notice" role="status" hidden></p><div></div></div>`;
   scrollTo(0, 0);
   dock('<p class="status">Allow the microphone so the story can hear your lines.</p>');
@@ -269,6 +321,7 @@ function leave() {
   if (sheet.open) sheet.close();
   const { story } = S;
   S = null;
+  theme();
   if (story.back) story.back();
   else home();
 }
@@ -287,7 +340,40 @@ function dock(html, focus, mode = '') {
   const had = el.contains(document.activeElement);
   el.style.minHeight = '';
   el.innerHTML = html;
+  if (mode === 'turn' || mode === 'got') raise(el);
+  else lower();
   if (focus && had) el.querySelector('.primary')?.focus({ preventScroll: true });
+}
+/** On your turn the line itself moves down into the panel, where it is set large and still tappable. */
+function raise(el) {
+  let line = S.slot.firstElementChild;
+  if (line && +line.dataset.n !== S.lines[S.i].n) { lower(); line = null; }
+  if (!line) {
+    line = lineEl(S.lines[S.i]);
+    if (!line) return;
+    const length = S.lines[S.i].text.length;
+    S.slotAt = [...line.parentElement.children].indexOf(line);
+    line.dataset.size = length <= 30 ? 'short' : length <= 90 ? 'medium' : 'long';
+    S.slot.append(line);
+  }
+  const status = el.querySelector('.status');
+  if (status) status.after(S.slot);
+  else el.prepend(S.slot);
+  // the lines already read sit just above the panel
+  const mine = S;
+  requestAnimationFrame(() => {
+    if (S !== mine || !S.slot.isConnected) return;
+    const before = app.querySelector('.script').children[S.slotAt - 1];
+    if (!before) return scrollTo(0, 0);
+    scrollBy({ top: before.getBoundingClientRect().bottom - app.querySelector('.dock').getBoundingClientRect().top + 10, behavior: calm() ? 'auto' : 'smooth' });
+  });
+}
+function lower() {
+  const line = S.slot.firstElementChild;
+  if (!line) return;
+  const list = app.querySelector('.script');
+  list.insertBefore(line, list.children[S.slotAt] || null);
+  S.slot.remove();
 }
 const button = ([act, label, primary], art = '') => `<button data-act="${act}"${primary ? ' class="primary"' : ''}>${art}${label}</button>`;
 const buttons = (...list) => `<div class="row">${list.map((b) => button(b)).join('')}</div>`;
@@ -307,6 +393,7 @@ function show(i) {
   app.querySelectorAll('.line').forEach((el, k) => {
     el.classList.toggle('now', k === i);
     el.classList.toggle('done', k < i);
+    el.classList.toggle('after', k > i);
   });
   app.querySelector('.count').textContent = `${Math.min(i + 1, S.lines.length)} of ${S.lines.length}`;
   drawScore(i);
@@ -322,6 +409,7 @@ function go(i) {
   S.session?.cancel();
   S.session = null;
   stopPlayer();
+  lower(); // before the lines are counted again
   S.i = i;
   S.run++;
   if (i >= S.lines.length) return finish();
@@ -410,9 +498,12 @@ const LISTENING = '<strong>Listening.</strong> Take your time.';
 
 function turnDock(status) {
   dock(`<p class="status" role="status">${status}</p>
-    ${ear}
-    ${buttons(['hear', 'Hear it'], ['again', 'Retry'], ['skip', 'Skip'], ['done', 'Done', true])}
-    <p class="hint">Stuck on a word? Tap it.</p>`, true, 'turn');
+    <div class="keys">
+      <button data-act="hear">${icon.speaker}Hear it</button>
+      <button data-act="done" class="primary rec"><span>${icon.mic}</span>Done</button>
+      <button data-act="skip">${icon.next}Skip</button>
+    </div>
+    <p class="hint">Stuck on a word? Tap it. <button data-act="again">Retry</button></p>`, true, 'turn');
 }
 
 function micOff() {
@@ -425,6 +516,12 @@ function micOff() {
 function mark(heard) {
   const el = lineEl(S.lines[S.i]);
   el?.querySelectorAll('.w').forEach((w, k) => w.classList.toggle('heard', !!heard[k]));
+  // a long line scrolls inside the panel: keep the last word heard in sight
+  const last = el && S.slot.contains(el) && [...el.querySelectorAll('.w.heard')].at(-1);
+  if (last) {
+    const box = S.slot.getBoundingClientRect(), word = last.getBoundingClientRect();
+    if (word.bottom > box.bottom - 8 || word.top < box.top) S.slot.scrollTop += word.top - box.top - box.height / 3;
+  }
 }
 
 async function turn() {
@@ -469,7 +566,7 @@ async function turn() {
           // say at once that they are heard; the words take a moment longer to light up
           if (S.mode === 'listening' && t.voiced === 200 && !t.text) status('<strong>I can hear you.</strong> Keep going.');
         }
-        app.querySelector('.ear')?.style.setProperty('--level', Math.min(1, rms * 9).toFixed(2));
+        app.querySelector('.rec')?.style.setProperty('--level', Math.min(1, rms * 9).toFixed(2));
       },
       onLive(live, reason) {
         if (!S || run !== S.run) return;
@@ -592,7 +689,7 @@ async function accept() {
 function finish() {
   dropAhead();
   S.mode = 'finished';
-  app.querySelectorAll('.line').forEach((el) => { el.classList.remove('now', 'done'); });
+  app.querySelectorAll('.line').forEach((el) => { el.classList.remove('now', 'done', 'after'); });
   drawScore(S.lines.length);
   app.querySelector('.count').textContent = '';
   const n = S.takes.size;
@@ -753,8 +850,25 @@ sheet.addEventListener('close', () => {
 
 /* ---------- input ---------- */
 
+async function openBook(id) {
+  const narrow = !wide.matches;
+  if (narrow) {
+    shelfAt = scrollY;
+    history.pushState({ book: true }, '');
+  }
+  Object.assign(choice, { story: id, scene: null, as: null, next: false, view: 'book' });
+  await home(narrow ? '.choose .back' : `[data-book="${id}"]`);
+  if (narrow) scrollTo(0, 0);
+}
+async function showShelf() {
+  choice.view = 'shelf';
+  await home(`[data-book="${choice.story}"]`);
+  scrollTo(0, shelfAt);
+}
+
 const actions = {
   start,
+  shelf: () => (history.state?.book ? history.back() : showShelf()),
   reload: () => location.reload(),
   leave: () => sureToLeave(() => history.back()),
   pace(button) {
@@ -820,9 +934,9 @@ app.addEventListener('click', (e) => {
   const word = e.target.closest('.w');
   if (word && S) return openWord(word);
   const story = e.target.closest('[data-story]');
-  if (story) { choice.story = story.dataset.story; choice.scene = choice.as = null; return home(`[data-story="${choice.story}"]`); }
+  if (story) { choice.story = story.dataset.story; choice.scene = choice.as = null; choice.view = 'shelf'; choice.lang = BOOKS.find((b) => b[0] === choice.story)[1]; return home(`[data-story="${choice.story}"]`); }
   const book = e.target.closest('[data-book]');
-  if (book) { choice.story = book.dataset.book; choice.scene = choice.as = null; choice.next = false; return home(`[data-book="${choice.story}"]`); }
+  if (book) return openBook(book.dataset.book);
   const part = e.target.closest('[data-part]');
   if (part) { choice.as = part.dataset.part; return home(`[data-part="${choice.as}"]`); }
   const act = e.target.closest('[data-act]');
@@ -846,11 +960,18 @@ addEventListener('popstate', () => {
     if (sheet.open && S.then) return sheet.close();
     return sureToLeave(() => history.back());
   }
-  leave();
+  if (S) return leave();
+  if (ownShowing()) return; // own.js looks after its own screens
+  if (history.state?.book) { choice.view = 'book'; home(); }
+  else if (!history.state) showShelf();
 });
 
 const params = new URLSearchParams(location.search);
+const spoken = BOOKS.find((b) => b[1] === params.get('lang'));
+if (spoken) choice.story = spoken[0];
 if (STORIES.includes(params.get('story'))) choice.story = params.get('story');
+choice.lang = BOOKS.find((b) => b[0] === choice.story)[1];
+if (params.has('story')) choice.view = 'book';
 choice.scene = params.get('scene');
 choice.as = params.get('as');
 
@@ -865,7 +986,7 @@ function perform(story, part) {
 setupOwn({
   root: app,
   languages: LANGUAGES.map(([, native, name]) => [CODE[name].listen, name, native]),
-  current: () => CODE[stories[choice.story]?.language]?.listen || 'hi',
+  current: () => CODE[choice.lang].listen,
   perform,
   home,
 });

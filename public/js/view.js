@@ -14,15 +14,12 @@ export const icon = {
   speaker: stroke('<path d="M4 9.5h3.5L13 5v14l-5.500-4.500H4z" fill="currentColor"/><path d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'),
   mic: stroke('<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/>'),
   tick: stroke('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),
+  camera: stroke('<path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>'),
+  file: stroke('<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>'),
 };
 
 /** Moving bars beside "is reading". No text, so the status still reads the same. */
 export const eq = '<i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>';
-
-/** The microphone and its level. Set --level (0 to 1) on .ear as sound arrives. */
-export const ear = `<div class="ear" aria-hidden="true"><span>${icon.mic}</span><div class="meter">${
-  Array.from({ length: 28 }, (_, k) => `<b style="--h:${(0.3 + 0.7 * Math.abs(Math.sin(k * 1.9 + 0.6))).toFixed(2)}"></b>`).join('')
-}</div></div>`;
 
 /** The whole scene as one strip: a mark per line, as long as the line, gold where the voice is the reader's. */
 export function score(lines, yours, at = -1, kind = '') {

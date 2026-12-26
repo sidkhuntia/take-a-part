@@ -1,9 +1,8 @@
 /* The "your own page / your own words" screens (js/own.js). Colours and sizes come from style.css. */
-.own-entry { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.own-entry button:last-child { grid-column: 1 / -1; }
-.own-entry button { padding: 6px 10px; line-height: 1.25; }
-
-.own-bar { grid-template-columns: auto 1fr; }
+.own-bar { grid-template-columns: auto 1fr; border-bottom: 1px solid var(--rule); }
+.bar.own-bar { background: var(--paper); color: var(--ink); }
+.bar.own-bar button:hover { background: var(--surface); }
+.bar.own-bar :focus-visible { outline-color: var(--c); }
 .home.own { gap: 16px; padding-bottom: 20px; }
 .own .notice { margin: 0; }
 .own-note { font-size: var(--small); color: var(--muted); }
