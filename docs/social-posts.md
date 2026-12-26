@@ -1,6 +1,6 @@
 # Social post drafts (for X)
 
-Two posts count on the leaderboard. Post them from your account, then submit each link with the "Send update" form on the hackathon page (or send the links to the agent thread). Attach the demo video, or a screenshot of a line lighting up.
+Up to 5 posts a day count on the leaderboard (checked 26 December). Post them from your account, then submit each link with the "Add a social post" form on the hackathon page (or send the links to the agent thread). Attach the demo video, or a screenshot of a line lighting up.
 
 ## Post 1: launch
 
