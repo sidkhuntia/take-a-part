@@ -3,7 +3,7 @@
 # run this again after adding a book or an author.
 #   uv run --with fonttools --with brotli --with uharfbuzz python tools/fonts.py
 # It ends by shaping every name with the trimmed file and the whole one, and stops if they differ.
-import io, re, subprocess, unicodedata, urllib.request
+import hashlib, io, re, subprocess, unicodedata, urllib.request
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
@@ -55,3 +55,10 @@ for name, (family, subset) in FAMILIES.items():
         if wrong:
             raise SystemExit(f'{out} draws these differently from the whole font: {wrong}')
         print(out, f'{len(mine)} names shape the same')
+
+# fonts are cached for a year, so a changed file needs a new address
+css = open('public/style.css').read()
+for name in FAMILIES:
+    digest = hashlib.sha256(open(f'public/fonts/tight-{name}.woff2', 'rb').read()).hexdigest()[:8]
+    css = re.sub(rf'/fonts/tight-{name}\.woff2(\?v=\w+)?\)', f'/fonts/tight-{name}.woff2?v={digest})', css)
+open('public/style.css', 'w').write(css)
