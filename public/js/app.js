@@ -1,5 +1,5 @@
-import { tokens, bare, judge, ACCEPT } from './follow.js';
-import { unlockAudio, askForMic, openTurn } from './mic.js';
+import { tokens, bare, fold, similar, judge, ACCEPT } from './follow.js';
+import { unlockAudio, askForMic, openTurn, dialAhead, micAhead, dropAhead } from './mic.js';
 import { take, wav, joinClips } from './wav.js';
 import { setupOwn, ownEntry, ownShowing } from './own.js';
 import { BOOKS, attachBook } from './shelf.js';
@@ -249,6 +249,7 @@ async function start() {
   scrollTo(0, 0);
   dock('<p class="status">Allow the microphone so the story can hear your lines.</p>');
   if (!story.voice) preload(lines);
+  if (lines[0].speaker === S.me) dialAhead(listen);
   navigator.wakeLock?.request('screen').then((l) => { if (S === mine) mine.lock = l; else l.release(); }).catch(() => {});
   mine.micOk = await askForMic();
   if (S !== mine) return;
@@ -261,6 +262,7 @@ function leave() {
   S.run++;
   clearInterval(S.timer);
   S.session?.cancel();
+  dropAhead();
   stopPlayer();
   S.lock?.release().catch(() => {});
   for (const t of S.takes.values()) URL.revokeObjectURL(t.url);
@@ -323,6 +325,7 @@ function go(i) {
   S.i = i;
   S.run++;
   if (i >= S.lines.length) return finish();
+  if (S.replay || S.lines[i].speaker !== S.me) dropAhead();
   show(i);
   const line = S.lines[i];
   if (line.speaker === S.me && !S.replay) turn();
@@ -349,6 +352,8 @@ async function speak() {
   const line = S.lines[S.i];
   S.mode = 'playing';
   playingDock();
+  const yoursNext = !S.replay && S.lines[S.i + 1]?.speaker === S.me && S.micOk;
+  if (yoursNext) getReady(run);
   const own = S.replay && S.takes.get(line.n)?.url;
   let url = own, problem = 'A line couldn’t be played. Check your connection; the story carries on in text.';
   if (!url) {
@@ -361,10 +366,34 @@ async function speak() {
   if (how === 'error') {
     notice(problem);
     await wait(Math.max(2, line.dur) * 1000);
-  } else if (how === 'ended') await wait(220);
+  } else if (how === 'ended') await wait(yoursNext ? 120 : 220);
   else return;
   // a pause pressed during the gap between lines holds the story here
   if (S && run === S.run && S.mode === 'playing') go(S.i + 1);
+}
+
+/**
+ * While the voice before your turn plays, get the turn ready: the listening connection a few
+ * seconds ahead, the microphone in the last second. Nothing is recorded or sent until the turn.
+ */
+function getReady(run) {
+  clearInterval(S.timer);
+  const mode = S.mode;
+  let dialled = false, opened = false;
+  S.timer = setInterval(() => {
+    if (!S || run !== S.run) return;
+    if (S.mode !== mode) { // paused, or a word looked up: the turn is no longer about to start
+      if (dialled || opened) dropAhead();
+      dialled = opened = false;
+      return;
+    }
+    // a phone may pause the voice when its microphone opens: carry on, or the story would stall
+    if (opened && player.paused && !player.ended) player.play().catch(() => {});
+    if (player.paused || !Number.isFinite(player.duration)) return;
+    const left = (player.duration - player.currentTime) / player.playbackRate;
+    if (!dialled && left < 3) { dialled = true; dialAhead(S.listen); }
+    if (!opened && left < 1) { opened = true; micAhead(); }
+  }, 100);
 }
 
 /* ---------- your turn ---------- */
@@ -407,6 +436,9 @@ async function turn() {
   mark(S.carry?.n === line.n ? S.carry.heard : []);
   notice(''); // a problem with the last reading shouldn't sit over this one
   turnDock('<strong>Your turn.</strong> Getting the microphone…');
+  // on your own page a voice takes a moment to make: start on the cast's next one while you read
+  const after = S.lines.slice(S.i + 1).find((l) => l.speaker !== S.me);
+  if (after) S.story.ahead?.(after).catch(() => {});
   // a word looked up mid-line: carry on from what was already read
   const carry = S.carry?.n === line.n ? S.carry : null;
   S.carry = null;
@@ -426,12 +458,17 @@ async function turn() {
         t.text = text;
         hit.forEach((h, k) => { t.heard[k] ||= h; });
         mark(t.heard);
-        if (S.mode === 'listening') app.querySelector('.status').innerHTML = LISTENING;
+        if (S.mode === 'listening') status(LISTENING);
       },
       onLevel(rms) {
         if (!S || run !== S.run) return;
         t.floor = Math.min(t.floor * 1.03 + 0.0002, rms);
-        if (rms > Math.max(0.014, t.floor * 3)) { t.voice = performance.now(); t.voiced += 100; }
+        if (rms > Math.max(0.014, t.floor * 3)) {
+          t.voice = performance.now();
+          t.voiced += 100;
+          // say at once that they are heard; the words take a moment longer to light up
+          if (S.mode === 'listening' && t.voiced === 200 && !t.text) status('<strong>I can hear you.</strong> Keep going.');
+        }
         app.querySelector('.ear')?.style.setProperty('--level', Math.min(1, rms * 9).toFixed(2));
       },
       onLive(live, reason) {
@@ -454,10 +491,24 @@ async function turn() {
   turnDock(t.text ? LISTENING : t.carry.length ? '<strong>Carry on</strong> from where you were.' : '<strong>Your turn.</strong> Read it aloud.');
   S.timer = setInterval(() => {
     if (ready(t)) return endTurn();
-    const status = app.querySelector('.status');
-    if (t.text && performance.now() - t.changed > 4000 && status) status.innerHTML = '<strong>Still listening.</strong> Tap Done when you’ve finished.';
+    const now = performance.now();
+    // Enough of the line is heard and they have gone quiet: point at Done, without moving on.
+    const finished = !!t.text && enough(t) && now - t.voice > 1500 && now - t.changed > 1500;
+    app.querySelector('[data-act="done"]')?.classList.toggle('ripe', finished);
+    if (finished) status('<strong>Finished?</strong> Tap Done.');
+    else if (t.text && now - t.changed > 4000) status('<strong>Still listening.</strong> Tap Done when you’ve finished.');
   }, 150);
 }
+
+/** Change the turn's message, only when it differs, so a screen reader isn't told twice. */
+function status(html) {
+  const el = app.querySelector('.status');
+  if (el && el.innerHTML !== html) el.innerHTML = html;
+}
+const enough = (t) => {
+  const n = t.want.length, count = t.heard.filter(Boolean).length;
+  return n <= 2 ? count >= 1 : count / n >= ACCEPT;
+};
 
 /**
  * Has the reader finished? Only hearing the last word ends a turn quickly. Until then someone may
@@ -472,9 +523,14 @@ function ready(t) {
   if (!t.text) return age > 22000;
   const n = t.want.length, count = t.heard.filter(Boolean).length, share = count / n;
   const onlyTinyMissed = t.want.every((w, k) => t.heard[k] || [...w].length <= 2);
-  if (t.heard[n - 1] && (share >= 0.8 || (share >= ACCEPT && onlyTinyMissed))) return (still > 900 && quiet > 600) || still > 2200;
-  const enough = n <= 2 ? count >= 1 : share >= ACCEPT;
-  const patience = Math.max(enough ? 12000 : 15000, Math.min(t.pause * 2, 25000));
+  if (t.heard[n - 1] && (share >= 0.8 || (share >= ACCEPT && onlyTinyMissed))) {
+    // Quicker still when what was heard ends on the whole last word and this reader hasn't been
+    // pausing mid-line: half a long word, or a slow reader, keeps the longer wait.
+    const tail = fold(bare(tokens(t.text).at(-1) || ''));
+    const sure = t.pause < 1200 && (n < 2 || t.heard[n - 2]) && similar(tail, fold(t.want[n - 1])) >= 0.8;
+    return (still > (sure ? 600 : 900) && quiet > (sure ? 500 : 600)) || still > 2200;
+  }
+  const patience = Math.max(enough(t) ? 12000 : 15000, Math.min(t.pause * 2, 25000));
   return (still > patience && quiet > patience - 2000) || still > patience + 6000;
 }
 
@@ -483,8 +539,13 @@ async function endTurn() {
   clearInterval(S.timer);
   const run = S.run, t = S.turn, line = S.lines[S.i], session = S.session;
   S.mode = 'checking';
-  turnDock('One moment…');
-  const { chunks: fresh, text, answered } = await session.finish();
+  // Enough is heard already: move on now instead of waiting for the relay's last word on it.
+  let result = t.live && enough(t) ? { chunks: session.cancel(), text: '', answered: true } : null;
+  if (!result) {
+    turnDock('One moment…');
+    result = await session.finish();
+  }
+  const { chunks: fresh, text, answered } = result;
   if (!S || run !== S.run) return;
   const chunks = [...t.carry, ...fresh];
   S.session = null;
@@ -498,13 +559,12 @@ async function endTurn() {
     mark([]); // nothing was said, so nothing may stay marked (silence can come back as a short word)
     return dock(`<p class="status" role="status">I didn’t hear anything.</p>${buttons(['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Try again', true])}`, true, 'turn');
   }
-  const n = t.want.length, count = t.heard.filter(Boolean).length;
-  const enough = n <= 2 ? count >= 1 : count / n >= ACCEPT;
+  const count = t.heard.filter(Boolean).length;
   S.pending = reading;
   // Without live listening (or if nothing at all came back, as on a dead connection) there is
   // nothing to check against. Otherwise, if little was caught, offer another go (keeping it is
   // one tap), whether the reader pressed Done or just stopped.
-  if (!t.live || (!answered && !text) || enough) return accept();
+  if (!t.live || (!answered && !text) || enough(t)) return accept();
   S.mode = 'unsure';
   dock(`<p class="status" role="status">${count ? 'I caught the marked words.' : 'I couldn’t make out the line.'} Another go?</p>${buttons(['keep', 'Keep it'], ['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Retry', true])}`, true, 'turn');
 }
@@ -521,13 +581,16 @@ async function accept() {
   const height = app.querySelector('.dock > div').offsetHeight;
   dock(`<span class="tick">${icon.tick}</span><p class="status" role="status"><strong>Got it.</strong></p>`, false, 'got');
   app.querySelector('.dock > div').style.minHeight = `${height}px`;
-  await wait(700);
+  // another of your lines comes next: have it ready by the time the tick has been seen
+  if (S.lines[S.i + 1]?.speaker === S.me) { dialAhead(S.listen); micAhead(); }
+  await wait(400);
   if (S && run === S.run && S.mode === 'accepted') go(S.i + 1);
 }
 
 /* ---------- end of scene and radio play ---------- */
 
 function finish() {
+  dropAhead();
   S.mode = 'finished';
   app.querySelectorAll('.line').forEach((el) => { el.classList.remove('now', 'done'); });
   drawScore(S.lines.length);
@@ -583,6 +646,7 @@ async function save(button) {
 /** Stop the story where it is, remembering how to carry on when the sheet closes. */
 function hold() {
   let resume = null;
+  dropAhead();
   if (S.mode === 'playing') { S.mode = 'paused'; player.pause(); resume = 'play'; playingDock(); }
   else if (['opening', 'listening', 'checking', 'hearing'].includes(S.mode)) {
     const chunks = ['listening', 'checking'].includes(S.mode) && S.session?.cancel();
@@ -714,7 +778,12 @@ const actions = {
   back: () => go(Math.max(0, S.i - 1)),
   again: () => go(S.i),
   skip: () => go(S.i + 1),
-  done: () => endTurn(),
+  done() {
+    // A tap meant for the line before, which moved on by itself, must not end this one unread.
+    const t = S.turn;
+    if (S.mode === 'listening' && !t.carry.length && t.voiced < 300 && performance.now() - t.started < 1000) return;
+    endTurn();
+  },
   keep: () => accept(),
   async hear() {
     clearInterval(S.timer);
@@ -722,6 +791,7 @@ const actions = {
     S.session = null;
     const run = ++S.run;
     S.mode = 'hearing';
+    if (S.micOk) getReady(run); // your turn follows this voice
     mark([]);
     dock(`<p class="status" role="status">${eq}<span>Listen, then read it yourself.</span></p>${buttons(['again', 'My turn now', true], ['skip', 'Skip'])}`, true, 'turn');
     let url;

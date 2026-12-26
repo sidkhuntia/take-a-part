@@ -5,6 +5,7 @@
 //   /api/own/page   photo -> Document AI (text) -> Sarvam Prism (is it safe to perform?) -> Sarvam 105B (who speaks)
 //   /api/own/text   pasted or file text -> Sarvam Prism -> Sarvam 105B (who speaks)
 //   /api/own/told   30 s of speech -> Dictate (written down, without the ums and false starts)
+//   /api/own/live   the same, over a WebSocket: words come back while they are still being said
 //   /api/own/say    one line -> Bulbul (voice), only for text this Worker signed
 //   /api/own/words  one line -> Sarvam 105B (meanings), only for text this Worker signed
 import { segment } from '../tools/lib/segment.mjs';
@@ -254,6 +255,26 @@ export function english(code, words) {
   return words.map((w) => spell(w));
 }
 
+/** What was said, as a scene to read. */
+async function telling(env, code, text) {
+  const written = clean(text);
+  if (!/\p{L}/u.test(written)) throw new Refused('silent', 422);
+  const { kept, cut } = shorten(lines(written, code));
+  return { ...(await story(env, code, kept, [], kept.map(() => 'n'))), cut };
+}
+
+/** Counts one paid call against this visitor's limits, or refuses it. */
+function charger(request, env, url, visitorId) {
+  const testing = env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY;
+  const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  return async (kind, credits) => {
+    const visitor = testing ? 'tests' : await visitorId(request, env);
+    const meter = env.METER.get(env.METER.idFromName('all'));
+    const grant = await meter.spend(visitor, day, kind, credits, OWN_LIMITS);
+    if (grant.code) throw new Refused(grant.code, 429);
+  };
+}
+
 /* ---------- the endpoints ---------- */
 
 async function body(request, limit) {
@@ -306,10 +327,7 @@ const routes = {
     form.append('mode', 'transcribe');
     form.append('style', JSON.stringify({ preset: 'clean' }));
     const out = await sarvam(env, '/v2/dictate', { method: 'POST', body: form });
-    const written = clean(out.text || out.transcript || '');
-    if (!/\p{L}/u.test(written)) throw new Refused('silent', 422);
-    const { kept, cut } = shorten(lines(written, code));
-    return Response.json({ ...(await story(env, code, kept, [], kept.map(() => 'n'))), cut });
+    return Response.json(await telling(env, code, out.text || out.transcript || ''));
   },
 
   async say({ env, request, charge }) {
@@ -347,18 +365,123 @@ export async function own(request, env, url, visitorId) {
     if (code && !Object.hasOwn(VOICES, code)) throw new Refused('bad_request');
     if (!code && route !== routes.say) throw new Refused('bad_request');
 
-    const testing = env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY;
-    const visitor = testing ? 'tests' : await visitorId(request, env);
-    const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
-    const charge = async (kind, credits) => {
-      const meter = env.METER.get(env.METER.idFromName('all'));
-      const grant = await meter.spend(visitor, day, kind, credits, OWN_LIMITS);
-      if (grant.code) throw new Refused(grant.code, 429);
-    };
-    return await route({ env, request, code, charge });
+    return await route({ env, request, code, charge: charger(request, env, url, visitorId) });
   } catch (error) {
     if (error instanceof Refused) return Response.json({ error: error.code, ...error.more }, { status: error.status });
     console.error('own', error.message);
     return Response.json({ error: 'unavailable' }, { status: 502 });
   }
+}
+
+/* ---------- a telling, written down as it is said ---------- */
+
+const TELL_BYTES = 30 * 32000; // 30 s of 16 kHz, 16-bit mono, the same as a clip
+const TELL_SECONDS = 40; // the whole session, if the phone never says it has finished
+
+export function tellLive(request, env, ctx, url, visitorId) {
+  if (request.headers.get('upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
+  const origin = request.headers.get('origin');
+  if (!origin || new URL(origin).host !== url.host) return new Response('Forbidden', { status: 403 });
+  const code = url.searchParams.get('lang');
+  if (!code || !Object.hasOwn(VOICES, code)) return new Response('Unknown language', { status: 400 });
+
+  const [client, server] = Object.values(new WebSocketPair());
+  server.binaryType = 'arraybuffer';
+  server.accept();
+  const tell = (message) => { try { server.send(JSON.stringify(message)); } catch { /* reader has gone */ } };
+
+  let upstream = null, over = false, ending = false, bytes = 0, deadline;
+  const turns = []; // Dictate ends a turn at each pause: { partial, raw, done }
+  const soFar = () => turns.map((t) => t && (t.done ?? t.raw ?? t.partial)).filter(Boolean).join(' ');
+
+  const close = () => {
+    if (over) return;
+    over = true;
+    clearTimeout(deadline);
+    try { upstream?.close(1000); } catch { /* already closed */ }
+    try { server.close(1000); } catch { /* already closed */ }
+  };
+  const refuse = (error) => { tell({ type: 'error', code: error }); close(); };
+  const write = async () => {
+    if (over) return;
+    clearTimeout(deadline);
+    try {
+      tell({ type: 'done', scene: await telling(env, code, soFar()) });
+      close();
+    } catch (error) {
+      if (!(error instanceof Refused)) console.error('tell', error.message);
+      refuse(error instanceof Refused ? error.code : 'unavailable');
+    }
+  };
+  const finish = () => {
+    if (ending || over) return;
+    ending = true;
+    if (!bytes) return write();
+    clearTimeout(deadline);
+    deadline = setTimeout(write, 6000); // use what has arrived if Dictate is slow to end
+    upstream.send(JSON.stringify({ event: 'end' }));
+  };
+
+  server.addEventListener('close', close);
+  server.addEventListener('error', close);
+  server.addEventListener('message', ({ data }) => {
+    if (!upstream || over || ending) return;
+    if (typeof data === 'string') {
+      if (data.includes('"end"')) finish();
+      return;
+    }
+    const chunk = new Uint8Array(data);
+    if (!chunk.length || chunk.length > 16000 || chunk.length % 2) return;
+    if (bytes + chunk.length > TELL_BYTES) return finish();
+    bytes += chunk.length;
+    upstream.send(JSON.stringify({ event: 'audio_input', audio: btoa(String.fromCharCode(...chunk)) }));
+  });
+
+  const serve = async () => {
+    try {
+      await charger(request, env, url, visitorId)('told', 0.25); // 30 s of Dictate
+      if (over) return;
+      const q = new URLSearchParams({
+        language_code: code === 'od' ? 'or-IN' : NAMES[code].tts, mode: 'transcribe', stream_type: 'fast',
+        encoding: 'linear16', sample_rate: '16000', endpointing: 'vad', silence_duration_ms: '1200',
+      });
+      const response = await fetch(`${API}/v2/dictate/ws?${q}`, { headers: { Upgrade: 'websocket', 'api-subscription-key': env.SARVAM_API_KEY } });
+      if (!response.webSocket) throw new Error(`upstream ${response.status}`);
+      const socket = response.webSocket;
+      socket.accept();
+      if (over) return socket.close(1000);
+      upstream = socket;
+    } catch (error) {
+      if (!(error instanceof Refused)) console.error('tell', error.message);
+      return refuse(error instanceof Refused ? error.code : 'unavailable');
+    }
+    deadline = setTimeout(finish, TELL_SECONDS * 1000);
+    upstream.addEventListener('message', ({ data }) => {
+      let m;
+      try { m = JSON.parse(data); } catch { return; }
+      const turn = () => (turns[m.utterance_idx ?? 0] ||= {});
+      if (m.event === 'session.begin') {
+        upstream.send(JSON.stringify({ event: 'config.update', style: { preset: 'clean' } }));
+        tell({ type: 'ready' });
+        return;
+      }
+      if (m.event === 'transcript.partial') turn().partial = m.text;
+      else if (m.event === 'transcript.final') turn().raw = m.text;
+      // a turn the finishing step failed on keeps its raw words
+      else if (m.event === 'dictation.final') { if (!m.degraded) turn().done = m.text; }
+      else if (m.event === 'session.end') return write();
+      else if (m.event === 'error') {
+        console.error('tell', m.code, m.message);
+        if (m.is_fatal) return ending ? write() : refuse('unavailable');
+        return;
+      } else return;
+      tell({ type: 'text', text: soFar() });
+    });
+    const dropped = () => { if (!over) (ending ? write() : refuse('unavailable')); };
+    upstream.addEventListener('close', dropped);
+    upstream.addEventListener('error', dropped);
+  };
+
+  ctx.waitUntil(serve());
+  return new Response(null, { status: 101, webSocket: client });
 }

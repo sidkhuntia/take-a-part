@@ -56,6 +56,7 @@ export function attachBook(story) {
     if (line.speaker !== me && next) say(next).catch(() => {});
     return wanted.catch((e) => { throw new Error(PROBLEMS[e.code] || 'A voice couldn’t be made. Check your connection; you can carry on reading.'); });
   };
+  story.ahead = say; // app.js asks for the cast's next voice while the reader reads
   story.lookup = async (line, i, word) => {
     const got = await ask(`words?id=${story.id}&n=${line.n}`, (r) => r.json()).catch((e) => {
       throw new Error(PROBLEMS[e.code] || 'The meaning couldn’t be looked up. Check your connection.');

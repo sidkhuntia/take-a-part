@@ -2,11 +2,12 @@
 // speech-to-text, and reads a visitor's own page or words (own.js). The key stays here, and every
 // paid call is counted in the Meter.
 import { DurableObject } from 'cloudflare:workers';
-import { own } from './own.js';
+import { own, tellLive } from './own.js';
 import { book } from './books.js';
 
 const BYTES_PER_SECOND = 32000; // 16 kHz, 16-bit, mono
 const SESSION_SECONDS = 90; // one reading; the unused part is handed back
+const IDLE_SECONDS = 15; // the app connects just before a turn; dropped if no audio comes
 const LIMITS = {
   visitorSeconds: 480, // about 15 scenes a day
   visitorTurns: 150,
@@ -47,7 +48,7 @@ export class Meter extends DurableObject {
     if (this.one('SELECT COUNT(*) AS n FROM open WHERE visitor = ?', visitor).n >= atOnce) return { code: 'busy' };
     const seconds = Math.min(SESSION_SECONDS, visitorSeconds - mine.seconds, visitor === 'tests' ? SESSION_SECONDS : LIMITS.daySeconds - today);
     const id = crypto.randomUUID();
-    this.sql.exec('INSERT INTO open VALUES (?, ?, ?, ?)', id, visitor, day, Date.now() + (SESSION_SECONDS + 20) * 1000);
+    this.sql.exec('INSERT INTO open VALUES (?, ?, ?, ?)', id, visitor, day, Date.now() + (SESSION_SECONDS + IDLE_SECONDS + 20) * 1000);
     this.add(day, visitor, seconds, 1);
     return { id, seconds };
   }
@@ -164,7 +165,8 @@ async function listen(request, env, ctx, url) {
       upstream?.send(JSON.stringify({ event: 'speech_end' }));
       setTimeout(done, 2500); // silence never produces a final transcript
     };
-    const timer = setTimeout(finish, (grant.seconds + 2) * 1000);
+    // the reading's time starts with its first sound, not with a connection made ahead of it
+    let timer = setTimeout(finish, IDLE_SECONDS * 1000);
 
     hungUp = done;
     if (gone) return done();
@@ -177,6 +179,12 @@ async function listen(request, env, ctx, url) {
       const chunk = new Uint8Array(data);
       if (!chunk.length || chunk.length > 32000 || chunk.length % 2) return;
       if (bytes + chunk.length > grant.seconds * BYTES_PER_SECOND) return finish();
+      if (!bytes) {
+        clearTimeout(timer);
+        timer = setTimeout(finish, (grant.seconds + 2) * 1000);
+        // Said only now: opened ahead and left quiet, the utterance sends no partial words.
+        upstream.send(JSON.stringify({ event: 'speech_start' }));
+      }
       bytes += chunk.length;
       upstream.send(JSON.stringify({ event: 'audio_input', audio: toBase64(chunk) }));
     });
@@ -197,10 +205,8 @@ async function listen(request, env, ctx, url) {
     upstream.addEventListener('message', ({ data }) => {
       let m;
       try { m = JSON.parse(data); } catch { return; }
-      if (m.event === 'session.begin') {
-        upstream.send(JSON.stringify({ event: 'speech_start' }));
-        tell({ type: 'ready' });
-      } else if (m.event === 'transcript.partial') tell({ type: 'partial', text: m.text });
+      if (m.event === 'session.begin') tell({ type: 'ready' });
+      else if (m.event === 'transcript.partial') tell({ type: 'partial', text: m.text });
       else if (m.event === 'transcript.final') {
         tell({ type: 'final', text: m.text });
         if (ending) done();
@@ -220,6 +226,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/listen') return listen(request, env, ctx, url);
+    if (url.pathname === '/api/own/live') return tellLive(request, env, ctx, url, visitorId);
     if (url.pathname.startsWith('/api/own/')) return own(request, env, url, visitorId);
     if (url.pathname.startsWith('/api/book/')) return book(request, env, url, visitorId);
     if (url.pathname === '/api/usage' && env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY) {

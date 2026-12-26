@@ -48,7 +48,7 @@ function inPage({ speed, testKey, cap }) {
   window.WebSocket = class extends Socket {
     constructor(url, protocols) {
       const u = new URL(url);
-      if (u.pathname === '/api/listen') {
+      if (u.pathname === '/api/listen' || u.pathname === '/api/own/live') {
         u.searchParams.set('test', testKey);
         if (cap !== null) u.searchParams.set('cap', cap);
       }

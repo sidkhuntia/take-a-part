@@ -73,7 +73,7 @@ button {
   background: var(--paper);
   cursor: pointer;
   font-weight: 560;
-  transition: background-color var(--fast), border-color var(--fast), transform var(--fast);
+  transition: background-color var(--fast), border-color var(--fast), transform var(--fast), box-shadow var(--fast);
   -webkit-tap-highlight-color: transparent;
 }
 button:active { transform: scale(0.98); }
@@ -211,6 +211,7 @@ details p { margin-bottom: 8px; }
 .dock[data-mode="turn"] .status { min-height: 54px; display: flex; flex-direction: column; justify-content: center; }
 .dock[data-mode="turn"] .status:has(.eq) { flex-direction: row; align-items: center; }
 .hint { font-size: var(--small); color: var(--muted); text-align: center; margin-top: -2px; }
+.dock button.ripe { box-shadow: 0 0 0 4px rgb(47 61 166 / 0.28); }
 .tick { width: 48px; height: 48px; border-radius: 50%; background: var(--good); color: #fff; display: grid; place-items: center; }
 .tick svg { width: 28px; height: 28px; }
 

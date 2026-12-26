@@ -4,6 +4,8 @@
 
 import { icon } from './view.js';
 import { open as openFile, paragraphs } from './files.js';
+import { unlockAudio } from './mic.js';
+import { liveTell } from './tell.js';
 
 const PROBLEMS = {
   cap_visitor: 'You’ve used today’s turns for this. The stories on the first screen still work.',
@@ -182,6 +184,7 @@ function story(kind, result) {
   const meanings = new Map(); // line -> the Worker's answer
   return {
     part: me,
+    ahead: voice, // app.js asks for the cast's next voice while the reader reads
     id: 'own', title, native: title, language: result.language, scenes: [{ id: 's', title, blurb: '' }], cast, lines, words, english,
     voice(line) {
       const clip = voice(line);
@@ -218,6 +221,13 @@ async function shrink(file) {
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('empty'))), 'image/jpeg', 0.85));
 }
 
+/** Offer what came back, unless the reader has moved on. */
+function show(result, code) {
+  last[view] = { ...result, code, tag: tagOf(code), voices: new Map() };
+  preview();
+}
+const tagOf = (code) => (code === 'od' ? 'or' : code);
+
 async function submit(path, blob, type, waiting) {
   working(waiting);
   const mine = visit;
@@ -225,8 +235,7 @@ async function submit(path, blob, type, waiting) {
   try {
     const result = await (await call(`${path}?lang=${code}`, { headers: { 'content-type': type }, body: blob })).json();
     if (mine !== visit) return;
-    last[view] = { ...result, code, tag: code === 'od' ? 'or' : code, voices: new Map() };
-    preview();
+    show(result, code);
   } catch (e) {
     if (mine === visit) ask(e.message);
   }
@@ -347,10 +356,29 @@ function stopRecording(discard) {
   recording = null;
   r.discard = discard;
   clearInterval(r.timer);
+  if (discard) r.live.cancel();
   if (r.recorder.state !== 'inactive') r.recorder.stop();
 }
 
+/** Done speaking: the words are mostly written already, so keep them up while the last are. */
+async function writeDown(r, blob, type) {
+  const mine = visit;
+  const status = hooks.root.querySelector('.own-wait');
+  if (status) status.textContent = 'Finishing your words.';
+  hooks.root.querySelector('[data-own="stop"]')?.setAttribute('disabled', '');
+  hooks.root.querySelector('.own-clock')?.remove();
+  try {
+    const scene = await r.live.done();
+    if (mine === visit) show(scene, r.code);
+  } catch (e) {
+    if (mine !== visit) return;
+    if (e.code === 'silent' || e.code.startsWith('cap_')) return ask(PROBLEMS[e.code]);
+    submit('told', blob, type, 'Writing it down.'); // the live line failed: send the recording whole
+  }
+}
+
 async function record() {
+  unlockAudio(); // while still inside the tap
   let stream;
   working('Allow the microphone to start.');
   const mine = visit;
@@ -365,18 +393,34 @@ async function record() {
   const type = ['audio/webm;codecs=opus', 'audio/mp4'].find((t) => window.MediaRecorder?.isTypeSupported(t));
   if (!type) { release(); return ask('This browser can’t record audio. Try a recent Chrome or Safari.'); }
   const recorder = new MediaRecorder(stream, { mimeType: type, audioBitsPerSecond: 32000 });
-  const r = { recorder, chunks: [], left: SPEECH_SECONDS, discard: false };
+  const r = { recorder, chunks: [], left: SPEECH_SECONDS, discard: false, code: lang };
   recording = r;
   recorder.ondataavailable = (e) => r.chunks.push(e.data);
   recorder.onstop = () => {
+    if (!r.discard) writeDown(r, new Blob(r.chunks, { type }), type.split(';')[0]);
     release();
-    if (!r.discard) submit('told', new Blob(r.chunks, { type }), type.split(';')[0], 'Writing it down.');
   };
   frame('Say it, then read it', `
     <span class="own-mic" aria-hidden="true">${icon.mic}</span>
     <p class="own-wait" role="status">Listening. Speak as you normally would.</p>
+    <div class="own-text own-live" lang="${tagOf(r.code)}"></div>
     <p class="own-clock" aria-label="Seconds left">${r.left}</p>
-    <button class="primary" data-own="stop">Done speaking</button>`);
+    <div class="start"><button class="primary" data-own="stop">Done speaking</button></div>`);
+  const meter = hooks.root.querySelector('.own-mic');
+  const written = hooks.root.querySelector('.own-live');
+  r.live = liveTell(stream, r.code, {
+    onText(text) {
+      written.textContent = text;
+      written.scrollTop = written.scrollHeight;
+    },
+    onLevel: (rms) => meter.style.setProperty('--level', Math.min(1, rms * 9).toFixed(2)),
+    onError(code) {
+      // at a limit, say so now; anything else, keep recording and send it whole at the end
+      if (recording !== r || !code.startsWith('cap_')) return;
+      stopRecording(true);
+      ask(PROBLEMS[code]);
+    },
+  });
   recorder.start();
   r.timer = setInterval(() => {
     r.left -= 1;
