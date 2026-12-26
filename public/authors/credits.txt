@@ -1,66 +1,79 @@
-Author pictures, all from Wikimedia Commons. Each was cropped and turned to greyscale.
+Author pictures. Each is a pencil-style drawing made by an AI model (OpenAI, through Codex)
+from the picture listed under the name. They are likenesses, not historical artworks.
 
 Premchand
-  By: Super nabla
+  Drawn from a picture by: Super nabla
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:Prem%C4%89and.jpg
 
 Fakir Mohan Senapati
-  By: Troubadorian
+  Drawn from a picture by: Troubadorian
   Licence: CC BY-SA 3.0
   https://commons.wikimedia.org/wiki/File:Fakir_Mohan_Senapati.jpg
 
 Upendrakishore Ray Chowdhury
-  By: unknown
+  Drawn from a picture by: unknown
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:Upendrokishor-ray.gif
 
 Rabindranath Tagore
-  By: Generalstabens litografiska anstalt
+  Drawn from a picture by: Generalstabens litografiska anstalt
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg
 
 Subramania Bharati
-  By: unknown
+  Drawn from a picture by: unknown
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:Subramanya_Bharathi.jpg
 
 Kalki
-  By: India Post, Government of India
+  Drawn from a picture by: India Post, Government of India
   Licence: GODL-India
   https://commons.wikimedia.org/wiki/File:Kalki_Krishnamurthy_1999_stamp_of_India.jpg
 
 Gurajada Apparao
-  By: India Post, Government of India
+  Drawn from a picture by: India Post, Government of India
   Licence: GODL-India
   https://commons.wikimedia.org/wiki/File:Gurajada_Apparao_2013_stamp_of_India.jpg
 
 Aesop (a bust)
-  By: user:shakko
+  Drawn from a picture by: user:shakko
   Licence: CC BY-SA 3.0
   https://commons.wikimedia.org/wiki/File:Aesop_pushkin01.jpg
 
 Leo Tolstoy
-  By: Sergei Prokudin-Gorskii
+  Drawn from a picture by: Sergei Prokudin-Gorskii
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:L.N.Tolstoy_Prokudin-Gorsky.jpg
 
 Lewis Carroll
-  By: Lewis Carroll
+  Drawn from a picture by: Lewis Carroll
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:LewisCarrollSelfPhoto.jpg
 
 L. Frank Baum
-  By: George Steckel
+  Drawn from a picture by: George Steckel
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:L._Frank_Baum_(1911).jpg
 
 O. Henry
-  By: W.M. Vanderweyde, New York
+  Drawn from a picture by: W.M. Vanderweyde, New York
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:William_Sydney_Porter_by_doubleday.jpg
 
-Licences: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ (the cropped copies are shared under the same licence).
+Gijubhai Badheka
+  Drawn from a picture by: unknown
+  Licence: marked non-free on English Wikipedia. Gijubhai Badheka died in 1939.
+  https://en.wikipedia.org/wiki/File:Gijubhai_Badheka.jpg
+
+Panje Mangesha Rao
+  No picture of Panje was found, so this is a drawing of a book, a reed pen and a lamp.
+
+School reader, 1907
+  It has no one author, so this is a drawing of a book, a slate and chalk.
+
+Licences: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ (the drawings of Fakir Mohan Senapati
+and Aesop are shared under the same licence, as are the pictures they were drawn from).
 GODL-India is the Government Open Data Licence of India: https://data.gov.in/government-open-data-license-india
 
 Author names in each script are from Wikidata (CC0).

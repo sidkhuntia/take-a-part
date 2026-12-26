@@ -13,7 +13,7 @@ The leaderboard update was sent on 25 December and accepted for review (about 3 
 You picked design B. A phone now has three screens: the shelf (one language at a time, chosen from a dropdown that starts on Hindi; books under their authors' pictures), the book (scene and part) and the stage, where your line moves into a large panel in the book's colour. A wide window shows the shelf and the book side by side.
 
 - **After adding a book or author,** run `uv run --with fonttools --with brotli --with uharfbuzz python tools/fonts.py`. The title font keeps only the letters on the shelf.
-- **Pictures** are from Wikimedia Commons; credits are in `public/authors/credits.txt`. Gijubhai Badheka, Panje Mangesha Rao and the 1907 school reader have none.
+- **Pictures** are pencil-style drawings made with Codex (`gpt-6.2-sol`) from older pictures; sources and licences are in `public/authors/credits.txt`. Panje Mangesha Rao and the 1907 school reader get a drawing of books, not a face. Gijubhai's was drawn from a photograph that English Wikipedia marks non-free; delete `gijubhai.jpg` and its `picture` flag to drop it. Change the `?v=` in `app.js` when you replace a picture.
 - **Tested** with listening and paid calls faked, in Chromium and WebKit: **not on a real phone**, and no real reading has gone through the new panel.
 
 ## Added 26 December: a shelf of books, and import

@@ -28,16 +28,16 @@ export const BOOKS = [
 // Names as Wikidata gives them in each language; a picture where Commons has a free one
 // (public/authors/credits.txt).
 export const AUTHORS = {
-  premchand: { native: 'प्रेमचंद', picture: true, ink: true }, // a drawing on white, blended differently
+  premchand: { native: 'प्रेमचंद', picture: true },
   fakir: { native: 'ଫକୀର ମୋହନ ସେନାପତି', picture: true },
   upendra: { native: 'উপেন্দ্রকিশোর রায়চৌধুরী', picture: true },
   tagore: { native: 'রবীন্দ্রনাথ ঠাকুর', picture: true },
   bharati: { native: 'சுப்பிரமணிய பாரதி', picture: true },
   kalki: { native: 'கல்கி', picture: true },
   gurajada: { native: 'గురజాడ అప్పారావు', picture: true },
-  school: { native: 'School reader', about: 'Bombay, 1907', badge: '1907' },
-  gijubhai: { native: 'ગિજુભાઈ બધેકા' },
-  panje: { native: 'ಪಂಜೆ ಮಂಗೇಶರಾವ್' },
+  school: { native: 'School reader', about: 'Bombay, 1907', picture: true },
+  gijubhai: { native: 'ગિજુભાઈ બધેકા', picture: true },
+  panje: { native: 'ಪಂಜೆ ಮಂಗೇಶರಾವ್', picture: true },
   aesop: { native: 'ഈസോപ്പ്', picture: true },
   tolstoy: { native: 'ਲਿਉ ਤਾਲਸਤਾਏ', picture: true },
   carroll: { native: 'Lewis Carroll', picture: true },

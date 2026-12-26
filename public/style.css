@@ -132,13 +132,12 @@ button.quiet { border-color: transparent; background: transparent; }
 .hero { position: relative; overflow: hidden; flex: none; min-height: 244px; display: flex; align-items: flex-end; padding: 60px 16px 18px; background: var(--c); color: #fff; }
 .hero .back { position: absolute; z-index: 2; left: 4px; top: 6px; width: 48px; padding: 0; border: 0; background: transparent; color: #fff; }
 .hero img { position: absolute; right: 0; top: 0; width: 58%; height: 100%; object-fit: cover; object-position: center top; mix-blend-mode: luminosity; -webkit-mask-image: linear-gradient(to right, transparent, #000 46%); mask-image: linear-gradient(to right, transparent, #000 46%); }
-.hero img.ink { mix-blend-mode: multiply; opacity: 0.85; }
 .hero .back:focus-visible { outline-color: #fff; }
 .hero > i { position: absolute; right: -6px; bottom: -40px; font: normal 800 220px/1.1 var(--title); color: rgb(255 255 255 / 0.14); }
 .hero .title { position: relative; z-index: 1; max-width: 74%; text-shadow: 0 1px 8px rgb(0 0 0 / 0.35); }
 .hero h2 { text-wrap: balance; font: 800 52px/1.25 var(--title); overflow-wrap: break-word; }
 .hero h2.long { font-size: 34px; }
-.hero p { font-size: var(--small); line-height: 1.35; }
+.hero p { font-size: var(--small); line-height: 1.35; text-wrap: balance; }
 .details { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px 4px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field > label, .field > h2 { font-size: var(--small); color: var(--muted); font-weight: 560; }

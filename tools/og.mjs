@@ -13,7 +13,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(`<style>
 ${face('A', 'latin', LATIN)}${face('A', 'devanagari', DEVANAGARI)}${face('T', 'tight-latin', LATIN)}${face('T', 'tight-devanagari', DEVANAGARI)}
 body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0d5b47;color:#fff;font-family:A;position:relative}
-img{position:absolute;right:0;top:0;height:420px;width:420px;object-fit:cover;object-position:top;mix-blend-mode:multiply;opacity:.85;mask-image:linear-gradient(to right,transparent,#000 40%)}
+img{position:absolute;right:0;top:0;height:420px;width:420px;object-fit:cover;object-position:top;mix-blend-mode:luminosity;mask-image:linear-gradient(to right,transparent,#000 40%)}
 header{position:absolute;left:80px;top:96px}
 h1{margin:0;font:800 120px/1.05 T}
 p{margin:14px 0 0;font-size:46px}
