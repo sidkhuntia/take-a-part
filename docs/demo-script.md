@@ -6,7 +6,7 @@ Record on your phone with screen recording and microphone on. Hold it upright. R
 | --- | --- | --- |
 | 0:00 | Home screen with the eleven language buttons | "I speak Hindi. I read it slowly. I suspect a lot of people are like me, in many languages." |
 | 0:08 | Home screen, finger on "Your part" | "Take a Part gives me a reason to read aloud. This is Premchand's Idgah, and I'm Hamid." |
-| 0:15 | Tap "Start the scene". Narrator reads | Let the narrator's voice play for a few seconds. Say nothing. |
+| 0:15 | Tap "Start as Hamid". Narrator reads | Let the narrator's voice play for a few seconds. Say nothing. |
 | 0:22 | Your line: यह चिमटा कितने का है? | Read it, slowly. Let the words light up. |
 | 0:30 | Shopkeeper replies | Let it play. |
 | 0:36 | Tap a hard word | "If I'm stuck on a word, I tap it: the sound, the English letters, what it means here." |

@@ -2,6 +2,7 @@ import { tokens, bare, judge, ACCEPT } from './follow.js';
 import { unlockAudio, askForMic, openTurn } from './mic.js';
 import { take, wav, joinClips } from './wav.js';
 import { setupOwn, ownEntry, ownShowing } from './own.js';
+import { icon, eq, ear, score, excerpt, marked } from './view.js';
 
 const app = document.querySelector('#app');
 const sheet = document.querySelector('#word');
@@ -141,42 +142,47 @@ async function home(focus) {
   const scene = story.scenes.find((s) => s.id === choice.scene);
   const tag = CODE[story.language].tag;
   document.title = 'Take a Part: you speak it, now read it';
+  const first = (part) => story.lines.find((l) => l.scene === scene.id && l.speaker === part).text;
   app.innerHTML = `
   <div class="home">
-    <header class="brand">
-      <h1>Take a Part</h1>
-      <p>You speak it. <mark>Now read it.</mark></p>
-    </header>
-    <div class="langs" role="group" aria-label="Language">
-      ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${id === story.id}" aria-label="${name}">${native}</button>`).join('')}
-    </div>
-    ${ownEntry()}
-    <div class="story">
-      <strong lang="${tag}">${esc(story.native)}</strong>
-      <span>${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}, in ${esc(story.language)}</span>
-    </div>
-    <div class="field">
-      ${playable.length > 1 ? `<label for="scene">${choice.next ? 'Next scene' : 'Scene'}</label>
-      <select id="scene">${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>${esc(scene.title)}</h3>`}
-      <p class="blurb">${esc(scene.blurb)}</p>
-    </div>
-    <div class="field">
-      <h2 id="parts-label">Your part</h2>
-      <div class="parts" role="radiogroup" aria-labelledby="parts-label">
-        ${[...parts].map(([key, n]) => `<button class="part" role="radio" aria-checked="${key === choice.as}" data-part="${key}">
-          <span><b lang="${tag}">${esc(story.cast[key].native || '')}</b> ${esc(story.cast[key].name)}</span><small>${n} ${n === 1 ? 'line' : 'lines'}<br>${wait4(story, scene.id, key)}</small></button>`).join('')}
+    <div class="intro">
+      <header class="brand">
+        <h1>Take a Part</h1>
+        <p>You speak it. <mark>Now read it.</mark></p>
+      </header>
+      <div class="langs" role="group" aria-label="Language">
+        ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${id === story.id}" aria-label="${name}"><span lang="${CODE[name].tag}">${native}</span>${native === name ? '' : `<small>${name}</small>`}</button>`).join('')}
       </div>
+      ${ownEntry()}
     </div>
-    <div class="start">
-      <button class="primary" data-act="start">Start the scene</button>
-      <p>Read your lines aloud; AI voices read the rest. Tap a word to see what it means.</p>
+    <div class="pick">
+      <div class="story">
+        <h2 lang="${tag}">${esc(story.native)}</h2>
+        <p>${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}, in ${esc(story.language)}</p>
+      </div>
+      <div class="field">
+        ${playable.length > 1 ? `${choice.next ? '<label for="scene">Next scene</label>' : ''}
+        <select id="scene"${choice.next ? '' : ' aria-label="Scene"'}>${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>${esc(scene.title)}</h3>`}
+        <p class="blurb">${esc(scene.blurb)}</p>
+      </div>
+      <div class="field">
+        <h2 id="parts-label">Your part</h2>
+        <div class="parts" role="radiogroup" aria-labelledby="parts-label">
+          ${[...parts].map(([key, n]) => `<button class="part" role="radio" aria-checked="${key === choice.as}" data-part="${key}">
+            <span><b lang="${tag}">${esc(story.cast[key].native || '')}</b> ${esc(story.cast[key].name)}</span><small>${n} ${n === 1 ? 'line' : 'lines'}, ${wait4(story, scene.id, key)}</small>${key === choice.as ? `<span class="first" lang="${tag}"><mark>${esc(excerpt(first(key)))}</mark></span>` : ''}</button>`).join('')}
+        </div>
+      </div>
+      <div class="start">
+        <button class="primary" data-act="start">Start as ${esc(story.cast[choice.as].name)}</button>
+        <p>AI voices read the story and wait while you read your lines.</p>
+      </div>
+      <details>
+        <summary>Your voice, and where the stories come from</summary>
+        <p>While it is your turn, your voice goes to Sarvam AI's speech-to-text so the page can follow your reading. Nobody is graded. The recording for the replay stays in this tab and is gone when you close it.</p>
+        <p>Story text is verbatim from Wikisource: <a href="${esc(story.source)}" target="_blank" rel="noopener" lang="${tag}">${esc(story.native)}</a> (a public domain work; transcription CC BY-SA 4.0).</p>
+        <p>Voices, listening and word meanings are by Sarvam. Meanings are machine-written and can be wrong. <a href="https://github.com/sidkhuntia/take-a-part" target="_blank" rel="noopener">Code on GitHub</a>.</p>
+      </details>
     </div>
-    <details>
-      <summary>Your voice, and where the stories come from</summary>
-      <p>While it is your turn, your voice goes to Sarvam AI's speech-to-text so the page can follow your reading. Nobody is graded. The recording for the replay stays in this tab and is gone when you close it.</p>
-      <p>Story text is verbatim from Wikisource: <a href="${esc(story.source)}" target="_blank" rel="noopener" lang="${tag}">${esc(story.native)}</a> (a public domain work; transcription CC BY-SA 4.0).</p>
-      <p>Voices, listening and word meanings are by Sarvam. Meanings are machine-written and can be wrong. <a href="https://github.com/sidkhuntia/take-a-part" target="_blank" rel="noopener">Code on GitHub</a>.</p>
-    </details>
   </div>`;
   remember();
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
@@ -219,11 +225,11 @@ async function start() {
   document.title = `${story.title}: ${scene.title}`;
   app.innerHTML = `
     <header class="bar">
-      <button class="quiet" data-act="leave" aria-label="Back to the stories">Back</button>
-      <div><h1>${esc(scene.title)}</h1><p>Tap a word for help</p></div>
+      <button class="quiet back" data-act="leave" aria-label="Back to the stories">${icon.back}</button>
+      <div><h1>${esc(scene.title)}</h1><p class="role">${esc(roleOf(story, choice.as))}</p></div>
       <button class="pace" data-act="pace" aria-pressed="${S.slow}">Slower</button>
       <span class="count"></span>
-      <i class="progress"></i>
+      ${score(lines, (l) => l.speaker === S.me)}
     </header>
     <ol class="script">${lines.map((l, i) => lineHtml(l, lines[i - 1])).join('')}</ol>
     <div class="dock"><p class="notice" role="status" hidden></p><div></div></div>`;
@@ -258,15 +264,28 @@ function notice(text) {
   el.textContent = text || '';
   el.hidden = !text;
 }
-function dock(html, focus) {
+/** mode colours the dock: 'turn' while it waits for the reader, 'got', 'finale', or plain. */
+function dock(html, focus, mode = '') {
   const el = app.querySelector('.dock > div');
   if (!el) return;
+  el.parentElement.dataset.mode = mode;
   const had = el.contains(document.activeElement);
   el.style.minHeight = '';
   el.innerHTML = html;
   if (focus && had) el.querySelector('.primary')?.focus({ preventScroll: true });
 }
-const buttons = (...list) => `<div class="row">${list.map(([act, label, primary]) => `<button data-act="${act}"${primary ? ' class="primary"' : ''}>${label}</button>`).join('')}</div>`;
+const button = ([act, label, primary], art = '') => `<button data-act="${act}"${primary ? ' class="primary"' : ''}>${art}${label}</button>`;
+const buttons = (...list) => `<div class="row">${list.map((b) => button(b)).join('')}</div>`;
+const ART = { back: icon.prev, pause: icon.pause, resume: icon.play, next: icon.next };
+const transport = (...list) => `<div class="row transport">${list.map((b) => button(b, ART[b[0]])).join('')}</div>`;
+const roleOf = (story, me) => (me === 'you' ? 'You are the reader' : `You are ${story.cast[me].name}`);
+/** The strip in the header: where we are, and which lines are the reader's (in the replay, the recorded ones). */
+function drawScore(at) {
+  const yours = S.replay ? (l) => S.takes.has(l.n) : (l) => l.speaker === S.me;
+  app.querySelector('.bar .score').outerHTML = score(S.lines, yours, at);
+  app.querySelector('.bar').classList.toggle('replaying', S.replay);
+  app.querySelector('.bar .role').textContent = S.replay ? 'The radio play' : roleOf(S.story, S.me);
+}
 const lineEl = (line) => app.querySelector(`.line[data-n="${line.n}"]`);
 
 function show(i) {
@@ -275,7 +294,7 @@ function show(i) {
     el.classList.toggle('done', k < i);
   });
   app.querySelector('.count').textContent = `${Math.min(i + 1, S.lines.length)} of ${S.lines.length}`;
-  app.querySelector('.progress').style.transform = `scaleX(${i / S.lines.length})`;
+  drawScore(i);
   const el = app.querySelectorAll('.line')[i];
   el?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
 }
@@ -308,7 +327,8 @@ function playingDock() {
   if (!S.replay && line.speaker !== S.me) for (let k = S.i; k < until; k++) far += S.lines[k].dur;
   const jump = next < 0 ? ['end', 'Skip to the end'] : ['mine', 'Skip to my line'];
   const extra = S.replay ? ' <button data-act="stop">Stop</button>' : far > 10 ? ` <button data-act="${jump[0]}">${jump[1]}</button>` : '';
-  dock(`<p class="status" role="status">${say}${extra}</p>${buttons(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true);
+  const timeline = S.replay ? score(S.lines, (l) => S.takes.has(l.n), S.i, 'big') : '';
+  dock(`<p class="status" role="status">${S.mode === 'paused' ? '' : eq}<span>${say}</span>${extra}</p>${timeline}${transport(['back', 'Previous'], S.mode === 'paused' ? ['resume', 'Play', true] : ['pause', 'Pause', true], ['next', 'Next'])}`, true, own ? 'yours' : '');
 }
 
 async function speak() {
@@ -344,16 +364,20 @@ const LIVE_OFF = {
   unavailable: 'Live listening isn’t reachable just now. Keep reading and tap Done when you finish the line.',
 };
 
+const LISTENING = '<strong>Listening.</strong> Take your time.';
+
 function turnDock(status) {
   dock(`<p class="status" role="status">${status}</p>
-    <div class="meter" aria-hidden="true"><i></i></div>
-    ${buttons(['hear', 'Hear it'], ['again', 'Retry'], ['skip', 'Skip'], ['done', 'Done', true])}`, true);
+    ${ear}
+    ${buttons(['hear', 'Hear it'], ['again', 'Retry'], ['skip', 'Skip'], ['done', 'Done', true])}
+    <p class="hint">Stuck on a word? Tap it.</p>`, true, 'turn');
 }
 
 function micOff() {
   S.mode = 'micoff';
   dock(`<p class="status" role="status"><strong>Your line.</strong> The microphone is off.</p>
-    ${buttons(['mic', 'Turn it on'], ['hear', 'Hear it'], ['skip', 'Go on', true])}`, true);
+    ${buttons(['mic', 'Turn it on'], ['hear', 'Hear it'], ['skip', 'Go on', true])}
+    <p class="hint">Stuck on a word? Tap it.</p>`, true, 'turn');
 }
 
 function mark(heard) {
@@ -389,14 +413,13 @@ async function turn() {
         t.text = text;
         hit.forEach((h, k) => { t.heard[k] ||= h; });
         mark(t.heard);
-        if (S.mode === 'listening') app.querySelector('.status').textContent = 'Listening. Take your time.';
+        if (S.mode === 'listening') app.querySelector('.status').innerHTML = LISTENING;
       },
       onLevel(rms) {
         if (!S || run !== S.run) return;
         t.floor = Math.min(t.floor * 1.03 + 0.0002, rms);
         if (rms > Math.max(0.014, t.floor * 3)) { t.voice = performance.now(); t.voiced += 100; }
-        const bar = app.querySelector('.meter i');
-        if (bar) bar.style.transform = `scaleX(${Math.min(1, rms * 9)})`;
+        app.querySelector('.ear')?.style.setProperty('--level', Math.min(1, rms * 9).toFixed(2));
       },
       onLive(live, reason) {
         if (!S || run !== S.run) return;
@@ -415,11 +438,11 @@ async function turn() {
   S.turn = t;
   S.mode = 'listening';
   t.started = t.changed = t.voice = performance.now();
-  turnDock(t.text ? 'Listening. Take your time.' : t.carry.length ? '<strong>Carry on</strong> from where you were.' : '<strong>Your turn.</strong> Read it aloud.');
+  turnDock(t.text ? LISTENING : t.carry.length ? '<strong>Carry on</strong> from where you were.' : '<strong>Your turn.</strong> Read it aloud.');
   S.timer = setInterval(() => {
     if (ready(t)) return endTurn();
     const status = app.querySelector('.status');
-    if (t.text && performance.now() - t.changed > 4000 && status) status.textContent = 'Still listening. Tap Done when you’ve finished.';
+    if (t.text && performance.now() - t.changed > 4000 && status) status.innerHTML = '<strong>Still listening.</strong> Tap Done when you’ve finished.';
   }, 150);
 }
 
@@ -460,7 +483,7 @@ async function endTurn() {
   if (!reading) {
     S.mode = 'unsure';
     mark([]); // nothing was said, so nothing may stay marked (silence can come back as a short word)
-    return dock(`<p class="status" role="status">I didn’t hear anything.</p>${buttons(['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Try again', true])}`, true);
+    return dock(`<p class="status" role="status">I didn’t hear anything.</p>${buttons(['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Try again', true])}`, true, 'turn');
   }
   const n = t.want.length, count = t.heard.filter(Boolean).length;
   const enough = n <= 2 ? count >= 1 : count / n >= ACCEPT;
@@ -470,7 +493,7 @@ async function endTurn() {
   // one tap), whether the reader pressed Done or just stopped.
   if (!t.live || (!answered && !text) || enough) return accept();
   S.mode = 'unsure';
-  dock(`<p class="status" role="status">${count ? 'I caught the marked words.' : 'I couldn’t make out the line.'} Another go?</p>${buttons(['keep', 'Keep it'], ['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Retry', true])}`, true);
+  dock(`<p class="status" role="status">${count ? 'I caught the marked words.' : 'I couldn’t make out the line.'} Another go?</p>${buttons(['keep', 'Keep it'], ['hear', 'Hear it'], ['skip', 'Skip'], ['again', 'Retry', true])}`, true, 'turn');
 }
 
 async function accept() {
@@ -483,7 +506,7 @@ async function accept() {
   S.saved = false;
   S.mode = 'accepted';
   const height = app.querySelector('.dock > div').offsetHeight;
-  dock('<p class="status" role="status"><strong>Got it.</strong></p>');
+  dock(`<span class="tick">${icon.tick}</span><p class="status" role="status"><strong>Got it.</strong></p>`, false, 'got');
   app.querySelector('.dock > div').style.minHeight = `${height}px`;
   await wait(700);
   if (S && run === S.run && S.mode === 'accepted') go(S.i + 1);
@@ -494,14 +517,18 @@ async function accept() {
 function finish() {
   S.mode = 'finished';
   app.querySelectorAll('.line').forEach((el) => { el.classList.remove('now', 'done'); });
-  app.querySelector('.progress').style.transform = 'scaleX(1)';
+  drawScore(S.lines.length);
   app.querySelector('.count').textContent = '';
   const n = S.takes.size;
   const voice = n ? `with your ${n === 1 ? 'line' : `${n} lines`} in it` : 'all in AI voices';
   const played = S.replay;
+  const seconds = S.lines.reduce((sum, l) => sum + (S.takes.get(l.n)?.dur || l.dur), 0);
+  const long = seconds < 90 ? `${Math.round(seconds / 10) * 10} seconds` : `${Math.round(seconds / 60)} minutes`;
   dock(`<p class="status" role="status">${played ? '<strong>The end.</strong>' : `<strong>Scene done.</strong> Now hear it ${voice}.`}</p>
-    ${buttons(['replay', played ? 'Play it again' : 'Play the radio play', true])}
-    ${buttons(['save', 'Save audio'], ...(following() ? [['onward', 'Next scene']] : []), ['leave', 'New part'])}`, true);
+    ${score(S.lines, (l) => S.takes.has(l.n), -1, 'big')}
+    <p class="legend">${n ? '<span class="you">Your voice</span>' : ''}<span class="ai">AI cast</span><span>About ${long}</span></p>
+    <div class="row">${button(['replay', played ? 'Play it again' : 'Play the radio play', true], icon.play)}</div>
+    ${buttons(['save', 'Save audio'], ...(following() ? [['onward', 'Next scene']] : []), ['leave', 'New part'])}`, true, 'finale');
 }
 
 /** The next scene of the story in which anyone has a part: story order, so nothing is spoiled. */
@@ -583,12 +610,20 @@ async function openWord(el) {
     const english = story.english[line.n] || {};
     const audio = info.url || (info.a ? `/audio/w/${info.a}` : '');
     sheet.innerHTML = `<div class="sheet">
-    <p class="word" id="word-text" lang="${tag}">${esc(word)}</p>
-    ${english.r?.[i] ? `<p class="roman">${esc(english.r[i])}</p>` : ''}
+    <div class="head">
+      <div>
+        <p class="word" id="word-text" lang="${tag}">${esc(word)}</p>
+        ${english.r?.[i] ? `<p class="roman">${esc(english.r[i])}</p>` : ''}
+      </div>
+      ${audio ? `<button class="say" data-sheet="play" aria-label="Play word">${icon.speaker}</button>` : ''}
+    </div>
     <p class="meaning">${english.m?.[i] ? esc(english.m[i]) : waiting ? 'Looking it up…' : 'No meaning stored for this word.'}</p>
-    ${english.t ? `<p class="context"><b>This line in ${story.language === 'English' ? 'simple words' : 'English'}</b>${esc(english.t)}</p>` : ''}
+    <div class="context">
+      <p class="source" lang="${tag}">${marked(line.text, i)}</p>
+      ${english.t ? `<p><b>This line in ${story.language === 'English' ? 'simple words' : 'English'}</b>${esc(english.t)}</p>` : ''}
+    </div>
     <p class="notice" role="status" hidden></p>
-    <div class="row">${audio ? '<button data-sheet="play">Play word</button>' : ''}<button class="primary" data-sheet="close">Back to the story</button></div>
+    <div class="row"><button class="primary" data-sheet="close">Back to the story</button></div>
   </div>`;
     sheet.dataset.audio = audio;
   };
@@ -675,7 +710,7 @@ const actions = {
     const run = ++S.run;
     S.mode = 'hearing';
     mark([]);
-    dock(`<p class="status" role="status">Listen, then read it yourself.</p>${buttons(['again', 'My turn now', true], ['skip', 'Skip'])}`, true);
+    dock(`<p class="status" role="status">${eq}<span>Listen, then read it yourself.</span></p>${buttons(['again', 'My turn now', true], ['skip', 'Skip'])}`, true, 'turn');
     let url;
     try { url = await clipFor(S.lines[S.i]); } catch (e) { notice(e.message); }
     if (!S || run !== S.run) return;
