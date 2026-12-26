@@ -78,6 +78,7 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 - [x] Fresh judge review with nothing important: review 8, on build 932d89b4. The build after it (7bb027cb) only takes its minor points (long pauses trimmed from takes, select/summary/Slower styling, skip button threshold, short screens). Reviews 1-7 found waits, double taps, romanization, shifted word meanings, slow readers cut off, lookup losing the reading, long Odia gap: all fixed
 - [x] README, demo script (docs/), social posts, feedback draft
 - [x] 26 Dec, owner asked for as many languages as possible including English, with 100 credits for all new paid calls: nine short scenes added (bn ta te mr gu kn ml pa en), deployed (efd08c4). One live line per story accepted (11/11). Spent ~37 of 100. No full test passes
+- [x] 26 Dec afternoon: own-page and say-then-read features (24cca87) and UI redesign (59c1058) are live; one Hindi and one Odia line accepted on the live site after the redesign. Credits ~52 of the 100. Leaderboard updates sent twice that day, the latest listing 105B, Saaras, Bulbul, Prism, Dictate, Document AI. Still to submit: the owner's post links and demo video
 - [ ] Extras, not built: two readers taking two parts
 - [x] Leaderboard "Send update" sent 25 Dec, accepted for review. Post links still to submit when the owner shares them
 - [x] HANDOFF.md written, loop stopped. Credits: ~351 of 400 used (Indus balance 748.83)
