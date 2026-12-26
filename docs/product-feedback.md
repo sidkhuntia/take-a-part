@@ -25,3 +25,4 @@ For the hackathon's product feedback form. Check it, change anything that isn't 
 8. Document AI returned a whole page of short Odia dialogue lines as one `table` block. A hint such as "this is a book page" would help.
 9. The docs give two retention periods for Document AI: 45 days (data retention page) and 8 days (`retention_seconds` on the limits page). Apps need one figure to tell their users.
 10. A "do not correct what was said" mode for speech to text (or per-word confidence) would make reading-practice products possible. Today a skipped or wrong word is often filled in, especially in Odia (about half of our cases).
+11. Realtime speech to text with `endpointing=manual`: if `speech_start` is sent as soon as the session opens and the audio starts about 3 seconds later, no partial transcripts arrive, only the final. Apps that connect early to hide setup time will hit this. Partials after a late first frame, or a note in the docs, would fix it.

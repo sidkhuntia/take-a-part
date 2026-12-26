@@ -45,6 +45,14 @@ Two buttons on the start screen, live and in the public code:
 
 **Worth 10 minutes of your time:** photograph an Odia page and a Hindi page from real books.
 
+## Added 26 December: less waiting
+
+Timings before and after are in the README ("How long you wait"). The main changes: the next turn is connected ahead, the story moves on without waiting for the final transcript, and "Say it, then read it" streams to Dictate (`/api/own/live`), with the old upload as fallback.
+
+**Try on your phone, above all an iPhone:** the microphone now opens during the last second of the voice before your line. Listen for that voice dipping, jumping or cutting out. If it does, remove the `micAhead()` call in `getReady` (`public/js/app.js`).
+
+A telling now counts against the 5 a day when you start speaking, not when you finish.
+
 ## What only you can do
 
 In order of value:

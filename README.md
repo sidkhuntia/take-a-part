@@ -48,7 +48,7 @@ Also on the shelf, each voiced the first time someone listens:
 | Speaker labels, word meanings, line translations | sarvam-105b-conversations | Books: once, ahead of time. Your own text: when the page is read, and on a word tap |
 | Reading a photographed page | Document AI (Parse) | Live, once per page |
 | Checking a photographed page before anything is performed | Sarvam Prism (decision model) | Live, once per page |
-| Writing down what you said | Dictate | Live, once per telling |
+| Writing down what you said | Dictate | Live, streamed while you speak; the recording is uploaded whole only if that fails |
 
 The two language models are called through Token Factory's OpenAI-style `/v2` endpoints (`/v2/chat/completions` and `/v2/systemone`). No open-weight model is used.
 
@@ -102,7 +102,7 @@ We measured realtime speech to text on synthetic readers (normal, slow, word by 
 So the rule is deliberately modest:
 
 - A line is accepted once 60% of its words are heard in order, with spelling differences folded (nukta, long and short vowels, glued words). Below that the app offers another go, and keeping the recording anyway is one tap.
-- Only hearing the last word ends a turn quickly. Until then the app waits 12 seconds or more, because a slow reader stuck on a word has not finished. Done is always there. Looking a word up mid-line keeps what was already read.
+- Only hearing the last word ends a turn quickly (quicker still when what was heard ends on the whole word and you have not been pausing mid-line). Until then the app waits 12 seconds or more, because a slow reader stuck on a word has not finished. Done is always there, and once enough is heard and you go quiet the screen asks "Finished? Tap Done." Looking a word up mid-line keeps what was already read.
 - **The app never tells you a word was right or wrong.** The transcript cannot support that claim, especially in Odia.
 - **No keyterm hints.** Biasing toward the expected words barely changed accuracy, but it made the model hear those words in silence: one silent Odia recording came back as ମୁଁ ପାଠ ପଢ଼ିବି ("I will study"), straight from the line the reader was meant to say.
 
@@ -110,8 +110,24 @@ These measurements cover Hindi and Odia only. The other nine languages use the s
 
 The rule is in `public/js/follow.js`.
 
+## How long you wait
+
+Measured on the live site on 26 December 2026, before and after connecting ahead of the turn and streaming Dictate. Three lines of Idgah and one 15 second telling, from a Mac, with recorded audio played in place of a microphone. `node tools/test/speed.mjs read|tell` reproduces it. No phone has been measured.
+
+| Wait | Before | After |
+| --- | --- | --- |
+| Cast stops to listening with live words | 0.7 to 0.8 s (1.1 to 1.3 s if the mic takes 0.5 s to open) | 0.13 s |
+| Your voice to the first word lit | 0.5 to 1.0 s | 0.5 to 0.9 s |
+| You finish a line to the next one playing | 2.0 to 2.4 s | 1.3 to 1.6 s |
+| Telling: your voice to words on screen | after Done (16 s) | 0.5 to 0.6 s |
+| Telling: Done to the text ready | 0.8 to 1.0 s | 0.4 s |
+
+- The listening connection opens up to 3 seconds before your turn and the microphone in the last second. Nothing is recorded or sent until the turn, so it costs no credit; the Worker drops a connection that gets no audio for 15 seconds.
+- Retry, or coming back from a word, still connects at the turn. Recording starts at once; words light up about half a second later.
+
 ## What we learned about the APIs
 
+- With manual endpointing, send `speech_start` with the first audio, not when the session opens: sent about 3 seconds early, no partial transcripts came back until the end.
 - Realtime STT is quick and accurate for both languages. Odia is `or-IN` there and `od-IN` everywhere else.
 - Keyterms can produce text from silence (above). Silence can also come back as a short word, such as हाँ.
 - We planned to use the Transliteration API for the English letters and moved to spelling rules (`tools/words/romanize*.mjs`). It is often natural on a whole Hindi line, but it also invented spellings (दूकानदार as "thekandar", पूछा as "puchheya", Odia ମାଇକିନିଆ as "Mycenae"). A learner cannot tell an invented spelling from a real one; plain rules can't invent.
