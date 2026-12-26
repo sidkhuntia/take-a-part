@@ -10,3 +10,4 @@ private/
 *.webm
 *.wav
 .DS_Store
+.claude/
