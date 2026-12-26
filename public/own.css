@@ -1,5 +1,6 @@
 /* The "your own page / your own words" screens (js/own.js). Colours and sizes come from style.css. */
 .own-entry { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.own-entry button:last-child { grid-column: 1 / -1; }
 .own-entry button { padding: 6px 10px; line-height: 1.25; }
 
 .own-bar { grid-template-columns: auto 1fr; }
@@ -21,3 +22,12 @@
 .own-text p { padding: 2px 8px; border-radius: 8px; transition: background-color var(--fast); }
 .own-text p.yours { background: var(--mark-soft); }
 .home.own .start { margin-top: auto; }
+
+.own textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 12px; font: inherit; color: inherit; background: var(--paper); line-height: 1.5; resize: vertical; }
+.own-pick { display: flex; flex-direction: column; gap: 4px; }
+.own-pick button { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; flex-shrink: 0; min-height: 48px; padding: 8px 12px; text-align: left; font-weight: 400; line-height: 1.6; overflow-wrap: break-word; }
+.own-pick button[aria-pressed="true"] { background: var(--mark-soft); border-color: var(--mark-deep); }
+.own-pages { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.own-pages input { width: 4.5em; min-height: 44px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 10px; font: inherit; color: inherit; text-align: center; }
+.own-sheet { min-height: 200px; }
+.own-sheet canvas { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }

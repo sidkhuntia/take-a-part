@@ -1,0 +1,9 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "mini": "1-2,4-6,8",
+    "baba": "10-11"
+  },
+  "split": {},
+  "breaks": []
+}

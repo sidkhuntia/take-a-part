@@ -1,0 +1,28 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "babu": "1-3,11",
+    "wife": "5-9,13-19"
+  },
+  "split": {
+    "10": [
+      [
+        "କହିଲେ –"
+      ],
+      [
+        "narrator",
+        "babu"
+      ]
+    ],
+    "12": [
+      [
+        "କହିଲେ"
+      ],
+      [
+        "narrator",
+        "wife"
+      ]
+    ]
+  },
+  "breaks": []
+}

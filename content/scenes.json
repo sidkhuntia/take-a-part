@@ -321,5 +321,149 @@
         "blurb": "Alice sits down uninvited with a Hare, a Hatter and a sleepy Dormouse."
       }
     ]
+  },
+  "panch": {
+    "title": "Panch Parmeshwar",
+    "native": "पंच परमेश्वर",
+    "author": "Premchand",
+    "language": "Hindi",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Will you stay silent?",
+        "blurb": "An old woman asks her nephew's best friend to speak up in the village council."
+      }
+    ]
+  },
+  "bade": {
+    "title": "A Daughter of a Big House",
+    "native": "बड़े घर की बेटी",
+    "author": "Premchand",
+    "language": "Hindi",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The quarrel over the ghee",
+        "blurb": "Anandi has used all the ghee. Her young brother-in-law wants it on his dal."
+      }
+    ]
+  },
+  "bail": {
+    "title": "The Story of Two Bullocks",
+    "native": "दो बैलों की कथा",
+    "author": "Premchand",
+    "language": "Hindi",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Run or stand?",
+        "blurb": "Heera and Moti have broken loose. A man with a stick is coming after them."
+      }
+    ]
+  },
+  "patent": {
+    "title": "Patent Medicine",
+    "native": "ପେଟେଣ୍ଟ ମେଡିସିନ",
+    "author": "Fakir Mohan Senapati",
+    "language": "Odia",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "A new complaint",
+        "blurb": "The husband says his head is spinning. His wife has heard enough."
+      }
+    ]
+  },
+  "kabuli": {
+    "title": "Kabuliwala",
+    "native": "কাবুলিওয়ালা",
+    "author": "Rabindranath Tagore",
+    "language": "Bengali",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Mini has questions",
+        "blurb": "Five-year-old Mini cannot stay quiet while her father tries to write."
+      }
+    ]
+  },
+  "ponni": {
+    "title": "Ponniyin Selvan",
+    "native": "பொன்னியின் செல்வன்",
+    "author": "Kalki",
+    "language": "Tamil",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Which god is greater?",
+        "blurb": "A crowd gathers as three learned men argue at a temple festival."
+      }
+    ]
+  },
+  "kanya": {
+    "title": "Kanyasulkam",
+    "native": "కన్యాశుల్కం",
+    "author": "Gurajada Apparao",
+    "language": "Telugu",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "He failed the exam",
+        "blurb": "Venkatesam blames his teacher of cigars and English, Girisam."
+      }
+    ]
+  },
+  "oz": {
+    "title": "The Wonderful Wizard of Oz",
+    "native": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "language": "English",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Dorothy meets the Scarecrow",
+        "blurb": "A scarecrow in a cornfield winks, and then says good day."
+      }
+    ]
+  },
+  "magi": {
+    "title": "The Gift of the Magi",
+    "native": "The Gift of the Magi",
+    "author": "O. Henry",
+    "language": "English",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Della's hair",
+        "blurb": "Jim comes home on Christmas Eve and cannot stop staring."
+      }
+    ]
   }
 }

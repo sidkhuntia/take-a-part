@@ -1,0 +1,9 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "lalbihari": "1,8,12,18,24",
+    "anandi": "10,14-15,21-22,27"
+  },
+  "split": {},
+  "breaks": []
+}

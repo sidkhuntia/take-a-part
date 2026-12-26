@@ -2,19 +2,19 @@ import { tokens, bare, judge, ACCEPT } from './follow.js';
 import { unlockAudio, askForMic, openTurn } from './mic.js';
 import { take, wav, joinClips } from './wav.js';
 import { setupOwn, ownEntry, ownShowing } from './own.js';
+import { BOOKS, attachBook } from './shelf.js';
 import { icon, eq, ear, score, excerpt, marked } from './view.js';
 
 const app = document.querySelector('#app');
 const sheet = document.querySelector('#word');
-// one story or more per language; the button shows the language in its own script
+// the button shows the language in its own script; its books are in shelf.js
 const LANGUAGES = [
-  ['idgah', 'हिन्दी', 'Hindi'], ['rebati', 'ଓଡ଼ିଆ', 'Odia'], ['tuntuni', 'বাংলা', 'Bengali'], ['kavi', 'தமிழ்', 'Tamil'],
-  ['diddubatu', 'తెలుగు', 'Telugu'], ['sakhar', 'मराठी', 'Marathi'], ['kagdo', 'ગુજરાતી', 'Gujarati'], ['koti', 'ಕನ್ನಡ', 'Kannada'],
-  ['wolf', 'മലയാളം', 'Malayalam'], ['sawal', 'ਪੰਜਾਬੀ', 'Punjabi'], ['teaparty', 'English', 'English'],
-];
-const STORIES = LANGUAGES.map(([id]) => id);
+  ['Hindi', 'हिन्दी'], ['Odia', 'ଓଡ଼ିଆ'], ['Bengali', 'বাংলা'], ['Tamil', 'தமிழ்'], ['Telugu', 'తెలుగు'], ['Marathi', 'मराठी'],
+  ['Gujarati', 'ગુજરાતી'], ['Kannada', 'ಕನ್ನಡ'], ['Malayalam', 'മലയാളം'], ['Punjabi', 'ਪੰਜਾਬੀ'], ['English', 'English'],
+].map(([name, native]) => [BOOKS.find((b) => b[1] === name)[0], native, name]);
+const STORIES = BOOKS.map(([id]) => id);
 const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati', koti: 'koti' };
-const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother', koti: 'koti' }; // whose turns are spread evenly through the first scene
+const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother', koti: 'koti', panch: 'khala', bade: 'anandi', bail: 'hira', patent: 'wife', kabuli: 'mini', ponni: 'saiva', kanya: 'venkatesam', oz: 'dorothy', magi: 'della' }; // whose turns are spread evenly through the first scene
 // listen: the Worker's code; tag: the HTML lang attribute
 const CODE = Object.fromEntries([['Hindi', 'hi'], ['Odia', 'od', 'or'], ['Bengali', 'bn'], ['Gujarati', 'gu'], ['Kannada', 'kn'], ['Malayalam', 'ml'], ['Marathi', 'mr'], ['Punjabi', 'pa'], ['Tamil', 'ta'], ['Telugu', 'te'], ['English', 'en']]
   .map(([name, listen, tag = listen]) => [name, { listen, tag }]));
@@ -40,9 +40,12 @@ async function json(url) {
 }
 async function load(id) {
   if (stories[id]) return stories[id];
-  const [story, extra] = await Promise.all([json(`/data/${id}.json`), json(`/data/${id}.words.json`).catch(() => null)]);
+  const story = await json(`/data/${id}.json`);
+  // a library scene has no files of its own for meanings: they are asked for on the first tap
+  const extra = story.library ? null : await json(`/data/${id}.words.json`).catch(() => null);
   story.lines = story.lines.filter((l) => l.speaker !== 'break');
   stories[id] = { ...story, words: extra?.words || {}, english: extra?.lines || {} };
+  if (story.library) attachBook(stories[id]);
   return stories[id];
 }
 
@@ -79,7 +82,7 @@ function unlockPlayers() {
 }
 const clipUrl = (line) => `/audio/l/${line.audio}`;
 /** A book's clips are files; a reader's own page has its voices made as they are needed (own.js). */
-const clipFor = async (line) => (S.story.voice ? S.story.voice(line) : clipUrl(line));
+const clipFor = async (line) => (S.story.voice ? S.story.voice(line, S.me) : clipUrl(line));
 const SLOW = 0.8;
 const remembered = () => { try { return localStorage.getItem('slow') === '1'; } catch { return false; } };
 const castRate = () => (S.slow ? SLOW : 1);
@@ -122,6 +125,19 @@ function wait4(story, sceneId, part) {
   if (seconds < 45) return `you start after ${Math.max(5, Math.round(seconds / 5) * 5)} s`;
   return `you start after ${Math.round(seconds / 60)} min`;
 }
+/** The language's books to choose from, or just the title where there is one. */
+function shelfOf(story, tag) {
+  const books = BOOKS.filter((b) => b[1] === story.language);
+  const about = `${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}, in ${esc(story.language)}`;
+  if (books.length < 2) return `<div class="story"><h2 lang="${tag}">${esc(story.native)}</h2><p>${about}</p></div>`;
+  return `<div class="story">
+    <h2 id="book-label">Choose a book</h2>
+    <div class="books" role="radiogroup" aria-labelledby="book-label">
+      ${books.map(([id, , native, author]) => `<button class="book" role="radio" aria-checked="${id === story.id}" data-book="${id}"><b lang="${tag}">${esc(native)}</b><small>${esc(author)}</small></button>`).join('')}
+    </div>
+    <p>${about}</p>
+  </div>`;
+}
 function remember() {
   history.replaceState(history.state, '', `?${new URLSearchParams({ story: choice.story, scene: choice.scene, as: choice.as })}`);
 }
@@ -151,15 +167,12 @@ async function home(focus) {
         <p>You speak it. <mark>Now read it.</mark></p>
       </header>
       <div class="langs" role="group" aria-label="Language">
-        ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${id === story.id}" aria-label="${name}"><span lang="${CODE[name].tag}">${native}</span>${native === name ? '' : `<small>${name}</small>`}</button>`).join('')}
+        ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${name === story.language}" aria-label="${name}"><span lang="${CODE[name].tag}">${native}</span>${native === name ? '' : `<small>${name}</small>`}</button>`).join('')}
       </div>
       ${ownEntry()}
     </div>
     <div class="pick">
-      <div class="story">
-        <h2 lang="${tag}">${esc(story.native)}</h2>
-        <p>${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}, in ${esc(story.language)}</p>
-      </div>
+      ${shelfOf(story, tag)}
       <div class="field">
         ${playable.length > 1 ? `${choice.next ? '<label for="scene">Next scene</label>' : ''}
         <select id="scene"${choice.next ? '' : ' aria-label="Scene"'}>${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>${esc(scene.title)}</h3>`}
@@ -549,7 +562,7 @@ async function save(button) {
   button.textContent = 'Preparing…';
   try {
     const parts = [];
-    for (const l of S.lines) parts.push(S.takes.get(l.n)?.url || (S.story.voice ? await S.story.voice(l) : clips.get(clipUrl(l)) || clipUrl(l)));
+    for (const l of S.lines) parts.push(S.takes.get(l.n)?.url || (S.story.voice ? await S.story.voice(l, S.me) : clips.get(clipUrl(l)) || clipUrl(l)));
     const blob = await joinClips(parts);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -738,6 +751,8 @@ app.addEventListener('click', (e) => {
   if (word && S) return openWord(word);
   const story = e.target.closest('[data-story]');
   if (story) { choice.story = story.dataset.story; choice.scene = choice.as = null; return home(`[data-story="${choice.story}"]`); }
+  const book = e.target.closest('[data-book]');
+  if (book) { choice.story = book.dataset.book; choice.scene = choice.as = null; choice.next = false; return home(`[data-book="${choice.story}"]`); }
   const part = e.target.closest('[data-part]');
   if (part) { choice.as = part.dataset.part; return home(`[data-part="${choice.as}"]`); }
   const act = e.target.closest('[data-act]');

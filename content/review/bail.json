@@ -1,0 +1,46 @@
+{
+  "note": "Speakers alternate between the two bullocks. 'अबकी बड़ी मार पड़ेगी' is set as its own line in the Mansarovar printing, so it is Heera's reply.",
+  "speakers": {
+    "hira": "2,4-5,9,11-12",
+    "moti": "3,7,10"
+  },
+  "split": {
+    "0": [
+      [
+        "कहा-"
+      ],
+      [
+        "narrator",
+        "hira"
+      ]
+    ],
+    "1": [
+      [
+        "दिया-"
+      ],
+      [
+        "narrator",
+        "moti"
+      ]
+    ],
+    "6": [
+      [
+        "बोला-"
+      ],
+      [
+        "narrator",
+        "moti"
+      ]
+    ],
+    "8": [
+      [
+        "समझाया-"
+      ],
+      [
+        "narrator",
+        "hira"
+      ]
+    ]
+  },
+  "breaks": []
+}

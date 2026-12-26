@@ -33,7 +33,8 @@ function tidy(units, source) {
 
 for (const id of Object.keys(scenes)) {
   const source = read(`sources/${id}.txt`);
-  const lang = CODES[scenes[id].language];
+  // the two full books keep the units they were reviewed against; library scenes are cut here in any language
+  const lang = CODES[scenes[id].language] ?? (scenes[id].library ? { Hindi: 'hi', Odia: 'or' }[scenes[id].language] : undefined);
   if (lang) {
     const fresh = tidy(segment(source, lang), source).map((u) => ({ ...u, text: source.slice(u.start, u.end) }));
     fs.writeFileSync(new URL(`content/units/${id}.json`, root), JSON.stringify(fresh).replace(/\},\{/g, '},\n{') + '\n');
@@ -65,7 +66,7 @@ for (const id of Object.keys(scenes)) {
       while (u.start < u.end && /\s/.test(source[u.start])) u.start++;
       if (u.start >= u.end) return;
     }
-    if (review.labels) speaker[i] = labelled;
+    if (review.labels && labelled) speaker[i] = labelled; // before the first printed name, the review decides
     const split = review.split[i];
     if (!split) return pieces.push({ scene: u.scene, p: u.p, start: u.start, end: u.end, speaker: review.breaks.includes(i) ? 'break' : speaker[i] });
     const [markers, who] = split;

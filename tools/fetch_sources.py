@@ -83,6 +83,53 @@ STORIES = {
         "author": "Lewis Carroll (1832-1898)", "note": "The opening of the chapter, from the 1866 edition.",
         "start": 'There was a table set out', "end": '\'I sleep when I breathe\'!"',
     },
+    # The library shelf (content/scenes.json "library": true): short scenes voiced on first listen.
+    # "mode": "p" reads paragraph by paragraph, because these scan pages wrap lines inside a paragraph.
+    "panch": {
+        "lang": "hi", "site": "hi.wikisource.org", "page": "प्रेम-द्वादशी/११ पंच परमेश्वर", "mode": "p",
+        "author": "Premchand (1880-1936)", "note": "Khala asks Algu to speak in the panchayat. Scan pages are proofread on Wikisource.",
+        "start": 'चारों ओर से घूम-घामकर', "end": 'ख़ाला—बेटा, क्या बिगाड़ के डर से ईमान की बात न कहोगे?',
+    },
+    "bade": {
+        "lang": "hi", "site": "hi.wikisource.org", "page": "प्रेम-द्वादशी/५ बड़े घर की बेटी", "mode": "p",
+        "author": "Premchand (1880-1936)", "note": "The quarrel over the ghee. Scan pages are proofread on Wikisource.",
+        "start": 'एक दिन दोपहर के समय लालबिहारी', "end": 'आज इसका मज़ा चखाते।',
+    },
+    "bail": {
+        "lang": "hi", "site": "hi.wikisource.org", "page": "प्रेमचंद की सर्वश्रेष्ठ कहानियां/दो बैलों की कथा", "mode": "p",
+        "author": "Premchand (1880-1936)", "note": "Heera and Moti talk as Gaya comes after them.",
+        "start": 'हीरा ने मूक भाषा में कहा', "end": 'मोती दिल में ऐंठकर रह गया।',
+    },
+    "patent": {
+        "lang": "or", "site": "or.wikisource.org", "page": "ଗଳ୍ପସ୍ଵଳ୍ପ/ପେଟେଣ୍ଟ ମେଡିସିନ", "mode": "p",
+        "author": "Fakir Mohan Senapati (1843-1918)", "note": "A husband has a new complaint. Typed transcription.",
+        "start": 'ଘର ଭିତରକୁ ଆସି ଖୁବ୍', "end": 'ପୁରୁଣା ଫିସାଦଟାଏ ବାହାରିଲାଣି?',
+    },
+    "kabuli": {
+        "lang": "bn", "site": "bn.wikisource.org", "page": "গল্পগুচ্ছ (প্রথম খণ্ড)/কাবুলিওয়ালা", "mode": "p",
+        "author": "Rabindranath Tagore (1861-1941)", "note": "The opening: Mini and her father.",
+        "start": 'সকালবেলায় আমার নভেলের', "end": 'আমার এখন কাজ আছে।”',
+    },
+    "ponni": {
+        "lang": "ta", "site": "ta.wikisource.org", "page": "பொன்னியின் செல்வன்/புது வெள்ளம்/ஆழ்வார்க்கடியான் நம்பி", "mode": "p",
+        "author": "Kalki R. Krishnamurthy (1899-1954)", "note": "The quarrel over which god is greater. Kalki's works are in the public domain.",
+        "start": 'சைவர் சொன்னார்:', "end": 'ஞானத்துக்கு மேலே ஞாஸம் என்று ஒன்று இருக்கிறது.',
+    },
+    "kanya": {
+        "lang": "te", "site": "te.wikisource.org", "page": "కన్యాశుల్కము/ప్రథమాంకము",
+        "author": "Gurajada Apparao (1862-1915)", "note": "Act one of the play: Venkatesam has failed his exam.",
+        "start": 'వెంక:\nయిక మీర్నాతో', "end": 'నీ మాష్టరుకుందీ?',
+    },
+    "oz": {
+        "lang": "en", "site": "en.wikisource.org", "page": "The Wonderful Wizard of Oz/Chapter 3", "mode": "p",
+        "author": "L. Frank Baum (1856-1919)", "note": "Dorothy meets the Scarecrow.",
+        "start": '"Good day," said the Scarecrow', "end": 'than you are now."',
+    },
+    "magi": {
+        "lang": "en", "site": "en.wikisource.org", "page": "The Four Million/The Gift of the Magi", "mode": "p",
+        "author": "O. Henry (1862-1910)", "note": "Jim comes home.",
+        "start": '“Jim, darling,” she cried', "end": 'Shall I put the chops on, Jim?”',
+    },
 }
 
 
@@ -110,7 +157,8 @@ for sid in wanted:
     soup = BeautifulSoup(parsed["text"], "html.parser")
     for tag in soup.select("style,script,.ws-noexport,.pagenum,sup.reference,.mw-editsection,.ws-header,#headertemplate"):
         tag.decompose()
-    if "start" in s:
+    mode = s.get("mode", "blocks" if "start" in s else "p")
+    if mode == "blocks":
         # Some of the story can sit outside <p> (seen on the Gujarati page), so read the whole page
         # a block at a time. Picture captions repeat a line of the story and are not part of it.
         for img in soup.select("img"):

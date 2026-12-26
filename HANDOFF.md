@@ -8,6 +8,12 @@
 
 The leaderboard update was sent on 25 December and accepted for review (about 3 hours). It contained your registered email, the repo link, the live link and three products: Sarvam 105B, Saaras and Bulbul. Name, team, Discord and demo video were left blank.
 
+## Added 26 December: a shelf of books, and import
+
+- **Nine new scenes** (three Premchand, Fakir Mohan, Tagore, Kalki, Gurajada, Baum, O. Henry), chosen under "Choose a book". Voices are made on first listen and kept (`worker/books.js`), capped at 6 credits per visitor per day, 15 a day, 40 ever. To see the total: the `bookEver` field of `/api/usage`.
+- **Paste text or open a .txt, EPUB or PDF**, then pick a passage and a part. Uses the own-page caps, plus 6 texts per visitor per day.
+- **Not tested:** a real phone, a real published EPUB or a scanned PDF, and the new caps at their daily and lifetime limits. No native speaker has checked the speaker labels or the voices of the new scenes.
+
 ## Added 26 December: nine more languages
 
 Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and English are live, one short scene each, next to Hindi and Odia. That is every language Bulbul v4 Flash speaks. Scripts are the Wikisource text letter for letter (`tools/cast/verify.mjs`), speakers were labelled by hand, and meanings are machine-written.

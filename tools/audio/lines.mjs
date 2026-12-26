@@ -18,6 +18,12 @@ const voices = read('content/voices.json');
 const only = process.argv[2]; // "featured" to do only the two featured scenes first
 for (const [id, story] of Object.entries(scenes)) {
   const script = read(`content/script/${id}.json`);
+  if (story.library) {
+    // no audio is made here: the Worker voices a library line the first time someone listens (worker/books.js)
+    const lines = script.map((l) => ({ n: l.n, scene: l.scene, speaker: l.speaker, text: l.text, dur: Number(Math.max(2, l.text.length / 11).toFixed(2)) }));
+    fs.writeFileSync(path.join(root, `public/data/${id}.json`), JSON.stringify({ id, ...story, scenes: story.scenes.map(({ from, to, ...s }) => s), cast: voices[id], lines, source: sources[id].url }));
+    continue;
+  }
   const dataFile = path.join(root, `public/data/${id}.json`);
   const previous = fs.existsSync(dataFile) ? read(`public/data/${id}.json`) : { lines: [] };
   const known = new Map(previous.lines.filter((l) => l.audio).map((l) => [l.audio, l.dur]));

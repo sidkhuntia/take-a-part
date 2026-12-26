@@ -3,6 +3,7 @@
 // paid call is counted in the Meter.
 import { DurableObject } from 'cloudflare:workers';
 import { own } from './own.js';
+import { book } from './books.js';
 
 const BYTES_PER_SECOND = 32000; // 16 kHz, 16-bit, mono
 const SESSION_SECONDS = 90; // one reading; the unused part is handed back
@@ -23,6 +24,8 @@ export class Meter extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS used (day TEXT, visitor TEXT, seconds REAL, turns INTEGER, PRIMARY KEY (day, visitor))');
     this.sql.exec('CREATE TABLE IF NOT EXISTS open (id TEXT PRIMARY KEY, visitor TEXT, day TEXT, until INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS own (day TEXT, visitor TEXT, kind TEXT, n INTEGER, credits REAL, PRIMARY KEY (day, visitor, kind))');
+    // library voices and meanings, paid for once and kept (books.js). Never anything a visitor sent.
+    this.sql.exec('CREATE TABLE IF NOT EXISTS shelf (key TEXT PRIMARY KEY, body BLOB)');
   }
 
   one(query, ...args) {
@@ -56,12 +59,16 @@ export class Meter extends DurableObject {
     this.add(row.day, row.visitor, Math.min(used, reserved) - reserved, 0);
   }
 
-  /** Charge one paid call for a reader's own page or words, before it is made (own.js). */
+  /**
+   * Charge one paid call before it is made. A reader's own text (own.js) and the library (books.js,
+   * kinds starting "book") each have their own limits, so one can't use up the other's.
+   */
   spend(visitor, day, kind, credits, limits) {
+    const pool = `(kind LIKE 'book%') = ${kind.startsWith('book') ? 1 : 0}`;
     const count = this.one('SELECT n FROM own WHERE day = ? AND visitor = ? AND kind = ?', day, visitor, kind)?.n || 0;
-    const mine = this.one('SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND visitor = ?', day, visitor).c;
-    const today = this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND visitor != 'tests'", day).c;
-    const ever = this.one('SELECT COALESCE(SUM(credits), 0) AS c FROM own').c;
+    const mine = this.one(`SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND visitor = ? AND ${pool}`, day, visitor).c;
+    const today = this.one(`SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND visitor != 'tests' AND ${pool}`, day).c;
+    const ever = this.one(`SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE ${pool}`).c;
     if (ever + credits > limits.totalCredits) return { code: 'cap_total' };
     if (visitor !== 'tests') {
       if (count >= limits.count[kind] || mine + credits > limits.visitorCredits) return { code: 'cap_visitor' };
@@ -71,10 +78,20 @@ export class Meter extends DurableObject {
     return {};
   }
 
+  saved(key) {
+    return this.one('SELECT body FROM shelf WHERE key = ?', key)?.body ?? null;
+  }
+
+  save(key, body) {
+    this.sql.exec('INSERT OR REPLACE INTO shelf VALUES (?, ?)', key, body);
+  }
+
   totals(day) {
     return {
-      ownToday: this.one('SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ?', day).c,
-      ownEver: this.one('SELECT COALESCE(SUM(credits), 0) AS c FROM own').c,
+      ownToday: this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND kind NOT LIKE 'book%'", day).c,
+      ownEver: this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE kind NOT LIKE 'book%'").c,
+      bookToday: this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND kind LIKE 'book%'", day).c,
+      bookEver: this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE kind LIKE 'book%'").c,
       today: this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used WHERE day = ?', day).s,
       ever: this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used').s,
       turns: this.one('SELECT COALESCE(SUM(turns), 0) AS n FROM used').n,
@@ -204,6 +221,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/listen') return listen(request, env, ctx, url);
     if (url.pathname.startsWith('/api/own/')) return own(request, env, url, visitorId);
+    if (url.pathname.startsWith('/api/book/')) return book(request, env, url, visitorId);
     if (url.pathname === '/api/usage' && env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY) {
       return Response.json(await env.METER.get(env.METER.idFromName('all')).totals(istDay()));
     }

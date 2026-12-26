@@ -109,6 +109,7 @@ function applyOverrides(data, id, lines) {
 const spell = (id, language) => id === 'rebati' ? romanizeOdia : id === 'idgah' ? romanizeHindi : (w) => romanize(w, LANGUAGES[language].code);
 for (const [id, story] of Object.entries(scenes)) {
   if (ids.length && !ids.includes(id)) continue;
+  if (story.library) continue; // library meanings are made on the first tap (worker/books.js)
   const script = read(`content/script/${id}.json`).filter((l) => l.speaker !== 'break' && (only !== 'featured' || l.scene === story.featured));
   const lines = script.map((l) => ({ n: l.n, text: l.text, words: tokens(l.text).map(bare).filter(Boolean) }));
   const unique = [...new Set(lines.flatMap((l) => l.words))];

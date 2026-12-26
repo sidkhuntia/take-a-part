@@ -1,8 +1,9 @@
-// "Read your own page" and "Say it, then read it": the screens that turn a photo, or a reader's own
-// words, into a scene. The scene itself is performed by app.js; this file only supplies the text,
+// "Read your own page", "Paste or open a book" and "Say it, then read it": the screens that turn a
+// photo, a reader's own text or their own words into a scene. The scene itself is performed by app.js; this file only supplies the text,
 // the voices and the word meanings, through the Worker (worker/own.js).
 
 import { icon } from './view.js';
+import { open as openFile, paragraphs } from './files.js';
 
 const PROBLEMS = {
   cap_visitor: 'You’ve used today’s turns for this. The stories on the first screen still work.',
@@ -21,10 +22,13 @@ const VOICE_PROBLEMS = {
   cap_total: 'The credit for voicing readers’ own pages is used up. You can still read your lines.',
 };
 const SPEECH_SECONDS = 28; // Dictate takes a clip of up to 30 s
+const PASSAGE = 900; // characters sent at a time; the Worker cuts at the same length
+const TITLES = { page: 'Read your own page', text: 'Paste or open a book', tell: 'Say it, then read it' };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 let hooks; // { root, languages: [[code, name, native]], current(), perform(story, part), home() }
-let view = null; // 'page' | 'tell', while one of these screens is showing
+let view = null; // 'page' | 'text' | 'tell', while one of these screens is showing
+let opened = null; // the reader's file, or long paste, being picked from. Kept in this tab only.
 let lang = 'hi';
 let visit = 0; // bumped on every screen change, so a late answer can't draw over another screen
 let recording = null;
@@ -37,6 +41,7 @@ export const ownShowing = () => view !== null;
 export const ownEntry = () => `<div class="own-entry">
   <button data-own="page">Read your own page</button>
   <button data-own="tell">Say it, then read it</button>
+  <button data-own="text">Paste text or open a book file</button>
 </div>`;
 
 async function call(path, init) {
@@ -50,6 +55,7 @@ async function call(path, init) {
   const problem = await res.json().catch(() => ({}));
   const message = problem.error === 'wrong_language'
     ? `That looks like ${problem.seen || 'another language'}. Choose that language above and try again.`
+    : problem.error === 'unreadable' && path.startsWith('text') ? 'There is too little text there to read. Pick a longer passage.'
     : PROBLEMS[problem.error] || PROBLEMS.unavailable;
   throw Object.assign(new Error(message), { code: problem.error });
 }
@@ -81,6 +87,19 @@ function ask(problem = '') {
       ${again()}
       <p class="own-note">The photo goes to Sarvam AI, which reads the text and voices it. Sarvam may keep it for up to 45 days; this site keeps no copy. Don’t photograph anything private.</p>`);
   }
+  if (view === 'text') {
+    return frame(TITLES.text, `
+      <p>Bring a story of your own. Pick a passage, pick who you are, and the cast reads the rest.</p>
+      ${picker()}
+      ${notice}
+      <label class="own-file primary">Open a .txt, EPUB or PDF<input type="file" accept=".txt,.epub,.pdf,text/plain,application/pdf,application/epub+zip" data-own="file"></label>
+      <div class="field"><label for="own-paste">Or paste the text</label>
+        <textarea id="own-paste" rows="6"></textarea></div>
+      <button data-own="paste">Use this text</button>
+      ${opened ? '<button data-own="resume">Back to your file</button>' : ''}
+      ${again()}
+      <p class="own-note">Your file is opened on this phone and is not uploaded. Only the passage you pick, up to about ${PASSAGE} characters, goes to Sarvam AI to work out who speaks and to voice it; a PDF page goes as a picture, which Sarvam may keep for up to 45 days. This site keeps no copy.</p>`);
+  }
   frame('Say it, then read it', `
     <p>Tell something in your own words: your morning, a memory, a story from home. It gets written down, and you read it.</p>
     ${picker()}
@@ -91,7 +110,7 @@ function ask(problem = '') {
 }
 
 function working(text) {
-  frame(view === 'page' ? 'Read your own page' : 'Say it, then read it', `<p class="own-wait" role="status">${text}</p>`);
+  frame(TITLES[view], `<p class="own-wait" role="status">${text}</p>`);
 }
 
 /** Which lines the reader reads, for a choice of part. */
@@ -115,8 +134,13 @@ function preview() {
     ['all', 'Read it all yourself', n],
   ];
   if (!parts.some(([id]) => id === result.part)) result.part = view === 'tell' ? 'all' : parts[0][0];
-  frame(view === 'page' ? 'Your page' : 'Your words', `
-    <p>${view === 'page' ? 'This is what was read from your page. Check it against the book.' : 'This is what you said, written down.'}${result.cut ? ' It was long, so this is the first part.' : ''}</p>
+  const words = {
+    page: ['Your page', 'This is what was read from your page. Check it against the book.', 'Another page'],
+    text: ['Your passage', 'This is the passage you picked, cut into lines.', 'Another passage or file'],
+    tell: ['Your words', 'This is what you said, written down.', 'Say something else'],
+  }[view];
+  frame(words[0], `
+    <p>${words[1]}${result.cut ? ' It was long, so this is the first part.' : ''}</p>
     <div class="own-text" lang="${tag}">${result.units.map((u) => `<p>${esc(u.text)}</p>`).join('')}</div>
     <div class="field">
       <h2 id="own-parts">Your part</h2>
@@ -124,7 +148,7 @@ function preview() {
         ${parts.map(([id, label, k]) => `<button class="part" role="radio" aria-checked="${id === result.part}" data-own="part" data-as="${id}"><span>${label}</span><small>${k} ${k === 1 ? 'line' : 'lines'}</small></button>`).join('')}
       </div>
     </div>
-    <button data-own="new">${view === 'page' ? 'Another page' : 'Say something else'}</button>
+    <button data-own="new">${words[2]}</button>
     <div class="start"><button class="primary" data-own="start">Start reading</button></div>`);
   markYours();
 }
@@ -141,7 +165,7 @@ function story(kind, result) {
     dur: Math.max(2, u.text.length / 11),
   }));
   const me = part === 'turns' || part === 'all' ? 'you' : part;
-  const title = kind === 'page' ? 'Your page' : 'Your words';
+  const title = { page: 'Your page', text: 'Your passage', tell: 'Your words' }[kind];
 
   // each voice is made (and paid for) only when it is about to be heard, then kept for replays
   const voice = (line) => {
@@ -219,6 +243,102 @@ async function photo(file) {
   submit('page', blob, 'image/jpeg', waiting);
 }
 
+/* ---------- pasted text and files ---------- */
+
+/** Choose where to start: the passage runs from the tapped paragraph for about PASSAGE characters. */
+function pick() {
+  const { chapters, at, from } = opened;
+  const list = chapters[at].paragraphs;
+  frame('Pick a passage', `
+    <p>Tap the paragraph to start from.</p>
+    ${chapters.length > 1 ? `<div class="field"><label for="own-chapter">Section of the book</label>
+      <select id="own-chapter">${chapters.map((c, k) => `<option value="${k}" ${k === at ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select></div>` : ''}
+    <div class="own-pick">${list.map((p, k) => `<button data-own="from" data-k="${k}" aria-pressed="false">${esc(p)}</button>`).join('')}</div>
+    <div class="start"><button class="primary" data-own="use">Use this passage</button></div>`);
+  markPassage(from);
+}
+function passage() {
+  const list = opened.chapters[opened.at].paragraphs;
+  let n = 0, end = opened.from;
+  while (end < list.length && (end === opened.from || n + list[end].length <= PASSAGE)) n += list[end++].length;
+  return { end, text: list.slice(opened.from, end).join('\n') };
+}
+function markPassage(from) {
+  opened.from = from;
+  const { end } = passage();
+  hooks.root.querySelectorAll('[data-own="from"]').forEach((b, k) => b.setAttribute('aria-pressed', k >= from && k < end));
+}
+
+// the script says which language it is, except that Hindi and Marathi share one
+const SCRIPT_OF = [['hi', /\p{Script=Devanagari}/gu], ['od', /\p{Script=Oriya}/gu], ['bn', /\p{Script=Bengali}/gu], ['gu', /\p{Script=Gujarati}/gu], ['kn', /\p{Script=Kannada}/gu],
+  ['ml', /\p{Script=Malayalam}/gu], ['pa', /\p{Script=Gurmukhi}/gu], ['ta', /\p{Script=Tamil}/gu], ['te', /\p{Script=Telugu}/gu], ['en', /\p{Script=Latin}/gu]];
+function languageOf(text) {
+  const letters = text.match(/\p{L}/gu)?.length || 1;
+  const found = SCRIPT_OF.find(([, script]) => (text.match(script)?.length || 0) / letters >= 0.6)?.[0];
+  return found === 'hi' && lang === 'mr' ? 'mr' : found || lang;
+}
+function sendText(text) {
+  lang = languageOf(text);
+  submit('text', text.slice(0, 4000), 'text/plain; charset=utf-8', 'Working out who speaks. This takes a few seconds.');
+}
+
+/** A PDF page is shown, then read like a photograph. */
+async function page() {
+  const { pdf, at } = opened;
+  frame('Pick a page', `
+    <div class="own-pages">
+      <button data-own="turn" data-by="-1" ${at <= 1 ? 'disabled' : ''}>Previous</button>
+      <label>Page <input id="own-page" type="number" inputmode="numeric" min="1" max="${pdf.pages}" value="${at}"> of ${pdf.pages}</label>
+      <button data-own="turn" data-by="1" ${at >= pdf.pages ? 'disabled' : ''}>Next</button>
+    </div>
+    <div class="own-sheet" role="img" aria-label="Page ${at}"><p class="own-wait">Opening the page…</p></div>
+    <div class="start"><button class="primary" data-own="readpage">Read this page</button></div>`);
+  const mine = visit;
+  try {
+    const canvas = await pdf.draw(at, 1000);
+    if (mine === visit) hooks.root.querySelector('.own-sheet').replaceChildren(canvas);
+  } catch {
+    if (mine === visit) ask('That page couldn’t be drawn. Try another, or photograph it instead.');
+  }
+}
+const goPage = (n) => { opened.at = Math.min(opened.pdf.pages, Math.max(1, Math.round(n) || 1)); page(); };
+
+async function readPdfPage() {
+  const waiting = 'Reading your page. This takes a few seconds.';
+  const { pdf, at } = opened;
+  working(waiting);
+  const mine = visit;
+  let blob = null;
+  try {
+    const canvas = await pdf.draw(at, 1800);
+    blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+  } catch { /* told below */ }
+  if (mine !== visit) return;
+  if (!blob) return ask('That page couldn’t be drawn. Try another, or photograph it instead.');
+  submit('page', blob, 'image/jpeg', waiting);
+}
+
+async function file(chosen) {
+  working('Opening your file on this phone.');
+  const mine = visit;
+  try {
+    const got = await openFile(chosen);
+    if (mine !== visit) return;
+    opened = got.pdf ? { pdf: got.pdf, at: 1 } : { chapters: got.chapters, at: 0, from: 0 };
+    if (got.pdf) page(); else pick();
+  } catch (e) {
+    if (mine === visit) ask(e.message);
+  }
+}
+
+function paste() {
+  const all = paragraphs(hooks.root.querySelector('#own-paste').value);
+  if (!all.length) return ask('Paste some text first.');
+  if (all.join('').length <= PASSAGE) return sendText(all.join('\n'));
+  opened = { chapters: [{ title: 'Your text', paragraphs: all }], at: 0, from: 0 };
+  pick();
+}
+
 /* ---------- speaking ---------- */
 
 function stopRecording(discard) {
@@ -270,6 +390,7 @@ async function record() {
 
 function open(kind) {
   view = kind;
+  opened = null;
   lang = hooks.current();
   history.pushState({ own: true }, '');
   ask();
@@ -277,7 +398,14 @@ function open(kind) {
 
 const actions = {
   page: () => open('page'),
+  text: () => open('text'),
   tell: () => open('tell'),
+  paste,
+  resume: () => (opened.pdf ? page() : pick()),
+  from: (button) => markPassage(Number(button.dataset.k)),
+  use: () => sendText(passage().text),
+  turn: (button) => goPage(opened.at + Number(button.dataset.by)),
+  readpage: readPdfPage,
   back: () => history.back(),
   new: () => ask(),
   last: () => preview(),
@@ -311,6 +439,9 @@ export function setupOwn(given) {
   });
   hooks.root.addEventListener('change', (e) => {
     if (e.target.dataset.own === 'photo' && e.target.files[0]) photo(e.target.files[0]);
+    if (e.target.dataset.own === 'file' && e.target.files[0]) file(e.target.files[0]);
+    if (e.target.id === 'own-chapter') { opened.at = Number(e.target.value); opened.from = 0; pick(); }
+    if (e.target.id === 'own-page') goPage(Number(e.target.value));
     if (e.target.id === 'own-lang') { lang = e.target.value; ask(); }
   });
   addEventListener('popstate', () => {

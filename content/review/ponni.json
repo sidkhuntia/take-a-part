@@ -1,0 +1,10 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "saiva": "1-5",
+    "nambi": "7-12",
+    "advaitin": "15-20"
+  },
+  "split": {},
+  "breaks": []
+}

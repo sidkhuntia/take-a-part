@@ -6,7 +6,7 @@ Many adults speak an Indian language fluently and read its script slowly. Take a
 
 No signup. Built for a phone. Made for the Sarvam AI Year-End Hackathon, track "Read More Books".
 
-- **Eleven languages.** Premchand's *Idgah* (Hindi) and Fakir Mohan Senapati's *Rebati* (Odia) in full, cut into 28 scenes, and one short scene each in Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and English. These are all the languages Bulbul v4 Flash speaks.
+- **A shelf of books in eleven languages.** Premchand's *Idgah* (Hindi) and Fakir Mohan Senapati's *Rebati* (Odia) in full, cut into 28 scenes, and 18 short scenes: more Premchand, Tagore's *Kabuliwala*, Kalki's *Ponniyin Selvan*, *Kanyasulkam*, *The Wizard of Oz* and others below. These are all the languages Bulbul v4 Flash speaks.
 
 | Language | Scene from | Author |
 | --- | --- | --- |
@@ -20,11 +20,23 @@ No signup. Built for a phone. Made for the Sarvam AI Year-End Hackathon, track "
 | Punjabi | Three Questions | Tolstoy, in Punjabi by Abhai Singh |
 | English | A Mad Tea-Party | Lewis Carroll |
 
+Also on the shelf, each voiced the first time someone listens:
+
+| Language | Scene from | Author |
+| --- | --- | --- |
+| Hindi | पंच परमेश्वर, बड़े घर की बेटी, दो बैलों की कथा | Premchand |
+| Odia | ପେଟେଣ୍ଟ ମେଡିସିନ | Fakir Mohan Senapati |
+| Bengali | Kabuliwala | Rabindranath Tagore |
+| Tamil | Ponniyin Selvan | Kalki |
+| Telugu | Kanyasulkam | Gurajada Apparao |
+| English | The Wonderful Wizard of Oz, The Gift of the Magi | L. Frank Baum, O. Henry |
+
 - **The cast goes at your pace.** The line being read is highlighted, and "Slower" slows the voices without changing their pitch.
 - **Your line waits for you.** Words light up as they are heard. Slow reading and long pauses are fine. Restart or skip whenever you like. Nobody is scored.
 - **Tap any word** to hear it, see it in English letters, and get its meaning in this sentence.
 - **The radio play.** At the end the scene replays with your recorded lines in place of the AI voice, and you can save it.
 - **Read your own page.** Photograph a page of any book. The text is read off it, the people who speak in it become parts, and the cast performs it with you. A page with no dialogue can be read in turns, line by line.
+- **Paste or open a book.** Paste text, or open a .txt, EPUB or PDF. The file is opened on the phone; you pick a passage or a page, then a part.
 - **Say it, then read it.** Tell something in your own words for up to 28 seconds. It is written down, without the ums and false starts, and becomes your reading. Your own sentences are the easiest first text there is.
 
 ## How it uses Sarvam
@@ -64,11 +76,17 @@ voice ─> Dictate ──────> split into lines (code) ─────�
 - **Caps** (in the same Durable Object): per visitor per day 3 pages, 5 tellings and 6 credits; 30 credits a day for everyone; 120 credits for the life of the site. The voice and meaning endpoints accept only text the Worker has signed, so they can't be used to speak something else.
 - **Nothing is kept by this site.** The browser shrinks the photo (which also drops its location data) before sending it. Sarvam keeps documents for its own retention period (its docs say up to 45 days), and the screen says so before you send one.
 
+## The shelf, and what it costs
+
+The nine newer scenes ship as text only. Their voices and word meanings are made by the Worker (`worker/books.js`) the first time anyone asks, then kept in its Durable Object, so each is paid for once: about 16 credits if every line of all nine is heard. The Worker reads the line from its own data, so a caller can choose a line but never what is said. Caps: 6 new credits per visitor per day, 15 a day for everyone, 40 for the life of the site.
+
+Your own text: a pasted or opened passage (up to about 900 characters) goes through the same path as a photographed page, without the photograph: Prism checks it, 105B labels who speaks, Bulbul voices each line as it is heard. A PDF page is drawn on the phone (with pdf.js) and read by Document AI like a photo, which handles Indian scripts better than a PDF's text layer.
+
 ## The story text is the author's, to the letter
 
 `tools/fetch_sources.py` downloads every story from Wikisource (page, revision and checksum are recorded in `sources/sources.json`). The performed script is a list of exact slices of that file, and `tools/cast/verify.mjs` fails the deploy if anything is invented, dropped or reordered. Printed oddities are kept rather than "corrected". The nine short scenes are unbroken excerpts between a recorded start and end; the few fixes (picture captions, a word broken across a line) are listed in `sources/sources.json`.
 
-For Hindi and Odia, `sarvam-105b` drafted who speaks each part; every unit was then checked by hand, and 152 of 878 draft labels were changed. The other nine were labelled by hand. The reviewed labels are in `content/review/`.
+For Idgah and Rebati, `sarvam-105b` drafted who speaks each part; every unit was then checked by hand, and 152 of 878 draft labels were changed. The other 18 scenes were labelled by hand. The reviewed labels are in `content/review/`.
 
 ## When a line counts as read
 
@@ -147,4 +165,4 @@ It reads the test key from `~/.config/take-a-part/test.key`. The nine short scen
 
 ## Credits and licences
 
-The original works are in the public domain. Transcriptions and the Malayalam translation are from Wikisource, CC BY-SA 4.0; each story's page and licence are recorded in `sources/sources.json`. Typeface: Anek by Ek Type, SIL Open Font License. Voices, listening and language models by [Sarvam AI](https://www.sarvam.ai).
+The original works are in the public domain. Transcriptions and the Malayalam translation are from Wikisource, CC BY-SA 4.0; each story's page and licence are recorded in `sources/sources.json`. Typeface: Anek by Ek Type, SIL Open Font License. PDF pages are drawn with [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0). Voices, listening and language models by [Sarvam AI](https://www.sarvam.ai).

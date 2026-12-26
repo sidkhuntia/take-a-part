@@ -1,0 +1,9 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "della": "0,2-10,13,15-16,20,22-25,27-28",
+    "jim": "11,18"
+  },
+  "split": {},
+  "breaks": []
+}

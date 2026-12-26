@@ -3,6 +3,7 @@
 // charged to the Meter before it is made. Nothing a visitor sends is stored here.
 //
 //   /api/own/page   photo -> Document AI (text) -> Sarvam Prism (is it safe to perform?) -> Sarvam 105B (who speaks)
+//   /api/own/text   pasted or file text -> Sarvam Prism -> Sarvam 105B (who speaks)
 //   /api/own/told   30 s of speech -> Dictate (written down, without the ums and false starts)
 //   /api/own/say    one line -> Bulbul (voice), only for text this Worker signed
 //   /api/own/words  one line -> Sarvam 105B (meanings), only for text this Worker signed
@@ -15,7 +16,7 @@ import { romanize } from '../tools/words/romanize_indic.mjs';
 
 const API = 'https://api.sarvam.ai';
 export const OWN_LIMITS = {
-  count: { page: 3, told: 5, say: 150, words: 60 }, // per visitor per day
+  count: { page: 3, told: 5, text: 6, say: 150, words: 60 }, // per visitor per day
   visitorCredits: 6, // per visitor per day; 1 credit = Re 1
   dayCredits: 30, // everyone together
   totalCredits: 120, // for the whole life of the site
@@ -25,7 +26,7 @@ const PHOTO_BYTES = 3_000_000;
 const SPEECH_BYTES = 800_000; // about 30 s as the browser records it
 const PARSE_TAGS_SKIPPED = /header|footer|footnote|page-number|folio|image|photograph|chart|diagram|advertisement|caption|formula/;
 
-const NAMES = Object.fromEntries(Object.entries(LANGUAGES).map(([name, v]) => [v.code, { name, ...v }]));
+export const NAMES = Object.fromEntries(Object.entries(LANGUAGES).map(([name, v]) => [v.code, { name, ...v }]));
 const SCRIPTS = {
   hi: /\p{Script=Devanagari}/gu, mr: /\p{Script=Devanagari}/gu, od: /\p{Script=Oriya}/gu, bn: /\p{Script=Bengali}/gu,
   gu: /\p{Script=Gujarati}/gu, kn: /\p{Script=Kannada}/gu, ml: /\p{Script=Malayalam}/gu, pa: /\p{Script=Gurmukhi}/gu,
@@ -46,7 +47,7 @@ const VOICES = {
   en: [['sarang_en_narration'], ['dev_en_conversational'], ['aparna_en_companion'], ['dev_en_conversational', 0.25], ['nupur_en_kids']],
 };
 
-class Refused extends Error {
+export class Refused extends Error {
   constructor(code, status = 400, more = {}) {
     super(code);
     Object.assign(this, { code, status, more });
@@ -73,7 +74,7 @@ async function open(env, t) {
 
 /* ---------- Sarvam ---------- */
 
-async function sarvam(env, path, init = {}) {
+export async function sarvam(env, path, init = {}) {
   const res = await fetch(API + path, { ...init, headers: { 'api-subscription-key': env.SARVAM_API_KEY, ...init.headers }, signal: AbortSignal.timeout(30000) });
   if (!res.ok) {
     console.error('own', path, res.status, (await res.text()).slice(0, 300));
@@ -81,7 +82,7 @@ async function sarvam(env, path, init = {}) {
   }
   return res.json();
 }
-const json = (body) => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+export const json = (body) => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 const parseJson = (s) => JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1));
 async function chat(env, system, user, max_tokens, temperature = 0.1) {
   const out = await sarvam(env, '/v2/chat/completions', json({ model: 'sarvam-105b-conversations', messages: [{ role: 'system', content: system }, { role: 'user', content: user }], max_tokens, temperature }));
@@ -226,6 +227,33 @@ async function story(env, code, units, characters, labels) {
   };
 }
 
+/* ---------- word meanings ---------- */
+
+/** Sarvam 105B: the line in English, and each word's meaning in it. {} if the answer can't be used. */
+export async function meanings(env, code, line, words) {
+  const language = NAMES[code].name;
+  let system = `You help an adult who is learning to read ${language}. You get one line from a page, with its words listed in order. Give:
+"t": a plain, faithful English translation of the line (it may be only part of a sentence; translate just that part, add nothing),
+"m": one [word, meaning] pair for EACH listed word, in the same order. Copy the word exactly. The meaning is 1 to 4 plain English words for THAT word alone as used in this line, never for its neighbour. No grammar terms.
+Reply with JSON only: {"t":"...","m":[["word","meaning"]]}`;
+  if (code === 'en') system = system.replace('a plain, faithful English translation of the line', 'the line said again in very simple English').replace('1 to 4 plain English words for THAT word alone', 'what THAT word alone means, in 1 to 6 very simple English words,');
+  try {
+    const got = parseJson(await chat(env, system, `${line}\nwords (${words.length}): ${words.map((w, i) => `${i + 1}:${w}`).join(' ')}`, 1800));
+    // a meaning is kept only if it came back beside its own word, so a skipped word can't shift the rest
+    return { t: String(got.t || ''), m: words.map((w, i) => (bare(String(got.m?.[i]?.[0] ?? '')) === w ? String(got.m[i][1]) : null)) };
+  } catch (error) {
+    console.error('meanings', error.message);
+    return {};
+  }
+}
+
+/** English letters for each word, by spelling rules (no paid call). */
+export function english(code, words) {
+  if (code === 'en') return [];
+  const spell = code === 'hi' ? romanizeHindi : code === 'od' ? romanizeOdia : (w) => romanize(w, code);
+  return words.map((w) => spell(w));
+}
+
 /* ---------- the endpoints ---------- */
 
 async function body(request, limit) {
@@ -249,6 +277,18 @@ const routes = {
     const { kept, cut } = shorten(lines(paragraphs.map(clean).filter(Boolean).join('\n'), code));
     const text = kept.map((u) => u.text).join('\n');
     checkScript(text, code);
+    await screen(env, text);
+    const { characters, labels } = await cast(env, kept, NAMES[code].name);
+    return Response.json({ ...(await story(env, code, kept, characters, labels)), cut });
+  },
+
+  /** Text the reader pasted, or cut from a file their phone opened. Same checks and casting as a page. */
+  async text({ env, request, code, charge }) {
+    const raw = new TextDecoder().decode(await body(request, 12000));
+    const { kept, cut } = shorten(lines(raw.split(/\n+/).map(clean).filter(Boolean).join('\n'), code));
+    const text = kept.map((u) => u.text).join('\n');
+    checkScript(text, code);
+    await charge('text', 0.15); // Prism and a short 105B call
     await screen(env, text);
     const { characters, labels } = await cast(env, kept, NAMES[code].name);
     return Response.json({ ...(await story(env, code, kept, characters, labels)), cut });
@@ -287,25 +327,10 @@ const routes = {
     if (t.l !== NAMES[code].tts) throw new Refused('bad_request');
     const words = tokens(t.t).map(bare).filter(Boolean);
     await charge('words', 0.05);
-    const language = NAMES[code].name;
-    let system = `You help an adult who is learning to read ${language}. You get one line from a page, with its words listed in order. Give:
-"t": a plain, faithful English translation of the line (it may be only part of a sentence; translate just that part, add nothing),
-"m": one [word, meaning] pair for EACH listed word, in the same order. Copy the word exactly. The meaning is 1 to 4 plain English words for THAT word alone as used in this line, never for its neighbour. No grammar terms.
-Reply with JSON only: {"t":"...","m":[["word","meaning"]]}`;
-    if (code === 'en') system = system.replace('a plain, faithful English translation of the line', 'the line said again in very simple English').replace('1 to 4 plain English words for THAT word alone', 'what THAT word alone means, in 1 to 6 very simple English words,');
-    let meaning = {};
-    try {
-      const got = parseJson(await chat(env, system, `${t.t}\nwords (${words.length}): ${words.map((w, i) => `${i + 1}:${w}`).join(' ')}`, 1800));
-      // a meaning is kept only if it came back beside its own word, so a skipped word can't shift the rest
-      meaning = { t: String(got.t || ''), m: words.map((w, i) => (bare(String(got.m?.[i]?.[0] ?? '')) === w ? String(got.m[i][1]) : null)) };
-    } catch (error) {
-      console.error('own words', error.message);
-    }
-    const spell = code === 'en' ? null : code === 'hi' ? romanizeHindi : code === 'od' ? romanizeOdia : (w) => romanize(w, code);
     const narrator = VOICES[code][0];
     return Response.json({
-      ...meaning,
-      r: spell ? words.map(spell) : [],
+      ...(await meanings(env, code, t.t, words)),
+      r: english(code, words),
       a: await Promise.all(words.map((w) => ticket(env, w, t.l, narrator, 0.82))),
     });
   },

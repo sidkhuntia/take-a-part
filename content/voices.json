@@ -356,5 +356,211 @@
       "pace": 0.82,
       "pitch": -0.2
     }
+  },
+  "panch": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "ratan_hi_documentary",
+      "pace": 0.92
+    },
+    "khala": {
+      "name": "Khala",
+      "native": "ख़ाला",
+      "role": "asks for justice",
+      "voice": "roopa_hi_narration",
+      "pace": 0.93,
+      "pitch": -0.15
+    },
+    "algu": {
+      "name": "Algu",
+      "native": "अलगू",
+      "role": "does not want to choose",
+      "voice": "ashok_hi_character",
+      "pace": 0.95
+    }
+  },
+  "bade": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "ratan_hi_documentary",
+      "pace": 0.92
+    },
+    "lalbihari": {
+      "name": "Lalbihari",
+      "native": "लालबिहारी",
+      "role": "the hungry brother-in-law",
+      "voice": "ashok_hi_character",
+      "pace": 0.97
+    },
+    "anandi": {
+      "name": "Anandi",
+      "native": "आनन्दी",
+      "role": "the daughter of a big house",
+      "voice": "roopa_hi_narration",
+      "pace": 0.95
+    }
+  },
+  "bail": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "roopa_hi_narration",
+      "pace": 0.92
+    },
+    "hira": {
+      "name": "Heera",
+      "native": "हीरा",
+      "role": "the patient one",
+      "voice": "ashok_hi_character",
+      "pace": 0.93
+    },
+    "moti": {
+      "name": "Moti",
+      "native": "मोती",
+      "role": "the hot-headed one",
+      "voice": "ratan_hi_documentary",
+      "pace": 0.97,
+      "pitch": -0.2
+    }
+  },
+  "patent": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "debasish_or_narration",
+      "pace": 0.92
+    },
+    "babu": {
+      "name": "Husband",
+      "native": "ବାବୁ",
+      "role": "has a new complaint",
+      "voice": "manas_or_customer",
+      "pace": 0.93
+    },
+    "wife": {
+      "name": "Wife",
+      "native": "ସାଆନ୍ତାଣୀ",
+      "role": "has heard it all before",
+      "voice": "rashmita_or_companion",
+      "pace": 0.95
+    }
+  },
+  "kabuli": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "arnab_bn_conversation",
+      "pace": 0.92
+    },
+    "mini": {
+      "name": "Mini",
+      "native": "মিনি",
+      "role": "five years old, never quiet",
+      "voice": "roopa_bn_conversational",
+      "pace": 0.95,
+      "pitch": 0.25
+    },
+    "baba": {
+      "name": "Father",
+      "native": "বাবা",
+      "role": "trying to write his novel",
+      "voice": "bimal_bn_suspense",
+      "pace": 0.95
+    }
+  },
+  "ponni": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "meenakshi_ta_narration",
+      "pace": 0.92
+    },
+    "saiva": {
+      "name": "Shaiva",
+      "native": "சைவர்",
+      "role": "speaks for Shiva",
+      "voice": "ilango_ta_customer",
+      "pace": 0.95
+    },
+    "nambi": {
+      "name": "Nambi",
+      "native": "நம்பி",
+      "role": "speaks for Vishnu, loudly",
+      "voice": "vijay_ta_narration",
+      "pace": 0.97
+    },
+    "advaitin": {
+      "name": "Monk",
+      "native": "சந்நியாசி",
+      "role": "says both are one",
+      "voice": "gokul_ta_narration",
+      "pace": 0.92,
+      "pitch": -0.2
+    }
+  },
+  "kanya": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "lavanya_te_narration",
+      "pace": 0.92
+    },
+    "venkatesam": {
+      "name": "Venkatesam",
+      "native": "వెంకటేశం",
+      "role": "a schoolboy who failed",
+      "voice": "charan_te_companion",
+      "pace": 0.95,
+      "pitch": 0.25
+    },
+    "girisam": {
+      "name": "Girisam",
+      "native": "గిరీశం",
+      "role": "his teacher, a great talker",
+      "voice": "raviteja_te_narration",
+      "pace": 0.97
+    }
+  },
+  "oz": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "sarang_en_narration",
+      "pace": 0.92
+    },
+    "dorothy": {
+      "name": "Dorothy",
+      "role": "on the way to the Emerald City",
+      "voice": "nupur_en_kids",
+      "pace": 0.93
+    },
+    "scarecrow": {
+      "name": "Scarecrow",
+      "role": "stuffed with straw",
+      "voice": "dev_en_conversational",
+      "pace": 0.93
+    }
+  },
+  "magi": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "sarang_en_narration",
+      "pace": 0.92
+    },
+    "della": {
+      "name": "Della",
+      "role": "sold her hair for a present",
+      "voice": "aparna_en_companion",
+      "pace": 0.93
+    },
+    "jim": {
+      "name": "Jim",
+      "role": "cannot believe it",
+      "voice": "dev_en_conversational",
+      "pace": 0.92
+    }
   }
 }
