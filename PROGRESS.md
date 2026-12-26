@@ -60,6 +60,12 @@ Live meter: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.confi
 - Caps (`worker/index.js`): 480 s and 150 readings per visitor per day, 5400 s per day, 60000 s ever.
 - Visitor IP is only stored hashed.
 
+## Bring your own words (26 Dec)
+
+- Built and deployed: `worker/own.js`, `public/js/own.js`, `public/own.css`, `tools/test/own.mjs`. Hooks into `app.js` are `clipFor`, `story.lookup`, `story.back`, `perform`.
+- Speakers on a visitor's page are 105B (keyed labels, temperature 0) plus a code rule for lead-ins to quotations. Prism scored 57/65 to 105B's 60/65, so Prism only screens the page.
+- Document AI can return short dialogue lines as a `table` block; `blockText` keeps its rows.
+
 ## Status
 
 - [x] Setup: key, access, deploy test, sources, recorder

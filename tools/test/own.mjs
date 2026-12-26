@@ -1,7 +1,7 @@
 // "Read your own page" and "Say it, then read it" in a real browser, plus one line of a Hindi story.
 // Uses the real Sarvam APIs: about 3 credits a run. BASE=... node tools/test/own.mjs <shots-dir> [telling.mp3]
 import path from 'node:path';
-import { open, say, state, until, story, clip, root } from './harness.mjs';
+import { open, say, state, until, story, clip, TEST_KEY } from './harness.mjs';
 
 const out = process.argv[2] || 'private/shots';
 const telling = process.argv[3];
@@ -11,6 +11,12 @@ const key = (s) => s.replace(/[^\p{L}]/gu, '').replace(/ू/g, 'ु');
 const reading = (text) => book.lines.find((l) => l.audio && key(l.text).includes(key(text))) ?? book.lines.find((l) => l.audio && key(text).includes(key(l.text)));
 
 const { browser, page, problems } = await open({ url: '/?story=idgah' });
+// as the tests' own visitor, so a run doesn't use up this network's daily allowance
+await page.route('**/api/own/**', (route) => {
+  const url = new URL(route.request().url());
+  url.searchParams.set('test', TEST_KEY);
+  route.continue({ url: url.href });
+});
 const calls = [];
 page.on('request', (r) => { if (r.url().includes('/api/own/')) calls.push(new URL(r.url()).pathname.split('/').pop()); });
 const shot = (name, full) => page.screenshot({ path: path.join(out, `${name}.png`), fullPage: full });
@@ -68,6 +74,7 @@ for (;;) {
 }
 check(turns === 2, `read ${turns} lines of the page aloud`);
 await shot('page-finished');
+await page.waitForTimeout(600); // past the double-tap guard after the last Skip
 await page.click('[data-act="replay"]');
 await until(page, (x) => x.kind === 'finished' && x.status.includes('end'), 150000, 'replay end');
 check(true, 'radio play of the page finished');

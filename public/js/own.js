@@ -198,9 +198,14 @@ async function submit(path, blob, type, waiting) {
 }
 
 async function photo(file) {
+  const waiting = 'Reading your page. This takes a few seconds.';
+  working(waiting); // at once, so an earlier message doesn't sit there while the picture is shrunk
+  const mine = visit;
   let blob;
-  try { blob = await shrink(file); } catch { return ask('That picture couldn’t be opened. Try a JPEG or PNG.'); }
-  submit('page', blob, 'image/jpeg', 'Reading your page. This takes a few seconds.');
+  try { blob = await shrink(file); } catch { blob = null; }
+  if (mine !== visit) return;
+  if (!blob) return ask('That picture couldn’t be opened. Try a JPEG or PNG.');
+  submit('page', blob, 'image/jpeg', waiting);
 }
 
 /* ---------- speaking ---------- */

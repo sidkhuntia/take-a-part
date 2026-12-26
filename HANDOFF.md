@@ -16,6 +16,29 @@ This cost about **37 of the 100 credits** you allowed (36.3 for voices and word 
 
 Testing was deliberately light: one line per language read on the live site with the app's own voice as the reader (all 11 accepted), and screenshots at phone and desktop width. The nine new scenes have not been played to the end, and the full test passes below ran on the Hindi and Odia build before this change.
 
+## Added 26 December: your own page, and your own words
+
+Two buttons on the start screen, live and in the public code:
+
+- **Read your own page:** a photo goes to Document AI, Sarvam Prism checks it isn't someone's bill or letter, Sarvam 105B says who speaks each line, and Bulbul voices it. There is a sample Hindi page for anyone without a book at hand.
+- **Say it, then read it:** up to 28 seconds of speech is written down by Dictate and becomes the reading.
+
+**Products to list on the leaderboard now:** Sarvam 105B, Saaras, Bulbul, **Document AI, Sarvam Prism, Dictate**. Send the update yourself; it has not been sent.
+
+- **Token Factory: your call.** Sarvam's docs say Token Factory is how 105B and Prism are called, and the code uses its `/v2` endpoints. No open-weight model is used, so claim it only if you are happy with that.
+- **Do not list Mayura translate.** The app doesn't use it. `tools/lib/sarvam.mjs` has an unused helper left from the trials.
+- **Not used:** Voice Agents, Content Studio, Cowork. None fitted a reading app.
+
+**Caps on the new paid calls** (`worker/own.js`): per visitor per day 3 pages, 5 tellings and 6 credits; 30 credits a day for everyone; 120 credits ever. A page read to the end costs about 2 credits. Testing used about 6 of the 120. To see the total: `curl "https://takeapart.sidkhuntia.in/api/usage?test=$(cat ~/.config/take-a-part/test.key)"` (`ownEver`).
+
+**Spend for this:** 14.7 of the 35 credits allowed.
+
+**Tested:** `tools/test/own.mjs` passed on the live site (sample page, a word tap, two page lines read aloud, radio play, saving, a telling read back, one Idgah line). Locally, rendered Odia and English pages went through, and a bill was refused (also checked live).
+
+**Not tested:** a real photograph of a real book, a real phone, a real iPhone recording (an MP4 file made on the Mac was accepted), the other eight languages on your own page, and the caps at their daily and lifetime limits (only the per-visitor count was reached).
+
+**Worth 10 minutes of your time:** photograph an Odia page and a Hindi page from real books.
+
 ## What only you can do
 
 In order of value:
@@ -52,7 +75,7 @@ A browser plays audio into the page in place of a microphone, and the page talks
 
 - **English letters come from spelling rules, not the Transliteration API.** The API invented spellings (दूकानदार came out as "thekandar").
 - **Meanings and line translations come from sarvam-105b-conversations, not the translate API,** which often missed literary lines.
-- **So the Sarvam products used are text to speech, realtime speech to text and chat.** Say only these on the leaderboard.
+- **The books use text to speech, realtime speech to text and chat.** Your own page and words add Document AI, Sarvam Prism and Dictate (section above).
 - **No keyterm hints,** although you suggested them: with hints, a silent recording came back as the line you were meant to say.
 - **A line is accepted at 60% of words heard,** and the app never calls a word right or wrong. Odia recognition silently "corrects" about half of wrong words.
 - **The cast is highlighted line by line,** as you asked. One review wanted word-by-word highlighting; it could be done by running the cached clips through speech to text once (about 37 credits). I added a "Slower" button instead.
