@@ -131,7 +131,7 @@ function wait4(story, sceneId, part) {
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** A language's books, in shelves headed by their authors. */
-function shelvesOf(language, open) {
+function shelvesOf(language, open, below = false) {
   const tag = CODE[language].tag;
   const by = new Map();
   for (const b of BOOKS) if (b[1] === language) {
@@ -141,7 +141,7 @@ function shelvesOf(language, open) {
   }
   return [...by.values()].map(({ look, name, books }) => `<section class="shelf"${books.length > 2 ? ' data-wide' : ''}>
     <div class="author">
-      ${look.picture ? `<img src="/authors/${look.author}.jpg" alt="" width="56" height="56" loading="lazy">` : `<i aria-hidden="true">${look.badge || look.letter}</i>`}
+      ${look.picture ? `<img src="/authors/${look.author}.jpg" alt="" width="56" height="56"${below ? ' loading="lazy"' : ''}>` : `<i aria-hidden="true">${look.badge || look.letter}</i>`}
       <div><h2 lang="${tag}">${esc(look.native)}</h2><p>${look.about ? `${look.about}, ` : look.native === name ? '' : `${esc(name)}, `}${count(books.length, 'story', 'stories')}</p></div>
     </div>
     <div class="covers">${books.map(([id, , native]) => {
@@ -153,7 +153,7 @@ function shelvesOf(language, open) {
 /** The chosen language's shelves first, then the rest of the library. */
 function library(open) {
   const rest = LANGUAGES.map(([, , name]) => name).filter((name) => name !== choice.lang);
-  return `${shelvesOf(choice.lang, open)}<h2 class="others">In other languages</h2>${rest.map((name) => shelvesOf(name, open)).join('')}`;
+  return `${shelvesOf(choice.lang, open)}<h2 class="others">In other languages</h2>${rest.map((name) => shelvesOf(name, open, true)).join('')}`;
 }
 
 /** The open book: who wrote it, which scene, and which part is yours. */
