@@ -2,6 +2,8 @@
 // words, into a scene. The scene itself is performed by app.js; this file only supplies the text,
 // the voices and the word meanings, through the Worker (worker/own.js).
 
+import { icon } from './view.js';
+
 const PROBLEMS = {
   cap_visitor: 'You’ve used today’s turns for this. The stories on the first screen still work.',
   cap_day: 'This has reached its limit for today. The stories on the first screen still work.',
@@ -58,7 +60,7 @@ const send = (ticket) => ({ headers: { 'content-type': 'application/json' }, bod
 function frame(title, inside) {
   visit++;
   hooks.root.innerHTML = `
-    <header class="bar own-bar"><button class="quiet" data-own="back">Back</button><h1>${title}</h1></header>
+    <header class="bar own-bar"><button class="quiet back" data-own="back" aria-label="Back">${icon.back}</button><h1>${title}</h1></header>
     <div class="home own">${inside}</div>`;
   scrollTo(0, 0);
 }
@@ -92,6 +94,14 @@ function working(text) {
   frame(view === 'page' ? 'Read your own page' : 'Say it, then read it', `<p class="own-wait" role="status">${text}</p>`);
 }
 
+/** Which lines the reader reads, for a choice of part. */
+const yours = (part, unit, i) => part === 'all' || (part === 'turns' ? i % 2 === 1 : unit.speaker === part);
+/** Gold the reader's own lines in the preview, as they will be in the scene. */
+function markYours() {
+  const { units, part } = last[view];
+  hooks.root.querySelectorAll('.own-text p').forEach((p, i) => p.classList.toggle('yours', yours(part, units[i], i)));
+}
+
 /** Show what was read or heard, and offer the parts. */
 function preview() {
   const result = last[view];
@@ -116,6 +126,7 @@ function preview() {
     </div>
     <button data-own="new">${view === 'page' ? 'Another page' : 'Say something else'}</button>
     <div class="start"><button class="primary" data-own="start">Start reading</button></div>`);
+  markYours();
 }
 
 /* ---------- the scene ---------- */
@@ -242,6 +253,7 @@ async function record() {
     if (!r.discard) submit('told', new Blob(r.chunks, { type }), type.split(';')[0], 'Writing it down.');
   };
   frame('Say it, then read it', `
+    <span class="own-mic" aria-hidden="true">${icon.mic}</span>
     <p class="own-wait" role="status">Listening. Speak as you normally would.</p>
     <p class="own-clock" aria-label="Seconds left">${r.left}</p>
     <button class="primary" data-own="stop">Done speaking</button>`);
@@ -281,6 +293,7 @@ const actions = {
   part(button) {
     last[view].part = button.dataset.as;
     hooks.root.querySelectorAll('[data-own="part"]').forEach((b) => b.setAttribute('aria-checked', b === button));
+    markYours();
   },
   start() {
     const made = story(view, last[view]);

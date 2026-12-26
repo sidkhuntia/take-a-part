@@ -6,7 +6,9 @@
 .home.own { gap: 16px; padding-bottom: 20px; }
 .own .notice { margin: 0; }
 .own-note { font-size: var(--small); color: var(--muted); }
-.own-wait { padding-top: 24px; text-align: center; }
+.own-wait { padding-top: 8px; text-align: center; }
+.own-mic { align-self: center; margin-top: 24px; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--mark); }
+.own-mic svg { width: 36px; height: 36px; }
 .own-clock { text-align: center; font-size: 36px; font-weight: 640; font-variant-numeric: tabular-nums; }
 
 .own-file { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 18px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 660; cursor: pointer; }
@@ -14,5 +16,8 @@
 .own-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .own-file:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.own-text { border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; max-height: 38dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; overflow-wrap: break-word; }
+.own-text { border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; max-height: 38dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; line-height: 1.6; overflow-wrap: break-word; }
+.own-text { flex-shrink: 0; }
+.own-text p { padding: 2px 8px; border-radius: 8px; transition: background-color var(--fast); }
+.own-text p.yours { background: var(--mark-soft); }
 .home.own .start { margin-top: auto; }
