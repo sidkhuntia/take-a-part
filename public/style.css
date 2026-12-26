@@ -227,7 +227,7 @@ details p { margin-bottom: 8px; }
 .about { padding: 4px 12px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--rule); color: var(--muted); }
 .line .who { font-size: var(--small); font-weight: 700; color: var(--c); display: block; margin-bottom: 1px; }
 .line .text { font-size: var(--story); line-height: 1.65; overflow-wrap: break-word; }
-.line.narration .text { color: #454c57; }
+.line.narration:not(.mine) .text { color: #454c57; }
 .line.mine { background: var(--mark-faint); }
 .line.done { opacity: 0.6; }
 .line.now { background: color-mix(in srgb, var(--c) 10%, #fff); opacity: 1; }
@@ -297,6 +297,10 @@ main:has(.dock:is([data-mode="turn"], [data-mode="got"])) .script .line.after { 
   .slot .line[data-size="medium"] .text { font-size: var(--story); }
   .rec span { width: 60px; height: 60px; }
   .transport button { min-height: 48px; }
+}
+/* a long line (narration often is) gets more of a short screen, but not of one held sideways */
+@media (max-height: 700px) and (min-height: 520px) {
+  .slot:has([data-size="long"]) { max-height: 42dvh; }
 }
 
 .row { display: flex; gap: 8px; justify-content: center; }

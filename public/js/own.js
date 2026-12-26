@@ -128,10 +128,14 @@ function preview() {
   const result = last[view];
   const tag = result.tag;
   const count = new Map();
-  for (const u of result.units) if (u.speaker !== 'narrator') count.set(u.speaker, (count.get(u.speaker) || 0) + 1);
+  for (const u of result.units) count.set(u.speaker, (count.get(u.speaker) || 0) + 1);
+  // listed after the characters; with nobody else speaking, reading it all covers the narrator's part
+  const told = count.get('narrator');
+  count.delete('narrator');
   const n = result.units.length;
   const parts = [
     ...[...count].map(([id, k]) => [id, `<b lang="${tag}">${esc(result.cast[id].native)}</b> ${esc(result.cast[id].name)}`, k]),
+    ...(count.size && told ? [['narrator', 'Narrator', told]] : []),
     ...(n > 1 ? [['turns', 'Take turns, line by line', Math.floor(n / 2)]] : []),
     ['all', 'Read it all yourself', n],
   ];

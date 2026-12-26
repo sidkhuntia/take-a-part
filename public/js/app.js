@@ -105,17 +105,26 @@ async function preload(lines) {
 
 /* ---------- home ---------- */
 
+/** Who has lines in a scene, and how many. The narrator is listed after the characters. */
 function partsIn(story, sceneId) {
   const count = new Map();
-  for (const l of story.lines) if (l.scene === sceneId && l.speaker !== 'narrator') count.set(l.speaker, (count.get(l.speaker) || 0) + 1);
+  for (const l of story.lines) if (l.scene === sceneId) count.set(l.speaker, (count.get(l.speaker) || 0) + 1);
+  const told = count.get('narrator');
+  if (told) {
+    count.delete('narrator');
+    count.set('narrator', told);
+  }
   return count;
 }
+/** A part's name inside a sentence: "Start as Hamid", "Start as the narrator". */
+const nameOf = (story, key) => (key === 'narrator' ? 'the narrator' : story.cast[key].name);
 function settleChoice(story) {
   const playable = story.scenes.filter((s) => partsIn(story, s.id).size);
   if (!playable.some((s) => s.id === choice.scene)) choice.scene = story.featured;
   const parts = partsIn(story, choice.scene);
   const usual = (choice.scene === story.featured ? FEATURED_PART : DEFAULT_PART)[story.id];
-  if (!parts.has(choice.as)) choice.as = parts.has(usual) ? usual : [...parts].sort((a, b) => b[1] - a[1])[0][0];
+  // without a usual part: the character with the most lines, and the narrator only if nobody else speaks
+  if (!parts.has(choice.as)) choice.as = parts.has(usual) ? usual : [...parts].sort((a, b) => (a[0] === 'narrator') - (b[0] === 'narrator') || b[1] - a[1])[0][0];
   return { playable, parts };
 }
 /** How long the cast reads before this part's first line. */
@@ -126,6 +135,7 @@ function wait4(story, sceneId, part) {
     if (l.speaker === part) break;
     seconds += l.dur;
   }
+  if (!seconds) return 'you start first';
   if (seconds < 45) return `you start after ${Math.max(5, Math.round(seconds / 5) * 5)} s`;
   return `you start after ${Math.round(seconds / 60)} min`;
 }
@@ -196,7 +206,7 @@ function bookPage(story, tag) {
     </div>
     <div class="start">
       ${choice.kids ? GROWN_UP : ''}
-      <button class="primary" data-act="start">Start as ${esc(story.cast[choice.as].name)}</button>
+      <button class="primary" data-act="start">Start as ${esc(nameOf(story, choice.as))}</button>
       ${choice.kids ? '' : '<p>AI voices read the story and wait while you read your lines.</p>'}
     </div>
   </section>`;
@@ -363,6 +373,7 @@ function raise(el) {
   const status = el.querySelector('.status');
   if (status) status.after(S.slot);
   else el.prepend(S.slot);
+  keepInSight(); // redrawing the panel put a long line back at its top
   // the lines already read sit just above the panel
   const mine = S;
   requestAnimationFrame(() => {
@@ -383,7 +394,7 @@ const button = ([act, label, primary], art = '') => `<button data-act="${act}"${
 const buttons = (...list) => `<div class="row">${list.map((b) => button(b)).join('')}</div>`;
 const ART = { back: icon.prev, pause: icon.pause, resume: icon.play, next: icon.next };
 const transport = (...list) => `<div class="row transport">${list.map((b) => button(b, ART[b[0]])).join('')}</div>`;
-const roleOf = (story, me) => (me === 'you' ? 'You are the reader' : `You are ${story.cast[me].name}`);
+const roleOf = (story, me) => (me === 'you' ? 'You are the reader' : `You are ${nameOf(story, me)}`);
 /** The strip in the header: where we are, and which lines are the reader's (in the replay, the recorded ones). */
 function drawScore(at) {
   const yours = S.replay ? (l) => S.takes.has(l.n) : (l) => l.speaker === S.me;
@@ -426,7 +437,7 @@ function go(i) {
 
 function playingDock() {
   const line = S.lines[S.i];
-  const who = S.story.cast[line.speaker].name;
+  const who = nameOf(S.story, line.speaker).replace(/^the /, 'The ');
   const own = S.replay && S.takes.has(line.n);
   const say = S.mode === 'paused' ? 'Paused' : own ? '<strong>You</strong> are reading' : `${esc(who)} ${PLURAL.has(line.speaker) ? 'are' : 'is'} reading`;
   let far = 0;
@@ -520,12 +531,14 @@ function micOff() {
 function mark(heard) {
   const el = lineEl(S.lines[S.i]);
   el?.querySelectorAll('.w').forEach((w, k) => w.classList.toggle('heard', !!heard[k]));
-  // a long line scrolls inside the panel: keep the last word heard in sight
-  const last = el && S.slot.contains(el) && [...el.querySelectorAll('.w.heard')].at(-1);
-  if (last) {
-    const box = S.slot.getBoundingClientRect(), word = last.getBoundingClientRect();
-    if (word.bottom > box.bottom - 8 || word.top < box.top) S.slot.scrollTop += word.top - box.top - box.height / 3;
-  }
+  if (el && S.slot.contains(el)) keepInSight();
+}
+/** A long line scrolls inside the panel: keep the last word heard in sight, and the line after it. */
+function keepInSight() {
+  const last = [...S.slot.querySelectorAll('.w.heard')].at(-1);
+  if (!last) return;
+  const box = S.slot.getBoundingClientRect(), word = last.getBoundingClientRect();
+  if (word.bottom + word.height > box.bottom || word.top < box.top) S.slot.scrollTop += word.top - box.top - box.height / 4;
 }
 
 async function turn() {

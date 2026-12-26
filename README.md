@@ -2,7 +2,7 @@
 
 **You speak it. Now read it.** <https://takeapart.sidkhuntia.in>
 
-Many adults speak an Indian language fluently and read its script slowly. Take a Part gives them a reason to read aloud: a classic story, performed by an AI cast, where one character is you. The others speak, then the story stops at your line and waits until you read it.
+Many adults speak an Indian language fluently and read its script slowly. Take a Part gives them a reason to read aloud: a classic story, performed by an AI cast, where one part is yours: a character, or the narrator. The others speak, then the story stops at your line and waits until you read it.
 
 No signup. Built for a phone. Made for the Sarvam AI Year-End Hackathon, track "Read More Books".
 
