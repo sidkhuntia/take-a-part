@@ -174,8 +174,9 @@ function bookPage(story, tag) {
     </header>
     <div class="details">
       <div class="field">
-        ${playable.length > 1 ? `${choice.next ? '<label for="scene">Next scene</label>' : ''}
-        <select id="scene"${choice.next ? '' : ' aria-label="Scene"'}>${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>${esc(scene.title)}</h3>`}
+        ${playable.length > 1 ? `<h3><label for="scene">${choice.next ? 'Next scene' : 'Scene'}</label></h3>
+        <select id="scene">${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>Scene</h3>
+        <p><b>${esc(scene.title)}</b></p>`}
         <p>${esc(scene.blurb)}</p>
       </div>
       <div class="field">
@@ -967,6 +968,9 @@ app.addEventListener('change', (e) => {
 app.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('w')) { e.preventDefault(); openWord(e.target); }
 });
+// Browsers count a clicked or tapped dropdown as focus-visible, so the stylesheet is told which was used last.
+addEventListener('pointerdown', () => { document.documentElement.dataset.pointer = ''; }, true);
+for (const type of ['keydown', 'keyup']) addEventListener(type, () => { delete document.documentElement.dataset.pointer; }, true);
 // a reload or closed tab would lose the recordings, so the browser asks first
 addEventListener('beforeunload', (e) => { if (unsaved()) { e.preventDefault(); e.returnValue = ''; } });
 addEventListener('popstate', () => {

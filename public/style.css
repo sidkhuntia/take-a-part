@@ -96,6 +96,7 @@ button.quiet { border-color: transparent; background: transparent; }
   .w:hover { background: var(--surface); }
 }
 :focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+[data-pointer] select:focus-visible { outline: none; }
 
 /* ---------- shelf ---------- */
 .home { padding: 14px 16px 0; flex: 1; display: flex; flex-direction: column; gap: 14px; }
