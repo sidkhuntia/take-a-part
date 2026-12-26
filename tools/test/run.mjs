@@ -603,10 +603,10 @@ const cases = {
   async 'home: stories, scenes and parts'() {
     const { browser, page, problems } = await open();
     await page.waitForSelector('[data-book="idgah"]');
-    assert(await page.getAttribute('[data-story="idgah"]', 'aria-pressed') === 'true', 'Hindi is not the default');
+    assert(await page.inputValue('#lang') === 'Hindi', 'Hindi is not the default');
     assert((await page.getAttribute('[data-part="hamid"]', 'aria-checked')) === 'true', 'Hamid is not the default part');
-    // a language puts its shelves first; a cover opens the book, and back returns to the shelf
-    await page.click('[data-story="rebati"]');
+    // the dropdown swaps the shelves; a cover opens the book, and back returns to the shelf
+    await page.selectOption('#lang', 'Odia');
     await page.click('[data-book="rebati"]');
     await page.waitForSelector('[data-part="grandmother"][aria-checked="true"]');
     await page.click('[data-act="shelf"]');
@@ -650,8 +650,8 @@ const overflow = (page) => page.evaluate(() => {
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`page is ${document.documentElement.scrollWidth}px wide`);
   for (const el of document.querySelectorAll('h1,h2,p,button,select,span,strong,small,label,summary,li')) {
     const r = el.getBoundingClientRect();
-    // the language row scrolls sideways, and a cover's big letter runs off it on purpose
-    if (!r.width || el.closest('.langs') || el.matches('.cover')) continue;
+    // a cover's big letter runs off it on purpose
+    if (!r.width || el.matches('.cover')) continue;
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off screen: ${el.textContent.trim().slice(0, 40)}`);
     if (!['inline'].includes(getComputedStyle(el).display) && el.scrollWidth > el.clientWidth + 2) out.push(`clipped: ${el.textContent.trim().slice(0, 40)}`);
     if (parseFloat(getComputedStyle(el).fontSize) < 13) out.push(`small text: ${el.textContent.trim().slice(0, 40)}`);

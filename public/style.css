@@ -100,20 +100,14 @@ button.quiet { border-color: transparent; background: transparent; }
 /* ---------- shelf ---------- */
 .home { padding: 14px 16px 0; flex: 1; display: flex; flex-direction: column; gap: 14px; }
 .library { padding: 0; gap: 0; }
-.masthead { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; }
-.brand { padding: 0 16px; }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; padding: 16px 16px 0; }
 .brand h1 { font: 800 36px/1.05 var(--title); }
 .brand p { line-height: 1.4; }
-.langs { display: flex; gap: 8px; overflow-x: auto; padding: 3px 16px; scrollbar-width: none; position: relative; }
-.langs::-webkit-scrollbar { display: none; }
-.langs button { flex: none; min-height: 46px; min-width: 64px; padding: 0 14px; border-color: transparent; border-radius: 10px; background: var(--surface); }
-.langs span { font-family: Names, Anek, system-ui, sans-serif; }
-.langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+#lang { width: auto; min-width: 0; font-family: Names, Anek, system-ui, sans-serif; }
 
 .shelves { padding: 0 16px calc(96px + env(safe-area-inset-bottom)); }
 .racks { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; column-gap: 16px; }
 .shelf { min-width: 0; }
-.others { grid-column: 1 / -1; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: var(--body); font-weight: 700; }
 .author { display: flex; align-items: center; gap: 12px; padding: 16px 0 10px; }
 .author img, .author > i { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; object-position: top; }
 .author > i { display: grid; place-items: center; background: var(--surface); font: 800 var(--body)/1 var(--title); }
@@ -340,10 +334,9 @@ dialog::backdrop { background: rgb(23 28 51 / 0.4); }
 @media (min-width: 900px) {
   main:has(.library) { max-width: 1280px; }
   .library { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; }
-  .masthead { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 20px 32px 14px; border-bottom: 1px solid var(--rule); gap: 14px; }
-  .brand, .langs { padding: 0; }
-  .langs { grid-column: 1 / -1; flex-wrap: wrap; overflow: visible; }
-  .own-entry { position: static; margin: 0; padding: 0; border: 0; display: flex; }
+  .masthead { grid-column: 1 / -1; justify-content: flex-start; padding: 18px 32px; border-bottom: 1px solid var(--rule); gap: 24px; }
+  .own-entry { margin-left: auto; }
+  .own-entry { position: static; margin-block: 0; margin-right: 0; padding: 0; border: 0; display: flex; }
   .own-entry button { flex-direction: row; gap: 8px; padding: 0 14px; min-height: 44px; border-color: var(--rule); }
   .shelves { padding: 4px 32px 48px; container-type: inline-size; }
   .covers { grid-template-columns: 1fr 1fr; }

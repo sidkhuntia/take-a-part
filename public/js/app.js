@@ -7,7 +7,7 @@ import { icon, eq, score, excerpt, marked } from './view.js';
 
 const app = document.querySelector('#app');
 const sheet = document.querySelector('#word');
-// the button shows the language in its own script; its books are in shelf.js
+// the dropdown names each language in its own script; its books are in shelf.js
 const LANGUAGES = [
   ['Hindi', 'हिन्दी'], ['Odia', 'ଓଡ଼ିଆ'], ['Bengali', 'বাংলা'], ['Tamil', 'தமிழ்'], ['Telugu', 'తెలుగు'], ['Marathi', 'मराठी'],
   ['Gujarati', 'ગુજરાતી'], ['Kannada', 'ಕನ್ನಡ'], ['Malayalam', 'മലയാളം'], ['Punjabi', 'ਪੰਜਾਬੀ'], ['English', 'English'],
@@ -131,7 +131,7 @@ function wait4(story, sceneId, part) {
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** A language's books, in shelves headed by their authors. */
-function shelvesOf(language, open, below = false) {
+function shelves(language, open) {
   const tag = CODE[language].tag;
   const by = new Map();
   for (const b of BOOKS) if (b[1] === language) {
@@ -141,7 +141,7 @@ function shelvesOf(language, open, below = false) {
   }
   return [...by.values()].map(({ look, name, books }) => `<section class="shelf"${books.length > 2 ? ' data-wide' : ''}>
     <div class="author">
-      ${look.picture ? `<img src="/authors/${look.author}.jpg" alt="" width="56" height="56"${below ? ' loading="lazy"' : ''}>` : `<i aria-hidden="true">${look.badge || look.letter}</i>`}
+      ${look.picture ? `<img src="/authors/${look.author}.jpg" alt="" width="56" height="56">` : `<i aria-hidden="true">${look.badge || look.letter}</i>`}
       <div><h2 lang="${tag}">${esc(look.native)}</h2><p>${look.about ? `${look.about}, ` : look.native === name ? '' : `${esc(name)}, `}${count(books.length, 'story', 'stories')}</p></div>
     </div>
     <div class="covers">${books.map(([id, , native]) => {
@@ -150,12 +150,6 @@ function shelvesOf(language, open, below = false) {
     }).join('')}</div>
   </section>`).join('');
 }
-/** The chosen language's shelves first, then the rest of the library. */
-function library(open) {
-  const rest = LANGUAGES.map(([, , name]) => name).filter((name) => name !== choice.lang);
-  return `${shelvesOf(choice.lang, open)}<h2 class="others">In other languages</h2>${rest.map((name) => shelvesOf(name, open, true)).join('')}`;
-}
-
 /** The open book: who wrote it, which scene, and which part is yours. */
 function bookPage(story, tag) {
   const { playable, parts } = settleChoice(story);
@@ -229,20 +223,17 @@ async function home(focus) {
         <h1>Take a Part</h1>
         <p>You speak it. Now read it.</p>
       </div>
+      <select id="lang" aria-label="Language">
+        ${LANGUAGES.map(([, native, name]) => `<option value="${name}"${name === choice.lang ? ' selected' : ''}>${native === name ? name : `${native} (${name})`}</option>`).join('')}
+      </select>
       ${ownEntry()}
-      <div class="langs" role="group" aria-label="Language">
-        ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${name === choice.lang}" aria-label="${name}"><span lang="${CODE[name].tag}">${native}</span></button>`).join('')}
-      </div>
     </header>
     <div class="shelves">
-      <div class="racks">${library(story.id)}</div>
+      <div class="racks">${shelves(choice.lang, story.id)}</div>
       <p class="credit">Author pictures from Wikimedia Commons. <a href="/authors/credits.txt">Who made them, and their licences</a>.</p>
     </div>
     ${bookPage(story, tag)}
   </div>`;
-  const langs = app.querySelector('.langs');
-  const on = langs.querySelector('[aria-pressed="true"]');
-  langs.scrollLeft = on.offsetLeft - (langs.clientWidth - on.offsetWidth) / 2;
   remember();
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
 }
@@ -933,8 +924,6 @@ app.addEventListener('click', (e) => {
   if (redraws) tapped = performance.now();
   const word = e.target.closest('.w');
   if (word && S) return openWord(word);
-  const story = e.target.closest('[data-story]');
-  if (story) { choice.story = story.dataset.story; choice.scene = choice.as = null; choice.view = 'shelf'; choice.lang = BOOKS.find((b) => b[0] === choice.story)[1]; return home(`[data-story="${choice.story}"]`); }
   const book = e.target.closest('[data-book]');
   if (book) return openBook(book.dataset.book);
   const part = e.target.closest('[data-part]');
@@ -943,6 +932,11 @@ app.addEventListener('click', (e) => {
   if (act && !act.disabled) actions[act.dataset.act]?.(act);
 });
 app.addEventListener('change', (e) => {
+  if (e.target.id === 'lang') {
+    const story = BOOKS.find((b) => b[1] === e.target.value)[0];
+    Object.assign(choice, { lang: e.target.value, story, scene: null, as: null, next: false, view: 'shelf' });
+    return home('#lang');
+  }
   if (e.target.id !== 'scene') return;
   choice.scene = e.target.value;
   choice.next = false;

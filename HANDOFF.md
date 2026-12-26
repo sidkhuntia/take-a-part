@@ -10,7 +10,7 @@ The leaderboard update was sent on 25 December and accepted for review (about 3 
 
 ## Added 26 December: the shelf design
 
-You picked design B. A phone now has three screens: the shelf (books under their authors' pictures, your language first), the book (scene and part) and the stage, where your line moves into a large panel in the book's colour. A wide window shows the shelf and the book side by side.
+You picked design B. A phone now has three screens: the shelf (one language at a time, chosen from a dropdown that starts on Hindi; books under their authors' pictures), the book (scene and part) and the stage, where your line moves into a large panel in the book's colour. A wide window shows the shelf and the book side by side.
 
 - **After adding a book or author,** run `uv run --with fonttools --with brotli --with uharfbuzz python tools/fonts.py`. The title font keeps only the letters on the shelf.
 - **Pictures** are from Wikimedia Commons; credits are in `public/authors/credits.txt`. Gijubhai Badheka, Panje Mangesha Rao and the 1907 school reader have none.
