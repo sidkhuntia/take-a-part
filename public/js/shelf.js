@@ -53,7 +53,7 @@ export const AUTHORS = {
   carroll: { native: 'Lewis Carroll', picture: true },
   baum: { native: 'L. Frank Baum', picture: true },
   henry: { native: 'O. Henry', picture: true },
-  madhusudan: { native: 'ମଧୁସୂଦନ ରାଓ' },
+  madhusudan: { native: 'ମଧୁସୂଦନ ରାଓ', picture: true },
   tolstoyTe: { native: 'లియో టాల్‌స్టాయి', picture: true, file: 'tolstoy' }, // the same face, named in Telugu
 };
 
@@ -75,7 +75,8 @@ export function coverOf(id) {
   const book = BOOKS.find((b) => b[0] === id);
   if (!book) return null;
   const [author, colour, letter] = COVERS[id];
-  return { author, colour, letter: letter || first(book[2]), ...AUTHORS[author] };
+  // letter is the book's, on its cover; initial is the author's, where there is no picture of them
+  return { author, colour, letter: letter || first(book[2]), initial: first(AUTHORS[author].native), ...AUTHORS[author] };
 }
 
 const PROBLEMS = {

@@ -61,6 +61,11 @@ O. Henry
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:William_Sydney_Porter_by_doubleday.jpg
 
+Madhusudan Rao
+  Drawn from a picture by: Government of Odisha
+  Licence: CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:BhaktaKabiMadhusudanRao.jpg
+
 Gijubhai Badheka
   Drawn from a picture by: unknown
   Licence: marked non-free on English Wikipedia. Gijubhai Badheka died in 1939.
@@ -74,6 +79,8 @@ School reader, 1907
 
 Licences: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ (the drawings of Fakir Mohan Senapati
 and Aesop are shared under the same licence, as are the pictures they were drawn from).
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ (the picture of Madhusudan Rao was redrawn in pencil style,
+without its background).
 GODL-India is the Government Open Data Licence of India: https://data.gov.in/government-open-data-license-india
 
 Author names in each script are from Wikidata (CC0).

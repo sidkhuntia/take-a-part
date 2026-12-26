@@ -142,7 +142,7 @@ function shelves(language, open) {
   }
   return [...by.values()].map(({ look, name, books }) => `<section class="shelf"${books.length > 2 ? ' data-wide' : ''}>
     <div class="author">
-      ${look.picture ? `<img src="/authors/${look.file || look.author}.jpg?v=2" alt="" width="56" height="56">` : `<i aria-hidden="true">${look.letter}</i>`}
+      ${look.picture ? `<img src="/authors/${look.file || look.author}.jpg?v=2" alt="" width="56" height="56">` : `<i aria-hidden="true" lang="${tag}">${look.initial}</i>`}
       <div><h2 lang="${tag}">${esc(look.native)}</h2><p>${look.about ? `${look.about}, ` : look.native === name ? '' : `${esc(name)}, `}${count(books.length, 'story', 'stories')}</p></div>
     </div>
     <div class="covers">${books.map(([id, , native]) => {
@@ -166,7 +166,7 @@ function bookPage(story, tag) {
   return `<section class="choose" style="--c:${look.colour}">
     <header class="hero">
       <button class="back" data-act="shelf" aria-label="Back to the books">${icon.back}</button>
-      ${look.picture ? `<img src="/authors/${look.file || look.author}.jpg?v=2" alt="">` : `<i aria-hidden="true" lang="${tag}">${look.letter}</i>`}
+      ${look.picture ? `<img src="/authors/${look.file || look.author}.jpg?v=2" alt="">` : `<i aria-hidden="true" lang="${tag}">${look.initial}</i>`}
       <div class="title">
         <h2 lang="${tag}"${story.native.length > 11 ? ' class="long"' : ''}>${esc(story.native)}</h2>
         <p>${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}</p>
