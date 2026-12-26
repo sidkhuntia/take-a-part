@@ -20,9 +20,9 @@ const exists = (p) => fs.existsSync(new URL(p, root));
 function tidy(units, source) {
   for (let i = 1; i < units.length; i++) {
     const u = units[i], text = source.slice(u.start, u.end);
-    if (units[i - 1].p !== u.p || !/^["“”]/.test(text)) continue;
+    if (units[i - 1].p !== u.p || !/^["“”]|^['’]\s/.test(text)) continue;
     const before = source.slice(source.lastIndexOf('\n', u.start) + 1, u.start);
-    const closing = /^["“”](\s|$)/.test(text) || (text[0] === '"' && (before.split('"').length - 1) % 2 === 1);
+    const closing = /^["“”'’](\s|$)/.test(text) || (text[0] === '"' && (before.split('"').length - 1) % 2 === 1);
     if (!closing) continue;
     units[i - 1].end = u.start + 1;
     u.start += 1;

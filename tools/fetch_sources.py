@@ -130,6 +130,24 @@ STORIES = {
         "author": "O. Henry (1862-1910)", "note": "Jim comes home.",
         "start": '“Jim, darling,” she cried', "end": 'Shall I put the chops on, Jim?”',
     },
+    # For the Kids shelf, in the languages that had nothing fit for a child.
+    "katha": {
+        "lang": "or", "site": "or.wikisource.org", "page": "କଥାଲହରୀ/କଥାର ଲଥା", "mode": "blocks",
+        "author": "Madhusudan Rao (1853-1912)", "note": "A question-and-answer chain told before a tale, from Kathalahari. Stops before a line with a crude word.",
+        "start": 'କଥାଟିଏ କ\u200cହୁଁ', "end": 'ରାଜାଙ୍କ ହାତୀ ।',
+    },
+    "nagara": {
+        "lang": "kn", "site": "kn.wikisource.org", "page": "ನಾಗರಹಾವೆ ಹಾವೊಳು ಹೂವೆ!", "mode": "blocks",
+        "author": "Panje Mangesha Rao (1874-1937)", "note": "The children's song to a snake. Typed transcription.",
+        "start": 'ನಾಗರಹಾವೆ!', "end": 'ಪೋ ಪೋ ಪೋ ಪೋ ಪೋ ಪೋ ಪೋ ಪೋ',
+    },
+    "balika": {
+        "lang": "te", "site": "te.wikisource.org", "page": "టాల్ స్టాయి కథలు/బాలికల కున్నపాటి బుద్ధి మనుషులకి లేందే!", "mode": "blocks",
+        "author": "Leo Tolstoy (1828-1910), in Telugu by Bhamidipati Kameswararao (1897-1958)", "note": "Two girls and a muddy puddle, from the 1957 book; the one proofread scan page that is whole.",
+        "licence": "Tolstoy's story and this 1957 Telugu version are in the public domain; transcription from Wikisource, CC BY-SA 4.0.",
+        "fixes": [["అంతకంటె మరి లోతు\nరాదు", "అంతకంటె మరి లోతు రాదు"]],  # a sentence broken across a page
+        "start": "కాని, పెద్దపిల్ల మందలిస్తూ", "end": "చేసింది మలాషా ! ' అంది.",
+    },
 }
 
 

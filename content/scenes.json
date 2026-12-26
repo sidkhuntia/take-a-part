@@ -465,5 +465,53 @@
         "blurb": "Jim comes home on Christmas Eve and cannot stop staring."
       }
     ]
+  },
+  "katha": {
+    "title": "Which Tale?",
+    "native": "କଥାର ଲଥା",
+    "author": "Madhusudan Rao",
+    "language": "Odia",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Which tale? The frog tale",
+        "blurb": "One says a word and the other asks which. The chain grows until it reaches the king’s elephant."
+      }
+    ]
+  },
+  "nagara": {
+    "title": "Snake, O Snake",
+    "native": "ನಾಗರಹಾವೆ",
+    "author": "Panje Mangesha Rao",
+    "language": "Kannada",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "A song to a snake",
+        "blurb": "An old children’s song. One sings the verses; the other joins in on the calls."
+      }
+    ]
+  },
+  "balika": {
+    "title": "Little Girls Wiser than Men",
+    "native": "బాలికల కున్నపాటి బుద్ధి మనుషులకి లేందే!",
+    "author": "Leo Tolstoy, in Telugu by Bhamidipati Kameswararao",
+    "language": "Telugu",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The muddy puddle",
+        "blurb": "Two little girls wade into a puddle, and one of them splashes."
+      }
+    ]
   }
 }

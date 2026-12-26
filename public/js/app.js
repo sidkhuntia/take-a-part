@@ -2,7 +2,7 @@ import { tokens, bare, fold, similar, judge, ACCEPT } from './follow.js';
 import { unlockAudio, askForMic, openTurn, dialAhead, micAhead, dropAhead } from './mic.js';
 import { take, wav, joinClips } from './wav.js';
 import { setupOwn, ownEntry, ownShowing } from './own.js';
-import { BOOKS, attachBook, coverOf } from './shelf.js';
+import { BOOKS, KIDS, booksIn, attachBook, coverOf } from './shelf.js';
 import { icon, eq, score, excerpt, marked } from './view.js';
 
 const app = document.querySelector('#app');
@@ -14,7 +14,7 @@ const LANGUAGES = [
 ].map(([name, native]) => [BOOKS.find((b) => b[1] === name)[0], native, name]);
 const STORIES = BOOKS.map(([id]) => id);
 const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati', koti: 'koti' };
-const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother', koti: 'koti', panch: 'khala', bade: 'anandi', bail: 'hira', patent: 'wife', kabuli: 'mini', ponni: 'saiva', kanya: 'venkatesam', oz: 'dorothy', magi: 'della' }; // whose turns are spread evenly through the first scene
+const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother', koti: 'koti', katha: 'listener', nagara: 'chorus', balika: 'akulya', panch: 'khala', bade: 'anandi', bail: 'hira', patent: 'wife', kabuli: 'mini', ponni: 'saiva', kanya: 'venkatesam', oz: 'dorothy', magi: 'della' }; // whose turns are spread evenly through the first scene
 // listen: the Worker's code; tag: the HTML lang attribute
 const CODE = Object.fromEntries([['Hindi', 'hi'], ['Odia', 'od', 'or'], ['Bengali', 'bn'], ['Gujarati', 'gu'], ['Kannada', 'kn'], ['Malayalam', 'ml'], ['Marathi', 'mr'], ['Punjabi', 'pa'], ['Tamil', 'ta'], ['Telugu', 'te'], ['English', 'en']]
   .map(([name, listen, tag = listen]) => [name, { listen, tag }]));
@@ -24,7 +24,8 @@ const MAX_TURN_MS = 85000; // a slow reader on a long line; the relay stops at 9
 const stories = {};
 // view: on a phone the shelf and the chosen book are two screens; a wide window shows both
 // lang: whose shelves come first; it stays put when a book in another language is opened
-const choice = { story: 'idgah', scene: null, as: null, view: 'shelf', lang: 'Hindi' };
+// kids: only the children's books are on the shelf
+const choice = { story: 'idgah', scene: null, as: null, view: 'shelf', lang: 'Hindi', kids: false };
 let shelfAt = 0; // where the shelf was scrolled to when a book was opened
 const wide = matchMedia('(min-width: 900px)');
 let S = null; // the scene being performed
@@ -134,14 +135,14 @@ const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 function shelves(language, open) {
   const tag = CODE[language].tag;
   const by = new Map();
-  for (const b of BOOKS) if (b[1] === language) {
+  for (const b of booksIn(language, choice.kids)) {
     const look = coverOf(b[0]);
     if (!by.has(look.author)) by.set(look.author, { look, name: b[3], books: [] });
     by.get(look.author).books.push(b);
   }
   return [...by.values()].map(({ look, name, books }) => `<section class="shelf"${books.length > 2 ? ' data-wide' : ''}>
     <div class="author">
-      ${look.picture ? `<img src="/authors/${look.author}.jpg?v=2" alt="" width="56" height="56">` : `<i aria-hidden="true">${look.letter}</i>`}
+      ${look.picture ? `<img src="/authors/${look.file || look.author}.jpg?v=2" alt="" width="56" height="56">` : `<i aria-hidden="true">${look.letter}</i>`}
       <div><h2 lang="${tag}">${esc(look.native)}</h2><p>${look.about ? `${look.about}, ` : look.native === name ? '' : `${esc(name)}, `}${count(books.length, 'story', 'stories')}</p></div>
     </div>
     <div class="covers">${books.map(([id, , native]) => {
@@ -150,6 +151,11 @@ function shelves(language, open) {
     }).join('')}</div>
   </section>`).join('');
 }
+// What happens to a child's voice: mic.js, the relay in worker/index.js (which counts seconds against a
+// hash of the address and keeps nothing else) and Sarvam's privacy policy.
+const GROWN_UP = `<p class="grownup">For grown-ups: your child’s voice goes to Sarvam AI to be turned into text. This site keeps no recording, only a count of seconds heard. <a href="https://www.sarvam.ai/privacy-policy" target="_blank" rel="noopener">Sarvam may keep the audio and train on it</a>. To send nothing, block the microphone.</p>`;
+const SECTIONS = [['all', 'All stories'], ['kids', 'Kids']];
+
 /** The open book: who wrote it, which scene, and which part is yours. */
 function bookPage(story, tag) {
   const { playable, parts } = settleChoice(story);
@@ -160,7 +166,7 @@ function bookPage(story, tag) {
   return `<section class="choose" style="--c:${look.colour}">
     <header class="hero">
       <button class="back" data-act="shelf" aria-label="Back to the books">${icon.back}</button>
-      ${look.picture ? `<img src="/authors/${look.author}.jpg?v=2" alt="">` : `<i aria-hidden="true" lang="${tag}">${look.letter}</i>`}
+      ${look.picture ? `<img src="/authors/${look.file || look.author}.jpg?v=2" alt="">` : `<i aria-hidden="true" lang="${tag}">${look.letter}</i>`}
       <div class="title">
         <h2 lang="${tag}"${story.native.length > 11 ? ' class="long"' : ''}>${esc(story.native)}</h2>
         <p>${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}</p>
@@ -188,17 +194,20 @@ function bookPage(story, tag) {
       </details>
     </div>
     <div class="start">
+      ${choice.kids ? GROWN_UP : ''}
       <button class="primary" data-act="start">Start as ${esc(story.cast[choice.as].name)}</button>
-      <p>AI voices read the story and wait while you read your lines.</p>
+      ${choice.kids ? '' : '<p>AI voices read the story and wait while you read your lines.</p>'}
     </div>
   </section>`;
 }
 
 /** The address says what is on screen, so a reload or a shared link opens the same thing. */
 function remember() {
-  const query = choice.view === 'book' ? `?${new URLSearchParams({ story: choice.story, scene: choice.scene, as: choice.as })}`
-    : choice.lang === 'Hindi' ? location.pathname : `?${new URLSearchParams({ lang: choice.lang })}`;
-  history.replaceState(history.state, '', query);
+  const kids = choice.kids ? { kids: '1' } : {};
+  const query = choice.view === 'book' ? { ...kids, story: choice.story, scene: choice.scene, as: choice.as }
+    : choice.lang === 'Hindi' ? kids : { ...kids, lang: choice.lang };
+  const search = `${new URLSearchParams(query)}`;
+  history.replaceState(history.state, '', search ? `?${search}` : location.pathname);
 }
 
 async function home(focus) {
@@ -216,8 +225,9 @@ async function home(focus) {
   const tag = CODE[story.language].tag;
   document.title = 'Take a Part: you speak it, now read it';
   theme();
+  const rolled = app.querySelector('.shelves')?.scrollTop || 0; // on a wide window the shelf scrolls by itself
   app.innerHTML = `
-  <div class="home library" data-view="${choice.view}">
+  <div class="home library" data-view="${choice.view}"${choice.kids ? ' data-kids' : ''}>
     <header class="masthead">
       <div class="brand">
         <h1>Take a Part</h1>
@@ -226,7 +236,8 @@ async function home(focus) {
       <select id="lang" aria-label="Language">
         ${LANGUAGES.map(([, native, name]) => `<option value="${name}"${name === choice.lang ? ' selected' : ''}>${native === name ? name : `${native} (${name})`}</option>`).join('')}
       </select>
-      ${ownEntry()}
+      <div class="sections" role="group" aria-label="Section">${SECTIONS.map(([key, label]) => `<button data-section="${key}" aria-pressed="${(key === 'kids') === choice.kids}">${label}</button>`).join('')}</div>
+      ${choice.kids ? '' : ownEntry()}
     </header>
     <div class="shelves">
       <div class="racks">${shelves(choice.lang, story.id)}</div>
@@ -234,6 +245,7 @@ async function home(focus) {
     </div>
     ${bookPage(story, tag)}
   </div>`;
+  app.querySelector('.shelves').scrollTop = rolled;
   remember();
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
 }
@@ -841,6 +853,14 @@ sheet.addEventListener('close', () => {
 
 /* ---------- input ---------- */
 
+/** Turn to the other shelf. The book beside it stays open if it is on that shelf too. */
+function openSection(key) {
+  const kids = key === 'kids';
+  const here = booksIn(choice.lang, kids);
+  const story = here.some((b) => b[0] === choice.story) ? choice.story : here[0][0];
+  Object.assign(choice, { kids, story, scene: null, as: null, next: false, view: 'shelf' });
+  return home(`[data-section="${key}"]`);
+}
 async function openBook(id) {
   const narrow = !wide.matches;
   if (narrow) {
@@ -926,6 +946,8 @@ app.addEventListener('click', (e) => {
   if (word && S) return openWord(word);
   const book = e.target.closest('[data-book]');
   if (book) return openBook(book.dataset.book);
+  const section = e.target.closest('[data-section]');
+  if (section) return openSection(section.dataset.section);
   const part = e.target.closest('[data-part]');
   if (part) { choice.as = part.dataset.part; return home(`[data-part="${choice.as}"]`); }
   const act = e.target.closest('[data-act]');
@@ -933,7 +955,7 @@ app.addEventListener('click', (e) => {
 });
 app.addEventListener('change', (e) => {
   if (e.target.id === 'lang') {
-    const story = BOOKS.find((b) => b[1] === e.target.value)[0];
+    const story = booksIn(e.target.value, choice.kids)[0][0];
     Object.assign(choice, { lang: e.target.value, story, scene: null, as: null, next: false, view: 'shelf' });
     return home('#lang');
   }
@@ -961,7 +983,9 @@ addEventListener('popstate', () => {
 });
 
 const params = new URLSearchParams(location.search);
-const spoken = BOOKS.find((b) => b[1] === params.get('lang'));
+// a link to a book that isn't a children's one opens on the whole shelf
+choice.kids = params.has('kids') && (!STORIES.includes(params.get('story')) || KIDS.has(params.get('story')));
+const spoken = booksIn(params.get('lang'), choice.kids)[0];
 if (spoken) choice.story = spoken[0];
 if (STORIES.includes(params.get('story'))) choice.story = params.get('story');
 choice.lang = BOOKS.find((b) => b[0] === choice.story)[1];

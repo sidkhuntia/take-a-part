@@ -562,5 +562,77 @@
       "voice": "dev_en_conversational",
       "pace": 0.92
     }
+  },
+  "katha": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "debasish_or_narration",
+      "pace": 0.9
+    },
+    "teller": {
+      "name": "Teller",
+      "role": "has a tale to tell",
+      "voice": "snigdha_or_customer",
+      "pace": 0.9
+    },
+    "listener": {
+      "name": "Listener",
+      "role": "asks which",
+      "voice": "barsha_or_stories",
+      "pace": 0.93
+    }
+  },
+  "nagara": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "suchitra_kn_narration",
+      "pace": 0.9
+    },
+    "singer": {
+      "name": "Singer",
+      "role": "sings to the snake",
+      "voice": "suchitra_kn_narration",
+      "pace": 0.9
+    },
+    "chorus": {
+      "name": "Chorus",
+      "role": "joins in",
+      "voice": "prajwal_kn_narration",
+      "pace": 0.9
+    }
+  },
+  "balika": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "raviteja_te_narration",
+      "pace": 0.92
+    },
+    "akulya": {
+      "name": "Akulya",
+      "native": "అకూల్యా",
+      "role": "the older girl",
+      "voice": "lavanya_te_narration",
+      "pace": 0.96,
+      "pitch": 0.15
+    },
+    "malasha": {
+      "name": "Malasha",
+      "native": "మలాషా",
+      "role": "the little one",
+      "voice": "lavanya_te_narration",
+      "pace": 1.0,
+      "pitch": 0.4
+    },
+    "mother": {
+      "name": "Mother",
+      "native": "తల్లి",
+      "role": "Akulya's mother",
+      "voice": "lavanya_te_narration",
+      "pace": 0.93,
+      "pitch": -0.2
+    }
   }
 }

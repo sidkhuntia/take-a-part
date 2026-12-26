@@ -1,0 +1,9 @@
+{
+  "note": "Every question (\"Which ...?\") is the listener; every answer is the teller. The chain is printed with no speaker names, so the two parts are a reading arrangement.",
+  "speakers": {
+    "teller": "0,2,4,6,8,10,12,14,16,18,20",
+    "listener": "1,3,5,7,9,11,13,15,17,19"
+  },
+  "split": {},
+  "breaks": []
+}

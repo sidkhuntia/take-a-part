@@ -8,6 +8,13 @@
 
 The leaderboard update was sent on 25 December and accepted for review (about 3 hours). It contained your registered email, the repo link, the live link and three products: Sarvam 105B, Saaras and Bulbul. Name, team, Discord and demo video were left blank.
 
+## Added 26 December: Kids
+
+The shelf has two tabs, "All stories" and "Kids" (link: <https://takeapart.sidkhuntia.in/?kids=1>). Kids follows the language dropdown. Which books are on it is the `KIDS` list in `public/js/shelf.js`.
+
+- **Three new pieces,** so Odia, Telugu and Kannada aren't empty: Madhusudan Rao's chain rhyme *କଥାର ଲଥା* (cut before a line with a crude word), Tolstoy's two girls and a puddle in Bhamidipati Kameswararao's Telugu (the one scan page that is whole, so it stops when Akulya blames Malasha), and Panje Mangesha Rao's *ನಾಗರಹಾವೆ*. No native speaker has checked them. The Kannada Wikisource typing has ಕೊಳಲನ್ನೂ ಮನೆ, which looks like a typo for the song's usual wording; it is kept as typed. Madhusudan Rao has no picture yet.
+- **Before you invite children:** the note above Start is not verifiable parental consent (India's DPDP Act). Sarvam's privacy policy says its services are not directed at under-18s, that they may not use them without verifiable parental consent, that inputs are kept (30 days by default, configurable) and used for training unless the account holder opts out. **Turn training off in your Sarvam account settings.** To stop sending children's voices altogether, listening could be off in Kids until a grown-up turns it on.
+
 ## Added 26 December: the shelf design
 
 You picked design B. A phone now has three screens: the shelf (one language at a time, chosen from a dropdown that starts on Hindi; books under their authors' pictures), the book (scene and part) and the stage, where your line moves into a large panel in the book's colour. A wide window shows the shelf and the book side by side.

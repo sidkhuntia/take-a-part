@@ -304,5 +304,56 @@
     "retrieved": "2026-12-26",
     "sha256": "12d786da3bec22920e8a7a8cc5f50d8221928ddb08816202f869bd581efdbd8b",
     "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "katha": {
+    "lang": "or",
+    "site": "or.wikisource.org",
+    "page": "କଥାଲହରୀ/କଥାର ଲଥା",
+    "mode": "blocks",
+    "author": "Madhusudan Rao (1853-1912)",
+    "note": "A question-and-answer chain told before a tale, from Kathalahari. Stops before a line with a crude word.",
+    "start": "କଥାଟିଏ କ‌ହୁଁ",
+    "end": "ରାଜାଙ୍କ ହାତୀ ।",
+    "url": "https://or.wikisource.org/wiki/%E0%AC%95%E0%AC%A5%E0%AC%BE%E0%AC%B2%E0%AC%B9%E0%AC%B0%E0%AD%80/%E0%AC%95%E0%AC%A5%E0%AC%BE%E0%AC%B0_%E0%AC%B2%E0%AC%A5%E0%AC%BE",
+    "revision": 47818,
+    "retrieved": "2026-12-26",
+    "sha256": "43246595af72588316c0df4aeab0e81ba0d3b7fd479a97b1decb4f30b824c582",
+    "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "nagara": {
+    "lang": "kn",
+    "site": "kn.wikisource.org",
+    "page": "ನಾಗರಹಾವೆ ಹಾವೊಳು ಹೂವೆ!",
+    "mode": "blocks",
+    "author": "Panje Mangesha Rao (1874-1937)",
+    "note": "The children's song to a snake. Typed transcription.",
+    "start": "ನಾಗರಹಾವೆ!",
+    "end": "ಪೋ ಪೋ ಪೋ ಪೋ ಪೋ ಪೋ ಪೋ ಪೋ",
+    "url": "https://kn.wikisource.org/wiki/%E0%B2%A8%E0%B2%BE%E0%B2%97%E0%B2%B0%E0%B2%B9%E0%B2%BE%E0%B2%B5%E0%B3%86_%E0%B2%B9%E0%B2%BE%E0%B2%B5%E0%B3%8A%E0%B2%B3%E0%B3%81_%E0%B2%B9%E0%B3%82%E0%B2%B5%E0%B3%86%21",
+    "revision": 252609,
+    "retrieved": "2026-12-26",
+    "sha256": "64d44475eccf90a7f2c45332a7dfcfdf82a209fba8716c6f6995ef3da2e1d7b9",
+    "licence": "Public domain (author died more than 60 years ago); transcription from Wikisource, CC BY-SA 4.0."
+  },
+  "balika": {
+    "lang": "te",
+    "site": "te.wikisource.org",
+    "page": "టాల్ స్టాయి కథలు/బాలికల కున్నపాటి బుద్ధి మనుషులకి లేందే!",
+    "mode": "blocks",
+    "author": "Leo Tolstoy (1828-1910), in Telugu by Bhamidipati Kameswararao (1897-1958)",
+    "note": "Two girls and a muddy puddle, from the 1957 book; the one proofread scan page that is whole.",
+    "fixes": [
+      [
+        "అంతకంటె మరి లోతు\nరాదు",
+        "అంతకంటె మరి లోతు రాదు"
+      ]
+    ],
+    "start": "కాని, పెద్దపిల్ల మందలిస్తూ",
+    "end": "చేసింది మలాషా ! ' అంది.",
+    "url": "https://te.wikisource.org/wiki/%E0%B0%9F%E0%B0%BE%E0%B0%B2%E0%B1%8D_%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B0%BE%E0%B0%AF%E0%B0%BF_%E0%B0%95%E0%B0%A5%E0%B0%B2%E0%B1%81/%E0%B0%AC%E0%B0%BE%E0%B0%B2%E0%B0%BF%E0%B0%95%E0%B0%B2_%E0%B0%95%E0%B1%81%E0%B0%A8%E0%B1%8D%E0%B0%A8%E0%B0%AA%E0%B0%BE%E0%B0%9F%E0%B0%BF_%E0%B0%AC%E0%B1%81%E0%B0%A6%E0%B1%8D%E0%B0%A7%E0%B0%BF_%E0%B0%AE%E0%B0%A8%E0%B1%81%E0%B0%B7%E0%B1%81%E0%B0%B2%E0%B0%95%E0%B0%BF_%E0%B0%B2%E0%B1%87%E0%B0%82%E0%B0%A6%E0%B1%87%21",
+    "revision": 566596,
+    "retrieved": "2026-12-26",
+    "sha256": "847c3e3df08b837465afb25fa598afeb123e022b5eca3195bde4241844191148",
+    "licence": "Tolstoy's story and this 1957 Telugu version are in the public domain; transcription from Wikisource, CC BY-SA 4.0."
   }
 }

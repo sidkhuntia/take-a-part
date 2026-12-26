@@ -6,7 +6,7 @@ Many adults speak an Indian language fluently and read its script slowly. Take a
 
 No signup. Built for a phone. Made for the Sarvam AI Year-End Hackathon, track "Read More Books".
 
-- **A shelf of books in eleven languages.** Premchand's *Idgah* (Hindi) and Fakir Mohan Senapati's *Rebati* (Odia) in full, cut into 28 scenes, and 18 short scenes: more Premchand, Tagore's *Kabuliwala*, Kalki's *Ponniyin Selvan*, *Kanyasulkam*, *The Wizard of Oz* and others below. These are all the languages Bulbul v4 Flash speaks.
+- **A shelf of books in eleven languages.** Premchand's *Idgah* (Hindi) and Fakir Mohan Senapati's *Rebati* (Odia) in full, cut into 28 scenes, and 21 short pieces: more Premchand, Tagore's *Kabuliwala*, Kalki's *Ponniyin Selvan*, *Kanyasulkam*, *The Wizard of Oz* and others below. These are all the languages Bulbul v4 Flash speaks.
 
 | Language | Scene from | Author |
 | --- | --- | --- |
@@ -30,6 +30,11 @@ Also on the shelf, each voiced the first time someone listens:
 | Tamil | Ponniyin Selvan | Kalki |
 | Telugu | Kanyasulkam | Gurajada Apparao |
 | English | The Wonderful Wizard of Oz, The Gift of the Magi | L. Frank Baum, O. Henry |
+| Odia | କଥାର ଲଥା, a question-and-answer chain | Madhusudan Rao |
+| Telugu | Little Girls Wiser than Men | Tolstoy, in Telugu by Bhamidipati Kameswararao |
+| Kannada | ನಾಗರಹಾವೆ, a song to a snake | Panje Mangesha Rao |
+
+- **Kids.** A second shelf with only the books fit for a child, in the language you chose: *Idgah* and *Two Bullocks*, *Tuntuni*, *Kabuliwala*, *The Cheerful Crow*, *Alice*, *Oz* and others (`KIDS` in `public/js/shelf.js`). The bring-your-own buttons are left off it. Above Start, a line tells the grown-up that the child's voice goes to Sarvam AI, that this site keeps no recording, that Sarvam may keep the audio and train on it, and that blocking the microphone sends nothing. **That line is not verifiable parental consent**, which India's DPDP Act requires for children's data and which Sarvam's privacy policy also requires for under-18s.
 
 - **The cast goes at your pace.** The line being read is highlighted, and "Slower" slows the voices without changing their pitch.
 - **Your line waits for you.** Words light up as they are heard. Slow reading and long pauses are fine. Restart or skip whenever you like. Nobody is scored.
@@ -78,7 +83,7 @@ voice ─> Dictate ──────> split into lines (code) ─────�
 
 ## The shelf, and what it costs
 
-The nine newer scenes ship as text only. Their voices and word meanings are made by the Worker (`worker/books.js`) the first time anyone asks, then kept in its Durable Object, so each is paid for once: about 16 credits if every line of all nine is heard. The Worker reads the line from its own data, so a caller can choose a line but never what is said. Caps: 6 new credits per visitor per day, 15 a day for everyone, 40 for the life of the site.
+The twelve newer pieces ship as text only. Their voices and word meanings are made by the Worker (`worker/books.js`) the first time anyone asks, then kept in its Durable Object, so each is paid for once: about 20 credits if every line of all twelve is heard. The Worker reads the line from its own data, so a caller can choose a line but never what is said. Caps: 6 new credits per visitor per day, 15 a day for everyone, 40 for the life of the site.
 
 Your own text: a pasted or opened passage (up to about 900 characters) goes through the same path as a photographed page, without the photograph: Prism checks it, 105B labels who speaks, Bulbul voices each line as it is heard. A PDF page is drawn on the phone (with pdf.js) and read by Document AI like a photo, which handles Indian scripts better than a PDF's text layer.
 
@@ -88,7 +93,7 @@ The shelf, the book page and the stage are plain HTML and CSS (`public/js/app.js
 
 `tools/fetch_sources.py` downloads every story from Wikisource (page, revision and checksum are recorded in `sources/sources.json`). The performed script is a list of exact slices of that file, and `tools/cast/verify.mjs` fails the deploy if anything is invented, dropped or reordered. Printed oddities are kept rather than "corrected". The nine short scenes are unbroken excerpts between a recorded start and end; the few fixes (picture captions, a word broken across a line) are listed in `sources/sources.json`.
 
-For Idgah and Rebati, `sarvam-105b` drafted who speaks each part; every unit was then checked by hand, and 152 of 878 draft labels were changed. The other 18 scenes were labelled by hand. The reviewed labels are in `content/review/`.
+For Idgah and Rebati, `sarvam-105b` drafted who speaks each part; every unit was then checked by hand, and 152 of 878 draft labels were changed. The other 21 pieces were labelled by hand. In the Odia chain and the Kannada song, which print no speakers, the two parts are a way of sharing the reading. The reviewed labels are in `content/review/`.
 
 ## When a line counts as read
 
