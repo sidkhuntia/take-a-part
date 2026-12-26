@@ -1,6 +1,8 @@
-// The only server: serves the static site and relays one reading at a time to Sarvam's
-// realtime speech-to-text, so the key stays here and every second of audio is counted.
+// The only server: serves the static site, relays one reading at a time to Sarvam's realtime
+// speech-to-text, and reads a visitor's own page or words (own.js). The key stays here, and every
+// paid call is counted in the Meter.
 import { DurableObject } from 'cloudflare:workers';
+import { own } from './own.js';
 
 const BYTES_PER_SECOND = 32000; // 16 kHz, 16-bit, mono
 const SESSION_SECONDS = 90; // one reading; the unused part is handed back
@@ -20,6 +22,7 @@ export class Meter extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS used (day TEXT, visitor TEXT, seconds REAL, turns INTEGER, PRIMARY KEY (day, visitor))');
     this.sql.exec('CREATE TABLE IF NOT EXISTS open (id TEXT PRIMARY KEY, visitor TEXT, day TEXT, until INTEGER)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS own (day TEXT, visitor TEXT, kind TEXT, n INTEGER, credits REAL, PRIMARY KEY (day, visitor, kind))');
   }
 
   one(query, ...args) {
@@ -53,8 +56,25 @@ export class Meter extends DurableObject {
     this.add(row.day, row.visitor, Math.min(used, reserved) - reserved, 0);
   }
 
+  /** Charge one paid call for a reader's own page or words, before it is made (own.js). */
+  spend(visitor, day, kind, credits, limits) {
+    const count = this.one('SELECT n FROM own WHERE day = ? AND visitor = ? AND kind = ?', day, visitor, kind)?.n || 0;
+    const mine = this.one('SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND visitor = ?', day, visitor).c;
+    const today = this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND visitor != 'tests'", day).c;
+    const ever = this.one('SELECT COALESCE(SUM(credits), 0) AS c FROM own').c;
+    if (ever + credits > limits.totalCredits) return { code: 'cap_total' };
+    if (visitor !== 'tests') {
+      if (count >= limits.count[kind] || mine + credits > limits.visitorCredits) return { code: 'cap_visitor' };
+      if (today + credits > limits.dayCredits) return { code: 'cap_day' };
+    }
+    this.sql.exec('INSERT INTO own VALUES (?, ?, ?, 1, ?) ON CONFLICT (day, visitor, kind) DO UPDATE SET n = n + 1, credits = credits + excluded.credits', day, visitor, kind, credits);
+    return {};
+  }
+
   totals(day) {
     return {
+      ownToday: this.one('SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ?', day).c,
+      ownEver: this.one('SELECT COALESCE(SUM(credits), 0) AS c FROM own').c,
       today: this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used WHERE day = ?', day).s,
       ever: this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used').s,
       turns: this.one('SELECT COALESCE(SUM(turns), 0) AS n FROM used').n,
@@ -183,6 +203,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/listen') return listen(request, env, ctx, url);
+    if (url.pathname.startsWith('/api/own/')) return own(request, env, url, visitorId);
     if (url.pathname === '/api/usage' && env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY) {
       return Response.json(await env.METER.get(env.METER.idFromName('all')).totals(istDay()));
     }

@@ -9,8 +9,9 @@ export const HOME = process.env.TAKE_A_PART_HOME || path.join(os.homedir(), '.co
 const CACHE = path.join(HOME, 'cache');
 const LEDGER = path.join(HOME, 'ledger.jsonl');
 // credits (rupees). 400 was the limit for the first build (206 on this ledger, the rest in live tests);
-// then 100 more for nine languages: 80 for generating (206.3 + 80) and 20 kept for testing.
-const CAP = 286;
+// then 100 more for nine languages: 80 for generating (206.3 + 80) and 20 kept for testing;
+// then 35 for "bring your own words" (the ledger stood at 242.6).
+const CAP = 277.5;
 fs.mkdirSync(CACHE, { recursive: true, mode: 0o700 });
 
 export function apiKey() {

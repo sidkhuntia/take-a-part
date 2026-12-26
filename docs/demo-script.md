@@ -1,4 +1,4 @@
-# Demo video script (about 90 seconds)
+# Demo video script (about two minutes)
 
 Record on your phone with screen recording and microphone on. Hold it upright. Read slowly, the way you actually read: that is the point of the product.
 
@@ -14,8 +14,10 @@ Record on your phone with screen recording and microphone on. Hold it upright. R
 | 0:56 | Skip ahead to the end (or cut) | |
 | 1:00 | "Play the radio play" | Let your own voice come in between the cast. Say nothing: this is the moment. |
 | 1:15 | Switch to Rebati, choose the part “Rebati”, start, tap “Skip to my line”, read ମୁଁ ପାଠ ପଢ଼ିବି | "It does Odia too. Fakir Mohan Senapati's Rebati, a story about a girl who wants to learn to read." |
-| 1:25 | Home screen with the URL | "Take a Part. You speak it. Now read it." |
+| 1:25 | Tap “Read your own page”, photograph a page from a real book, pick a part, read a line (cut the wait) | "Any page of any book becomes a play, and one part is mine." |
+| 1:45 | “Say it, then read it”: say two sentences, then read them | "Or I say something, and read my own words." |
+| 2:00 | Home screen with the URL | "Take a Part. You speak it. Now read it." |
 
-End card text: takeapart.sidkhuntia.in · Built with Sarvam (Bulbul v4 Flash, Saaras v4, sarvam-105b)
+End card text: takeapart.sidkhuntia.in · Built with Sarvam (Bulbul v4 Flash, Saaras v4, sarvam-105b, Document AI, Sarvam Prism, Dictate)
 
 Before recording: quiet room, media volume up, silent mode off, and allow the microphone once in advance so the permission prompt is not in the video.

@@ -1,0 +1,18 @@
+/* The "your own page / your own words" screens (js/own.js). Colours and sizes come from style.css. */
+.own-entry { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.own-entry button { padding: 6px 10px; line-height: 1.25; }
+
+.own-bar { grid-template-columns: auto 1fr; }
+.home.own { gap: 16px; padding-bottom: 20px; }
+.own .notice { margin: 0; }
+.own-note { font-size: var(--small); color: var(--muted); }
+.own-wait { padding-top: 24px; text-align: center; }
+.own-clock { text-align: center; font-size: 36px; font-weight: 640; font-variant-numeric: tabular-nums; }
+
+.own-file { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 18px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 660; cursor: pointer; }
+/* the input stays focusable and covers the label, so keyboard and screen reader users get it too */
+.own-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.own-file:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.own-text { border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; max-height: 38dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; overflow-wrap: break-word; }
+.home.own .start { margin-top: auto; }

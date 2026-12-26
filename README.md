@@ -24,16 +24,23 @@ No signup. Built for a phone. Made for the Sarvam AI Year-End Hackathon, track "
 - **Your line waits for you.** Words light up as they are heard. Slow reading and long pauses are fine. Restart or skip whenever you like. Nobody is scored.
 - **Tap any word** to hear it, see it in English letters, and get its meaning in this sentence.
 - **The radio play.** At the end the scene replays with your recorded lines in place of the AI voice, and you can save it.
+- **Read your own page.** Photograph a page of any book. The text is read off it, the people who speak in it become parts, and the cast performs it with you. A page with no dialogue can be read in turns, line by line.
+- **Say it, then read it.** Tell something in your own words for up to 28 seconds. It is written down, without the ums and false starts, and becomes your reading. Your own sentences are the easiest first text there is.
 
 ## How it uses Sarvam
 
 | Job | Product | When it runs |
 | --- | --- | --- |
-| Cast voices, word pronunciation | Bulbul v4 Flash (text to speech) | Once, ahead of time |
+| Cast voices, word pronunciation | Bulbul v4 Flash (text to speech) | Books: once, ahead of time. Your own text: as each line is heard |
 | Following your reading | Saaras v4 realtime speech to text | Live, only during your line |
-| Speaker labels, word meanings, line translations | sarvam-105b-conversations | Once, ahead of time |
+| Speaker labels, word meanings, line translations | sarvam-105b-conversations | Books: once, ahead of time. Your own text: when the page is read, and on a word tap |
+| Reading a photographed page | Document AI (Parse) | Live, once per page |
+| Checking a photographed page before anything is performed | Sarvam Prism (decision model) | Live, once per page |
+| Writing down what you said | Dictate | Live, once per telling |
 
-Everything except listening is generated once and served as static files, so a visitor costs only speech to text. The Hindi and Odia books (672 lines, 2,813 words with audio and meanings) and the measurements below cost about 200 credits; the other nine scenes cost about 36.
+The two language models are called through Token Factory's OpenAI-style `/v2` endpoints (`/v2/chat/completions` and `/v2/systemone`). No open-weight model is used.
+
+For the books, everything except listening is generated once and served as static files, so reading one costs only speech to text. The Hindi and Odia books (672 lines, 2,813 words with audio and meanings) and the measurements below cost about 200 credits; the other nine scenes cost about 36.
 
 ```
 phone ── microphone, 16 kHz PCM ──> Cloudflare Worker ──> Sarvam realtime STT
@@ -42,6 +49,20 @@ phone ── microphone, 16 kHz PCM ──> Cloudflare Worker ──> Sarvam rea
 ```
 
 The recording used in the replay is made and kept in the browser tab. It is never stored on a server.
+
+## Your own page, and your own words
+
+```
+photo ─> Document AI ─> split into lines (code) ─> Sarvam Prism ─> sarvam-105b ─> scene
+                                                   safe to perform?  who speaks?
+voice ─> Dictate ──────> split into lines (code) ─────────────────────────────────> scene
+```
+
+- **No model writes the text you read.** Code cuts what Document AI or Dictate returned into lines; 105B only answers with a speaker label per line. What OCR or Dictate got wrong stays wrong, so the page shows the text for you to check.
+- **Prism screens the page.** A bill, ID, medical record or private letter is refused, as is anything sexual or abusive. On eight made-up and story texts it scored the three private ones 0.96 or higher and the rest 0.024 or lower.
+- **We tried Prism for speakers too and kept 105B.** On three hand-labelled passages (65 lines: two from Idgah, one from the Tea-Party) 105B got 60 right and Prism 57. The first run had said the opposite; that was our prompt letting 105B's labels slip out of line.
+- **Caps** (in the same Durable Object): per visitor per day 3 pages, 5 tellings and 6 credits; 30 credits a day for everyone; 120 credits for the life of the site. The voice and meaning endpoints accept only text the Worker has signed, so they can't be used to speak something else.
+- **Nothing is kept by this site.** The browser shrinks the photo (which also drops its location data) before sending it. Sarvam keeps documents for its own retention period (its docs say up to 45 days), and the screen says so before you send one.
 
 ## The story text is the author's, to the letter
 
@@ -83,6 +104,8 @@ The rule is in `public/js/follow.js`.
 
 The Worker counts every second of audio in a Durable Object: 480 seconds per visitor per day, 90 minutes per day for everyone, and a lifetime ceiling. At a limit the app keeps working: you read, tap Done, and your voice still goes into the play.
 
+`tools/test/own.mjs` covers your own page and words in a browser: the sample page, a word tap, two lines read aloud, the radio play, saving, a telling read back, and one line of Idgah. It costs about 2.5 credits a run.
+
 ## Run it
 
 ```sh
@@ -118,6 +141,9 @@ It reads the test key from `~/.config/take-a-part/test.key`. The nine short scen
 - Some are older or literary language (Telugu, Kannada, Marathi, Punjabi), harder than everyday speech.
 - Word meanings and translations are drafted by sarvam-105b-conversations, then proofread line by line by an AI reviewer (`content/overrides/`), not by a native speaker. Some will still be wrong, Odia especially. The draft attached meanings to neighbouring words in places, so each meaning now has to come back beside its own word.
 - Odia recognition fills in words more readily than Hindi, so a mumbled Odia line may be accepted.
+- Your own page has been tried on rendered pages in Hindi, Odia and English, not on photographs of real books, and not in the other eight languages.
+- Speakers on your own page are unchecked. A person called two things (ଜେଜୀ and ବୁଢ଼ୀ) can show up as two parts. Taking turns doesn't depend on the labels.
+- A long page is cut after about 900 characters, and Sarvam may label a page of short lines as a table (its text is kept).
 
 ## Credits and licences
 

@@ -1,6 +1,7 @@
 import { tokens, bare, judge, ACCEPT } from './follow.js';
 import { unlockAudio, askForMic, openTurn } from './mic.js';
 import { take, wav, joinClips } from './wav.js';
+import { setupOwn, ownEntry, ownShowing } from './own.js';
 
 const app = document.querySelector('#app');
 const sheet = document.querySelector('#word');
@@ -76,6 +77,8 @@ function unlockPlayers() {
   }
 }
 const clipUrl = (line) => `/audio/l/${line.audio}`;
+/** A book's clips are files; a reader's own page has its voices made as they are needed (own.js). */
+const clipFor = async (line) => (S.story.voice ? S.story.voice(line) : clipUrl(line));
 const SLOW = 0.8;
 const remembered = () => { try { return localStorage.getItem('slow') === '1'; } catch { return false; } };
 const castRate = () => (S.slow ? SLOW : 1);
@@ -133,7 +136,7 @@ async function home(focus) {
     app.innerHTML = `<div class="home"><p class="notice">The story didn't load. Check your connection.</p><button class="primary" data-act="reload">Try again</button></div>`;
     return;
   }
-  if (S) return;
+  if (S || ownShowing()) return;
   const { playable, parts } = settleChoice(story);
   const scene = story.scenes.find((s) => s.id === choice.scene);
   const tag = CODE[story.language].tag;
@@ -147,6 +150,7 @@ async function home(focus) {
     <div class="langs" role="group" aria-label="Language">
       ${LANGUAGES.map(([id, native, name]) => `<button data-story="${id}" aria-pressed="${id === story.id}" aria-label="${name}">${native}</button>`).join('')}
     </div>
+    ${ownEntry()}
     <div class="story">
       <strong lang="${tag}">${esc(story.native)}</strong>
       <span>${story.title === story.native ? '' : `${esc(story.title)}, `}by ${esc(story.author)}, in ${esc(story.language)}</span>
@@ -225,7 +229,7 @@ async function start() {
     <div class="dock"><p class="notice" role="status" hidden></p><div></div></div>`;
   scrollTo(0, 0);
   dock('<p class="status">Allow the microphone so the story can hear your lines.</p>');
-  preload(lines);
+  if (!story.voice) preload(lines);
   navigator.wakeLock?.request('screen').then((l) => { if (S === mine) mine.lock = l; else l.release(); }).catch(() => {});
   mine.micOk = await askForMic();
   if (S !== mine) return;
@@ -242,8 +246,10 @@ function leave() {
   S.lock?.release().catch(() => {});
   for (const t of S.takes.values()) URL.revokeObjectURL(t.url);
   if (sheet.open) sheet.close();
+  const { story } = S;
   S = null;
-  home();
+  if (story.back) story.back();
+  else home();
 }
 
 function notice(text) {
@@ -311,11 +317,16 @@ async function speak() {
   S.mode = 'playing';
   playingDock();
   const own = S.replay && S.takes.get(line.n)?.url;
-  const how = await play(own || clipUrl(line), own ? 1 : castRate());
+  let url = own, problem = 'A line couldn’t be played. Check your connection; the story carries on in text.';
+  if (!url) {
+    try { url = await clipFor(line); } catch (e) { problem = e.message; }
+    if (!S || run !== S.run || S.mode !== 'playing') return; // moved on, or paused while the voice was made
+  }
+  const how = url ? await play(url, own ? 1 : castRate()) : 'error';
   if (!S || run !== S.run) return;
   if (how === 'blocked') { S.mode = 'paused'; S.blocked = true; return playingDock(); }
   if (how === 'error') {
-    notice('A line couldn’t be played. Check your connection; the story carries on in text.');
+    notice(problem);
     await wait(Math.max(2, line.dur) * 1000);
   } else if (how === 'ended') await wait(220);
   else return;
@@ -510,7 +521,9 @@ async function save(button) {
   button.disabled = true;
   button.textContent = 'Preparing…';
   try {
-    const blob = await joinClips(S.lines.map((l) => S.takes.get(l.n)?.url || clips.get(clipUrl(l)) || clipUrl(l)));
+    const parts = [];
+    for (const l of S.lines) parts.push(S.takes.get(l.n)?.url || (S.story.voice ? await S.story.voice(l) : clips.get(clipUrl(l)) || clipUrl(l)));
+    const blob = await joinClips(parts);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `take-a-part-${S.story.id}-${S.scene.id}.wav`;
@@ -561,21 +574,35 @@ async function openWord(el) {
   const line = S.lines.find((l) => l.n === +el.closest('.line').dataset.n);
   const i = +el.dataset.i;
   const word = lineWords(line.text)[i];
-  const info = S.story.words[word] || {};
-  const english = S.story.english[line.n] || {};
-
   hold();
   S.then = null;
-  sheet.innerHTML = `<div class="sheet">
-    <p class="word" id="word-text" lang="${S.tag}">${esc(word)}</p>
+  const { story, tag } = S;
+  const key = `${line.n}:${i}`;
+  const draw = (waiting) => {
+    const info = story.words[word] || {};
+    const english = story.english[line.n] || {};
+    const audio = info.url || (info.a ? `/audio/w/${info.a}` : '');
+    sheet.innerHTML = `<div class="sheet">
+    <p class="word" id="word-text" lang="${tag}">${esc(word)}</p>
     ${english.r?.[i] ? `<p class="roman">${esc(english.r[i])}</p>` : ''}
-    <p class="meaning">${english.m?.[i] ? esc(english.m[i]) : 'No meaning stored for this word.'}</p>
-    ${english.t ? `<p class="context"><b>This line in ${S.story.language === 'English' ? 'simple words' : 'English'}</b>${esc(english.t)}</p>` : ''}
+    <p class="meaning">${english.m?.[i] ? esc(english.m[i]) : waiting ? 'Looking it up…' : 'No meaning stored for this word.'}</p>
+    ${english.t ? `<p class="context"><b>This line in ${story.language === 'English' ? 'simple words' : 'English'}</b>${esc(english.t)}</p>` : ''}
     <p class="notice" role="status" hidden></p>
-    <div class="row">${info.a ? '<button data-sheet="play">Play word</button>' : ''}<button class="primary" data-sheet="close">Back to the story</button></div>
+    <div class="row">${audio ? '<button data-sheet="play">Play word</button>' : ''}<button class="primary" data-sheet="close">Back to the story</button></div>
   </div>`;
-  sheet.dataset.audio = info.a ? `/audio/w/${info.a}` : '';
+    sheet.dataset.audio = audio;
+  };
+  sheet.dataset.key = key;
+  draw(!!story.lookup);
   sheet.showModal();
+  if (story.lookup) {
+    let problem = '';
+    try { await story.lookup(line, i, word); } catch (e) { problem = e.message; }
+    if (!S || !sheet.open || sheet.dataset.key !== key) return;
+    draw(false);
+    const el = sheet.querySelector('.notice');
+    if (problem && el) { el.textContent = problem; el.hidden = false; }
+  }
   playWord();
 }
 
@@ -649,7 +676,10 @@ const actions = {
     S.mode = 'hearing';
     mark([]);
     dock(`<p class="status" role="status">Listen, then read it yourself.</p>${buttons(['again', 'My turn now', true], ['skip', 'Skip'])}`, true);
-    await play(clipUrl(S.lines[S.i]), castRate());
+    let url;
+    try { url = await clipFor(S.lines[S.i]); } catch (e) { notice(e.message); }
+    if (!S || run !== S.run) return;
+    if (url) await play(url, castRate());
     if (S && run === S.run) go(S.i);
   },
   async mic() {
@@ -703,4 +733,20 @@ const params = new URLSearchParams(location.search);
 if (STORIES.includes(params.get('story'))) choice.story = params.get('story');
 choice.scene = params.get('scene');
 choice.as = params.get('as');
+
+/** Perform a story made from a reader's own page or words (own.js), leaving the book choice as it was. */
+function perform(story, part) {
+  const kept = { ...choice };
+  stories.own = story;
+  Object.assign(choice, { story: 'own', scene: 's', as: part });
+  start(); // reads the choice before its first await
+  Object.assign(choice, kept);
+}
+setupOwn({
+  root: app,
+  languages: LANGUAGES.map(([, native, name]) => [CODE[name].listen, name, native]),
+  current: () => CODE[stories[choice.story]?.language]?.listen || 'hi',
+  perform,
+  home,
+});
 home();
