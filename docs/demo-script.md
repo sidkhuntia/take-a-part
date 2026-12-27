@@ -1,4 +1,13 @@
-# Demo video script (about two minutes)
+# Demo video
+
+The video at https://takeapart.sidkhuntia.in/demo.mp4 is recorded from the live app, with a computer voice standing in for the slow reader:
+
+```sh
+BASE=https://takeapart.sidkhuntia.in node tools/demo/record.mjs <workdir>   # screen, sounds, captions
+node tools/demo/compose.mjs <workdir> public/demo.mp4                       # narration and layout
+```
+
+## To replace it with a real reader (about two minutes)
 
 Record on your phone with screen recording and microphone on. Hold it upright. Read slowly, the way you actually read: that is the point of the product.
 

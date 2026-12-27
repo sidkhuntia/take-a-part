@@ -30,7 +30,7 @@ async function reader(n) {
 }
 for (const n of MINE) await reader(n);
 
-const { browser, context, page, problems } = await open({ speed: 1, url: '/' });
+const { browser, context, page, problems } = await open({ speed: 1, url: '/', args: ['--force-device-scale-factor=2'] }); // or the frames come out at half size
 
 // every sound the page plays, with when it started and stopped; sent out at once, so a page change loses none
 const sounds = new Map();
@@ -76,8 +76,8 @@ const caption = (title, text = '') => captions.push({ t: Date.now(), title, text
 const tap = async (selector) => {
   const el = page.locator(selector).first();
   await el.waitFor({ timeout: 30000 });
-  await el.scrollIntoViewIfNeeded();
-  const box = await el.boundingBox();
+  let box = null; // the dock is redrawn as listening starts again, so look until it holds still
+  for (let i = 0; !box && i < 20; i++) box = await el.scrollIntoViewIfNeeded().then(() => el.boundingBox()).catch(() => wait(250).then(() => null));
   await page.evaluate(([x, y]) => {
     const dot = document.createElement('div');
     dot.style.cssText = `position:fixed;left:${x - 22}px;top:${y - 22}px;width:44px;height:44px;border-radius:50%;background:rgba(20,22,28,.28);border:2px solid #fff;z-index:99999;pointer-events:none;transition:transform 220ms ease,opacity 220ms ease`;
@@ -112,19 +112,20 @@ caption('Pick a part', 'Here: Hamid, the boy in Premchand’s Idgah. No sign-up.
 await wait(4000);
 await tap('[data-act="start"]');
 caption('The cast reads aloud', 'Each character has their own voice. Bulbul v4 Flash.');
-await page.waitForSelector('.line.now');
-await wait(6000);
-await tap('[data-act="mine"]');
+await page.waitForSelector('[data-act="done"]', { timeout: 60000 });
+await wait(1200);
 caption('On your line, it waits', 'Read at your own pace. The words light up as Saaras hears them. The voice reading here is a computer stand-in.');
+await wait(2500);
 await read(MINE[0]);
 await turnOver();
 
 await page.waitForSelector('[data-act="done"]', { timeout: 120000 });
 caption('Stuck on a word? Tap it', 'Hear it, see it in English letters, and get its meaning in this line.');
 await wait(800);
-await tap('.dock .w:nth-of-type(2)');
+await tap('.dock .w'); // the first word of the line
 await wait(5000);
 await tap('[data-sheet="close"]');
+await wait(1500);
 caption('Or ask what is happening', 'Gemma 4, on Sarvam’s Token Factory, explains the line in simple English.');
 await tap('.dock .hint [data-ask]');
 await wait(6000);
@@ -132,7 +133,13 @@ await tap('[data-sheet="close"]');
 caption('It never grades you', 'Slow or imperfect reading is fine. Retry or skip if you want to.');
 await read(MINE[1]);
 await turnOver();
-for (const n of MINE.slice(2)) { await read(n); await turnOver(); }
+const cuts = []; // the middle lines go the same way, so the film leaves them out
+const from = Date.now();
+for (const n of MINE.slice(2, -1)) { await read(n); await turnOver(); }
+await page.waitForSelector('[data-act="done"]', { timeout: 120000 });
+cuts.push([from, Date.now()]);
+await read(MINE.at(-1));
+await turnOver();
 
 caption('The scene ends', 'Skip to the end of the story’s scene.');
 await tap('[data-act="end"]').catch(() => {});
@@ -167,6 +174,6 @@ const heard = [...sounds.values()].filter((x) => x.start && x.data).map(({ data,
   fs.writeFileSync(file, Buffer.from(data, 'base64'));
   return { ...x, file };
 });
-fs.writeFileSync(path.join(out, 'events.json'), JSON.stringify({ frames, captions, spoken, sounds: heard, end }));
+fs.writeFileSync(path.join(out, 'events.json'), JSON.stringify({ frames, captions, spoken, sounds: heard, cuts, end }));
 console.log('frames', frames.length, 'sounds', heard.length, 'problems', problems.slice(0, 5));
 await browser.close();

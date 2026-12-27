@@ -58,8 +58,8 @@ function inPage({ speed, testKey, cap }) {
   };
 }
 
-export async function open({ engine = 'chromium', viewport = { width: 390, height: 844 }, speed = 6, cap = null, url = '/', mobile = true } = {}) {
-  const browser = await (engine === 'webkit' ? webkit : chromium).launch(engine === 'chromium' ? { args: ['--autoplay-policy=no-user-gesture-required'] } : {});
+export async function open({ engine = 'chromium', viewport = { width: 390, height: 844 }, speed = 6, cap = null, url = '/', mobile = true, args = [] } = {}) {
+  const browser = await (engine === 'webkit' ? webkit : chromium).launch(engine === 'chromium' ? { args: ['--autoplay-policy=no-user-gesture-required', ...args] } : {});
   const context = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: mobile, isMobile: mobile });
   const page = await context.newPage();
   const problems = [];

@@ -1,5 +1,7 @@
 # Take a Part
 
+**[Watch the 90-second demo](https://takeapart.sidkhuntia.in/demo.mp4)** (recorded from the live app; a computer voice stands in for the slow reader).
+
 **You speak it. Now read it.** <https://takeapart.sidkhuntia.in>
 
 Many adults speak an Indian language fluently and read its script slowly. Take a Part gives them a reason to read aloud: a classic story, performed by an AI cast, where one part is yours: a character, or the narrator. The others speak, then the story stops at your line and waits until you read it.
