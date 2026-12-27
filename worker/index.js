@@ -230,6 +230,24 @@ async function listen(request, env, ctx, url) {
   }
 }
 
+/** Safari plays a video only from a server that hands it out in parts, and static assets send the whole file. */
+async function inParts(request, env) {
+  const asset = await env.ASSETS.fetch(new Request(request.url)); // no Range or If-None-Match: the whole file
+  if (!asset.ok) return asset;
+  const file = await asset.arrayBuffer();
+  const headers = new Headers(asset.headers);
+  headers.set('accept-ranges', 'bytes');
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') || '');
+  if (!range || (!range[1] && !range[2])) return new Response(file, { headers });
+  // "-500" is the last 500 bytes
+  const from = range[1] ? Number(range[1]) : Math.max(0, file.byteLength - Number(range[2]));
+  const to = range[1] && range[2] ? Math.min(Number(range[2]), file.byteLength - 1) : file.byteLength - 1;
+  if (from > to) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${file.byteLength}` } });
+  headers.set('content-range', `bytes ${from}-${to}/${file.byteLength}`);
+  headers.delete('content-length');
+  return new Response(file.slice(from, to + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -243,6 +261,7 @@ export default {
       return Response.json(await env.METER.get(env.METER.idFromName('all')).totals(istDay()));
     }
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
+    if (url.pathname === '/demo.mp4') return inParts(request, env);
     return env.ASSETS.fetch(request);
   },
 };
