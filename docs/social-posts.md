@@ -49,3 +49,57 @@ Up to 5 posts a day count on the leaderboard, 4 points each, and the count resta
 > https://takeapart.sidkhuntia.in
 >
 > @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+## Posted 27 December: read this line
+
+### 1
+
+> यह चिमटा कितने का है?
+>
+> Premchand wrote it. You get to say it.
+> https://takeapart.sidkhuntia.in
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137058752436281734>
+
+### 2
+
+> କା’ ଆଗେ କରିବି ଗୁହାରି ?
+>
+> Rebati sings this at dusk. Can you read it?
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137059079533273565>
+
+### 3
+
+> “বাবা, মা তোমার কে হয়।”
+>
+> Little Mini's awkward question for Father. Want to be Mini?
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137059390251573374>
+
+### 4
+
+> ஓ, ஆழ்வார்க்கடியான் நம்பியே!
+>
+> Say that name fast. Or once, slowly. Kalki waits.
+> https://takeapart.sidkhuntia.in
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137059691431948611>
+
+### 5
+
+> ಬಾ ಬಾ ಬಾ ಬಾ ಬಾ ಬಾ ಬಾ ಬಾ
+>
+> Slow Kannada reader? Panje's snake song, one ಬಾ at a time.
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137059992780050532>
