@@ -1,0 +1,9 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "ben": "0-1,7,11-14,17,21,30",
+    "tom": "9-10,16,19-20,23-25"
+  },
+  "split": {},
+  "breaks": []
+}

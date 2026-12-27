@@ -6,6 +6,7 @@ import { segment } from './segment.mjs';
 const root = new URL('../../', import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), 'utf8');
 const MERGE_MAX = 90; // join short neighbouring units of one speaker into one line
+const ABBR = /\b(Mr|Mrs|Dr|St)\.$/; // the unit cutter stops at these, a reader does not
 
 const expand = (spec) => spec.split(',').flatMap((r) => {
   const [a, b = a] = r.split('-').map(Number);
@@ -56,12 +57,15 @@ for (const id of Object.keys(scenes)) {
   if (starts[0] !== 0 || starts.some((f, i) => i && (f <= starts[i - 1] || f >= units.length))) throw new Error(`${id}: bad scene boundaries`);
   scenes[id].scenes.forEach((s, i) => { if (s.to && s.to !== starts[i + 1]) throw new Error(`${id}: scene ${s.id} must end where the next starts`); });
   const sceneOf = (i) => scenes[id].scenes[starts.findLastIndex((f) => f <= i)].id;
+  let labelledIn; // with `perParagraph`, a printed name only covers its own paragraph
   let labelled; // who a play-style label in the source ("Koti-") says is speaking
   units.forEach((u, i) => {
     u.scene = sceneOf(i);
+    if (review.perParagraph && u.p !== labelledIn) labelled = undefined;
     const label = Object.keys(review.labels || {}).find((l) => source.startsWith(l, u.start));
     if (label) {
       labelled = review.labels[label];
+      labelledIn = u.p;
       u.start += label.length;
       while (u.start < u.end && /\s/.test(source[u.start])) u.start++;
       if (u.start >= u.end) return;
@@ -84,7 +88,7 @@ for (const id of Object.keys(scenes)) {
   const lines = [];
   for (const piece of pieces) {
     const last = lines.at(-1);
-    if (last && last.speaker === piece.speaker && last.p === piece.p && last.scene === piece.scene && piece.speaker !== 'break' && piece.end - last.start <= MERGE_MAX) last.end = piece.end;
+    if (last && last.speaker === piece.speaker && last.p === piece.p && last.scene === piece.scene && piece.speaker !== 'break' && (piece.end - last.start <= MERGE_MAX || ABBR.test(source.slice(last.start, last.end)))) last.end = piece.end;
     else lines.push({ ...piece });
   }
   const out = lines.map((l, n) => ({ n, scene: l.scene, p: l.p, start: l.start, end: l.end, speaker: l.speaker, text: source.slice(l.start, l.end) }));

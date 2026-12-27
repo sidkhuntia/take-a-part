@@ -1,0 +1,9 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "chhoti": "1-7,12-16",
+    "badi": "9-10"
+  },
+  "split": {},
+  "breaks": []
+}

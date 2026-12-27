@@ -15,7 +15,7 @@ const LANGUAGES = [
 ].map(([name, native]) => [BOOKS.find((b) => b[1] === name)[0], native, name]);
 const STORIES = BOOKS.map(([id]) => id);
 const DEFAULT_PART = { idgah: 'hamid', rebati: 'rebati', koti: 'koti' };
-const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother', koti: 'koti', katha: 'listener', nagara: 'chorus', balika: 'akulya', panch: 'khala', bade: 'anandi', bail: 'hira', patent: 'wife', kabuli: 'mini', ponni: 'saiva', kanya: 'venkatesam', oz: 'dorothy', magi: 'della' }; // whose turns are spread evenly through the first scene
+const FEATURED_PART = { idgah: 'hamid', rebati: 'grandmother', koti: 'koti', katha: 'listener', nagara: 'chorus', balika: 'akulya', panch: 'khala', bade: 'anandi', bail: 'hira', patent: 'wife', kabuli: 'mini', ponni: 'saiva', kanya: 'venkatesam', oz: 'dorothy', magi: 'della', gulli: 'gaya', namak: 'vanshidhar', raja: 'tuntuni' }; // whose turns are spread evenly through the first scene
 // listen: the Worker's code; tag: the HTML lang attribute
 const CODE = Object.fromEntries([['Hindi', 'hi'], ['Odia', 'od', 'or'], ['Bengali', 'bn'], ['Gujarati', 'gu'], ['Kannada', 'kn'], ['Malayalam', 'ml'], ['Marathi', 'mr'], ['Punjabi', 'pa'], ['Tamil', 'ta'], ['Telugu', 'te'], ['English', 'en']]
   .map(([name, listen, tag = listen]) => [name, { listen, tag }]));

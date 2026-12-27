@@ -7,30 +7,46 @@ export const BOOKS = [
   ['panch', 'Hindi', 'पंच परमेश्वर', 'Premchand'],
   ['bade', 'Hindi', 'बड़े घर की बेटी', 'Premchand'],
   ['bail', 'Hindi', 'दो बैलों की कथा', 'Premchand'],
+  ['gulli', 'Hindi', 'गुल्ली-डण्डा', 'Premchand'],
+  ['namak', 'Hindi', 'नमक का दारोगा', 'Premchand'],
   ['rebati', 'Odia', 'ରେବତୀ', 'Fakir Mohan Senapati'],
   ['patent', 'Odia', 'ପେଟେଣ୍ଟ ମେଡିସିନ', 'Fakir Mohan Senapati'],
+  ['mantra', 'Odia', 'ଗାରୁଡ଼ି ମନ୍ତ୍ର', 'Fakir Mohan Senapati'],
   ['katha', 'Odia', 'କଥାର ଲଥା', 'Madhusudan Rao'],
   ['tuntuni', 'Bengali', 'টুনটুনি আর বিড়াল', 'Upendrakishore Ray Chowdhury'],
   ['kabuli', 'Bengali', 'কাবুলিওয়ালা', 'Rabindranath Tagore'],
+  ['raja', 'Bengali', 'টুনটুনি আর রাজার কথা', 'Upendrakishore Ray Chowdhury'],
+  ['post', 'Bengali', 'পোস্ট্‌মাস্টার', 'Rabindranath Tagore'],
   ['kavi', 'Tamil', 'கவிராயனும் கொல்லனும்', 'Subramania Bharati'],
   ['ponni', 'Tamil', 'பொன்னியின் செல்வன்', 'Kalki'],
+  ['horn', 'Tamil', 'குதிரைக் கொம்பு', 'Subramania Bharati'],
   ['diddubatu', 'Telugu', 'దిద్దుబాటు', 'Gurajada Apparao'],
   ['kanya', 'Telugu', 'కన్యాశుల్కం', 'Gurajada Apparao'],
   ['balika', 'Telugu', 'బాలికల కున్నపాటి బుద్ధి మనుషులకి లేందే!', 'Leo Tolstoy'],
+  ['rushi', 'Telugu', 'ముగ్గురు ఋషులు', 'Leo Tolstoy'],
   ['sakhar', 'Marathi', 'साखर व कैरी', 'A school reader of 1907'],
+  ['wasp', 'Marathi', 'गांधीलमाशी आणि मधमाशी', 'A school reader of 1907'],
   ['kagdo', 'Gujarati', 'આનંદી કાગડો', 'Gijubhai Badheka'],
+  ['dedki', 'Gujarati', 'એક દેડકી', 'Gijubhai Badheka'],
   ['koti', 'Kannada', 'ಕೋಟಿ ಚೆನ್ನಯ', 'Panje Mangesha Rao'],
   ['nagara', 'Kannada', 'ನಾಗರಹಾವೆ', 'Panje Mangesha Rao'],
   ['wolf', 'Malayalam', 'ചെന്നായും ആട്ടിൻ കുട്ടിയും', 'Aesop'],
+  ['hare', 'Malayalam', 'ആമയും മുയലും', 'Aesop'],
+  ['lion', 'Malayalam', 'എലിയും സിംഹവും', 'Aesop'],
   ['sawal', 'Punjabi', 'ਤਿੰਨ ਸਵਾਲ', 'Leo Tolstoy'],
+  ['land', 'Punjabi', 'ਇਕ ਆਦਮੀ ਨੂੰ ਕਿੰਨੀ ਭੋਇੰ ਲੋੜੀਏ?', 'Leo Tolstoy'],
   ['teaparty', 'English', 'A Mad Tea-Party', 'Lewis Carroll'],
   ['oz', 'English', 'The Wonderful Wizard of Oz', 'L. Frank Baum'],
   ['magi', 'English', 'The Gift of the Magi', 'O. Henry'],
+  ['giant', 'English', 'The Selfish Giant', 'Oscar Wilde'],
+  ['pride', 'English', 'Pride and Prejudice', 'Jane Austen'],
+  ['tom', 'English', 'Tom Sawyer', 'Mark Twain'],
 ];
 
 // The Kids shelf: read through and judged fit for a child. Left off are stories of cholera and death,
 // marriage quarrels, a bride price, a family left in a forest and a temple debate.
-export const KIDS = new Set(['idgah', 'bail', 'katha', 'tuntuni', 'kabuli', 'kavi', 'balika', 'sakhar', 'kagdo', 'nagara', 'wolf', 'sawal', 'teaparty', 'oz']);
+export const KIDS = new Set(['idgah', 'bail', 'katha', 'tuntuni', 'kabuli', 'kavi', 'balika', 'sakhar', 'kagdo', 'nagara', 'wolf', 'sawal', 'teaparty', 'oz',
+  'gulli', 'raja', 'rushi', 'hare', 'lion', 'horn', 'dedki', 'wasp', 'giant', 'tom']);
 
 /** A language's books on the open shelf; the first one opens first. */
 export const booksIn = (language, kids) => BOOKS.filter((b) => b[1] === language && (!kids || KIDS.has(b[0])));
@@ -54,6 +70,9 @@ export const AUTHORS = {
   baum: { native: 'L. Frank Baum', picture: true },
   henry: { native: 'O. Henry', picture: true },
   madhusudan: { native: 'ମଧୁସୂଦନ ରାଓ', picture: true },
+  wilde: { native: 'Oscar Wilde', picture: true },
+  austen: { native: 'Jane Austen', picture: true },
+  twain: { native: 'Mark Twain', picture: true },
   tolstoyTe: { native: 'లియో టాల్‌స్టాయి', picture: true, file: 'tolstoy' }, // the same face, named in Telugu
 };
 
@@ -65,6 +84,10 @@ const COVERS = {
   kavi: ['bharati', '#8c2f0b'], ponni: ['kalki', '#14543c'],
   diddubatu: ['gurajada', '#123f6b'], kanya: ['gurajada', '#8f1d2c'], balika: ['tolstoyTe', '#7a2456'], nagara: ['panje', '#1d5c2f'],
   sakhar: ['school', '#2f5d1e'], kagdo: ['gijubhai', '#005c5c'], koti: ['panje', '#7a3b10'], wolf: ['aesop', '#2c4a7c'], sawal: ['tolstoy', '#5c3a21'],
+  gulli: ['premchand', '#5c4a00'], namak: ['premchand', '#1f4e79'], mantra: ['fakir', '#4b1d52'],
+  raja: ['upendra', '#7a1f1f'], post: ['tagore', '#2d4f3c'], rushi: ['tolstoyTe', '#0f5a63'], land: ['tolstoy', '#4a3b12'],
+  hare: ['aesop', '#225c3a'], lion: ['aesop', '#8a3d12'], horn: ['bharati', '#3b2a6b'], dedki: ['gijubhai', '#1b5e20'], wasp: ['school', '#6d4c00'],
+  giant: ['wilde', '#1e5631', 'G'], pride: ['austen', '#5b2333'], tom: ['twain', '#2b4c7e'],
   teaparty: ['carroll', '#8a1c4a', 'T'], oz: ['baum', '#14632f', 'Oz'], magi: ['henry', '#9a2a22', 'M'],
 };
 

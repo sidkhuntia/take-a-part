@@ -1,0 +1,11 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "tuntuni": "3-5,7,21,27,57",
+    "king": "9-10,14,18,23-24,29,34-35,38,56",
+    "courtiers": "12,16,31",
+    "queen": "41-42,51-53"
+  },
+  "split": {},
+  "breaks": []
+}

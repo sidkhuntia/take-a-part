@@ -1,0 +1,46 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "aja": "3-16,22-24",
+    "madan": "18-20"
+  },
+  "split": {
+    "1": [
+      [
+        "ବିଚାରିଲା,"
+      ],
+      [
+        "narrator",
+        "aja"
+      ]
+    ],
+    "2": [
+      [
+        "ବସିଲେ,"
+      ],
+      [
+        "narrator",
+        "aja"
+      ]
+    ],
+    "17": [
+      [
+        "କହିଲେ,"
+      ],
+      [
+        "narrator",
+        "madan"
+      ]
+    ],
+    "21": [
+      [
+        "ଅଜା"
+      ],
+      [
+        "narrator",
+        "aja"
+      ]
+    ]
+  },
+  "breaks": []
+}

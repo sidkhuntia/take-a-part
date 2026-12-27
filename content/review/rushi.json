@@ -1,0 +1,20 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "priest": "1,25",
+    "fisherman": "4-22,28-35",
+    "hermit": "36"
+  },
+  "split": {
+    "37": [
+      [
+        "చేశాడు -"
+      ],
+      [
+        "fisherman",
+        "narrator"
+      ]
+    ]
+  },
+  "breaks": []
+}

@@ -148,6 +148,22 @@ STORIES = {
         "fixes": [["అంతకంటె మరి లోతు\nరాదు", "అంతకంటె మరి లోతు రాదు"]],  # a sentence broken across a page
         "start": "కాని, పెద్దపిల్ల మందలిస్తూ", "end": "చేసింది మలాషా ! ' అంది.",
     },
+    # more books (27 Dec): ranges picked by paragraph number, so no story text was typed
+    "gulli": {"lang": "hi", "site": "hi.wikisource.org", "page": "प्रेमचंद की सर्वश्रेष्ठ कहानियां/गुल्ली-डण्डा", "mode": "p", "author": "Premchand (1880-1936)", "note": "Two men who played gilli-danda as boys meet again.", "start": "'अब कभी गुल्", "end": "ा-वह लड़कपन था सरकार, उसकी याद न दिलायो।"},
+    "namak": {"lang": "hi", "site": "hi.wikisource.org", "page": "सप्तसरोज/नमक का दारोगा", "mode": "p", "author": "Premchand (1880-1936)", "note": "The bribe at the salt check post.", "start": "वंशीधर रुखाई", "end": "ाख भी मुझे सच्चे मार्ग से नहीं हटा सकते।"},
+    "mantra": {"lang": "or", "site": "or.wikisource.org", "page": "ଗଳ୍ପସ୍ଵଳ୍ପ/ଗାରୁଡ଼ି ମନ୍ତ୍ର", "mode": "p", "author": "Fakir Mohan Senapati (1843-1918)", "note": "A grandfather brings news of a wedding. Typed transcription.", "start": "ତହିଁ ଆରଦିନ ସ", "end": "ଜୋକ ମୁହ୍ଁରେ ଲୁଣ ଦେଲା ପରି ତୁନି ହୋଇ ବସିଲେ।"},
+    "raja": {"lang": "bn", "site": "bn.wikisource.org", "page": "টুনটুনির বই/টুনটুনি আর রাজার কথা", "mode": "p", "author": "Upendrakishore Ray Chowdhury (1863-1915)", "note": "The tailorbird who found a coin. Stops before the queens are punished.", "start": "রাজার বাগানে", "end": "বড় মজা, বড় মজা, রাজা খেলেন ব্যাঙ ভাজা!", "fixes": [["\nটুনটুনি টাকা নিয়ে বাসায় রাখল। [পৃষ্ঠা ১২", ""], ["\nটুনটুনি ফসকে গিয়ে উড়ে পালাল। [পৃষ্ঠা ১৪", ""]]},
+    "post": {"lang": "bn", "site": "bn.wikisource.org", "page": "গল্পগুচ্ছ (প্রথম খণ্ড)/পোস্ট্‌মাস্টার", "mode": "p", "author": "Rabindranath Tagore (1861-1941)", "note": "The postmaster tells Ratan he is leaving.", "start": "পোস্ট্‌মাস্টার বলিলেন, “র", "end": "হা বালিকাকে বুঝানো আবশ্যক বোধ করিলেন না।"},
+    "rushi": {"lang": "te", "site": "te.wikisource.org", "page": "టాల్ స్టాయి కథలు/ముగ్గురు ఋషులు", "mode": "p", "author": "Leo Tolstoy (1828-1910), in Telugu by Bhamidipati Kameswararao (1897-1958)", "note": "A fisherman describes three hermits to a priest.", "start": "మతగురువు. 'ఎ", "end": "చేసి మందస్మితం చేశాడు - అని నివేదించాడు.", "licence": "Tolstoy's story and this Telugu version are in the public domain; transcription from Wikisource, CC BY-SA 4.0."},
+    "land": {"lang": "pa", "site": "pa.wikisource.org", "page": "ਚੰਬੇ ਦੀਆਂ ਕਲੀਆਂ/ਇਕ ਆਦਮੀ ਨੂੰ ਕਿੰਨੀ ਭੋਇੰ ਲੋੜੀਏ?", "mode": "p", "author": "Leo Tolstoy (1828-1910), in Punjabi by Abhai Singh", "note": "Two sisters argue over town and village life, from the 1933 book.", "start": "ਛੋਟੀ ਭੈਣ ਨੂੰ ਰ", "end": " ਰੁੜ੍ਹ ਜਾਵੇ। ਸ਼ਹਿਰੀਏ ਇਉਂ ਬਥੇਰੇ ਕਰਦੇ ਹਨ।\"", "licence": "Tolstoy's story is in the public domain; this 1933 Punjabi version is hosted by Wikisource, CC BY-SA 4.0."},
+    "hare": {"lang": "ml", "site": "ml.wikisource.org", "page": "ഈസോപ്പ് കഥകൾ/ആമയും മുയലും", "mode": "p", "author": "Aesop, in Malayalam by Wikisource contributors", "note": "A wiki translation.", "start": "മൃഗങ്ങളെല്ലാ", "end": "ോഴേക്കും ആമ മത്സരം ജയിച്ചുകഴിഞ്ഞിരുന്നു.", "licence": "Fable in the public domain; Malayalam translation from Wikisource, CC BY-SA 4.0."},
+    "lion": {"lang": "ml", "site": "ml.wikisource.org", "page": "ഈസോപ്പ് കഥകൾ/എലിയും സിംഹവും", "mode": "p", "author": "Aesop, in Malayalam by Wikisource contributors", "note": "A wiki translation.", "start": "ഉറങ്ങിക്കൊണ്", "end": "ൻ നിസ്സാരനായ എനിക്ക് സാധിച്ചിരിക്കുന്നു.", "licence": "Fable in the public domain; Malayalam translation from Wikisource, CC BY-SA 4.0."},
+    "horn": {"lang": "ta", "site": "ta.wikisource.org", "page": "பாரதியார் கதைகள்/குதிரைக் கொம்பு", "mode": "p", "author": "Subramania Bharati (1882-1921)", "note": "Why has a horse no horns?", "start": "சிந்து தேசத்", "end": "வருஷத்தில் முப்பத்தொன்பது மழை பெய்தது."},
+    "dedki": {"lang": "gu", "site": "gu.wikisource.org", "page": "એક દેડકી", "mode": "p", "author": "Gijubhai Badheka (1885-1939)", "note": "A newly married frog meets an elephant.", "start": "એક દેડકી હતી", "end": " આવો, ગોરાંદે પાતળાં ! હાથી જખ મારે છે.'"},
+    "wasp": {"lang": "mr", "site": "mr.wikisource.org", "page": "मराठी दुसरें पुस्तक (बालबोध)", "mode": "p", "author": "Vernacular Text Books Revision Committee, Bombay (1907)", "note": "The wasp asks the bee why people like her, from a 1907 school reader.", "start": "एके दिवशी एक", "end": "ोगी पडलों, तरच ते आपणांवर प्रेम करितात.”", "licence": "Public domain (published 1907); transcription from Wikisource, CC BY-SA 4.0."},
+    "giant": {"lang": "en", "site": "en.wikisource.org", "page": "The Happy Prince and Other Tales/The Selfish Giant", "mode": "p", "author": "Oscar Wilde (1854-1900)", "note": "The Giant comes home.", "start": "One day the ", "end": " there will be a change in the weather.\""},
+    "pride": {"lang": "en", "site": "en.wikisource.org", "page": "Pride and Prejudice/Chapter 1", "mode": "p", "author": "Jane Austen (1775-1817)", "note": "Mr and Mrs Bennet hear that Netherfield is let.", "start": "\"My dear Mr.", "end": "What a fine thing for our girls!\""},
+    "tom": {"lang": "en", "site": "en.wikisource.org", "page": "The Adventures of Tom Sawyer/Chapter II", "mode": "p", "author": "Mark Twain (1835-1910)", "note": "Tom is whitewashing the fence when Ben comes along.", "start": "\"Hi-yi! You ", "end": "\"Say, Tom, let me whitewash a little.\""},
 }
 
 
@@ -170,7 +186,7 @@ wanted = sys.argv[1:] or list(STORIES)
 meta = json.loads((OUT / "sources.json").read_text(encoding="utf-8"))
 for sid in wanted:
     s = STORIES[sid]
-    parsed = get(s["site"], {"action": "parse", "page": s["page"], "prop": "text|revid",
+    parsed = get(s["site"], {"action": "parse", "page": s["page"], "prop": "text|revid", "redirects": 1,
                              "format": "json", "formatversion": "2"})["parse"]
     soup = BeautifulSoup(parsed["text"], "html.parser")
     for tag in soup.select("style,script,.ws-noexport,.pagenum,sup.reference,.mw-editsection,.ws-header,#headertemplate"):

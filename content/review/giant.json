@@ -1,0 +1,11 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "giant": "4,6,8,38,40",
+    "children": "17",
+    "frost": "25,27",
+    "wind": "31,33"
+  },
+  "split": {},
+  "breaks": []
+}

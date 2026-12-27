@@ -1,0 +1,55 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "me": "0,2-5,22,26",
+    "gaya": "24"
+  },
+  "split": {
+    "1": [
+      [
+        "देखा-"
+      ],
+      [
+        "narrator",
+        "gaya"
+      ]
+    ],
+    "21": [
+      [
+        "पूछा-"
+      ],
+      [
+        "narrator",
+        "me"
+      ]
+    ],
+    "23": [
+      [
+        "बोला-"
+      ],
+      [
+        "narrator",
+        "gaya"
+      ]
+    ],
+    "25": [
+      [
+        "कहा-"
+      ],
+      [
+        "narrator",
+        "me"
+      ]
+    ],
+    "27": [
+      [
+        "कहा-"
+      ],
+      [
+        "narrator",
+        "gaya"
+      ]
+    ]
+  },
+  "breaks": []
+}

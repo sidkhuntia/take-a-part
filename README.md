@@ -6,7 +6,7 @@ Many adults speak an Indian language fluently and read its script slowly. Take a
 
 No signup. Built for a phone. Made for the Sarvam AI Year-End Hackathon, track "Read More Books".
 
-- **A shelf of books in eleven languages.** Premchand's *Idgah* (Hindi) and Fakir Mohan Senapati's *Rebati* (Odia) in full, cut into 28 scenes, and 21 short pieces: more Premchand, Tagore's *Kabuliwala*, Kalki's *Ponniyin Selvan*, *Kanyasulkam*, *The Wizard of Oz* and others below. These are all the languages Bulbul v4 Flash speaks.
+- **A shelf of 38 books in eleven languages.** Premchand's *Idgah* (Hindi) and Fakir Mohan Senapati's *Rebati* (Odia) in full, cut into 28 scenes, and 36 short pieces: more Premchand, Tagore's *Kabuliwala* and *The Postmaster*, Kalki's *Ponniyin Selvan*, *Kanyasulkam*, *Pride and Prejudice*, *Tom Sawyer*, *The Wizard of Oz* and others below. These are all the languages Bulbul v4 Flash speaks.
 
 | Language | Scene from | Author |
 | --- | --- | --- |
@@ -33,6 +33,16 @@ Also on the shelf, each voiced the first time someone listens:
 | Odia | କଥାର ଲଥା, a question-and-answer chain | Madhusudan Rao |
 | Telugu | Little Girls Wiser than Men | Tolstoy, in Telugu by Bhamidipati Kameswararao |
 | Kannada | ನಾಗರಹಾವೆ, a song to a snake | Panje Mangesha Rao |
+| Hindi | गुल्ली-डण्डा, नमक का दारोगा | Premchand |
+| Odia | ଗାରୁଡ଼ି ମନ୍ତ୍ର | Fakir Mohan Senapati |
+| Bengali | Tuntuni and the King, The Postmaster | Upendrakishore Ray Chowdhury, Tagore |
+| Tamil | The Horse’s Horns | Subramania Bharati |
+| Telugu | The Three Hermits | Tolstoy, in Telugu |
+| Marathi | The Wasp and the Bee | a 1907 Bombay school reader |
+| Gujarati | The Little Frog | Gijubhai Badheka |
+| Malayalam | The Tortoise and the Hare, The Lion and the Mouse | Aesop |
+| Punjabi | How Much Land Does a Man Need? | Tolstoy, in Punjabi |
+| English | The Selfish Giant, Pride and Prejudice, Tom Sawyer | Oscar Wilde, Jane Austen, Mark Twain |
 
 - **Kids.** A second shelf with only the books fit for a child, in the language you chose: *Idgah* and *Two Bullocks*, *Tuntuni*, *Kabuliwala*, *The Cheerful Crow*, *Alice*, *Oz* and others (`KIDS` in `public/js/shelf.js`). The bring-your-own buttons are left off it. Above Start, a line tells the grown-up that the child's voice goes to Sarvam AI, that this site keeps no recording, that Sarvam may keep the audio and train on it, and that blocking the microphone sends nothing. **That line is not verifiable parental consent**, which India's DPDP Act requires for children's data and which Sarvam's privacy policy also requires for under-18s.
 
@@ -100,7 +110,7 @@ The shelf, the book page and the stage are plain HTML and CSS (`public/js/app.js
 
 `tools/fetch_sources.py` downloads every story from Wikisource (page, revision and checksum are recorded in `sources/sources.json`). The performed script is a list of exact slices of that file, and `tools/cast/verify.mjs` fails the deploy if anything is invented, dropped or reordered. Printed oddities are kept rather than "corrected". The nine short scenes are unbroken excerpts between a recorded start and end; the few fixes (picture captions, a word broken across a line) are listed in `sources/sources.json`.
 
-For Idgah and Rebati, `sarvam-105b` drafted who speaks each part; every unit was then checked by hand, and 152 of 878 draft labels were changed. The other 21 pieces were labelled by hand. In the Odia chain and the Kannada song, which print no speakers, the two parts are a way of sharing the reading. The reviewed labels are in `content/review/`.
+For Idgah and Rebati, `sarvam-105b` drafted who speaks each part; every unit was then checked by hand, and 152 of 878 draft labels were changed. The other 36 pieces were labelled by hand. In the Odia chain and the Kannada song, which print no speakers, the two parts are a way of sharing the reading. The reviewed labels are in `content/review/`.
 
 ## When a line counts as read
 

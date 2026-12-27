@@ -1,0 +1,73 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "alopideen": "2-6,23-25",
+    "vanshidhar": "10-13"
+  },
+  "split": {
+    "0": [
+      [
+        "बोले,"
+      ],
+      [
+        "narrator",
+        "vanshidhar"
+      ]
+    ],
+    "1": [
+      [
+        "कहा,"
+      ],
+      [
+        "narrator",
+        "alopideen"
+      ]
+    ],
+    "9": [
+      [
+        "बोले,"
+      ],
+      [
+        "narrator",
+        "vanshidhar"
+      ]
+    ],
+    "22": [
+      [
+        "बोले,"
+      ],
+      [
+        "narrator",
+        "alopideen"
+      ]
+    ],
+    "26": [
+      [
+        "कहा,"
+      ],
+      [
+        "narrator",
+        "vanshidhar"
+      ]
+    ],
+    "30": [
+      [
+        "बोले,"
+      ],
+      [
+        "narrator",
+        "alopideen"
+      ]
+    ],
+    "31": [
+      [
+        "कहा,"
+      ],
+      [
+        "narrator",
+        "vanshidhar"
+      ]
+    ]
+  },
+  "breaks": []
+}

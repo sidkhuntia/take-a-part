@@ -623,7 +623,7 @@
       "native": "మలాషా",
       "role": "the little one",
       "voice": "lavanya_te_narration",
-      "pace": 1.0,
+      "pace": 1,
       "pitch": 0.4
     },
     "mother": {
@@ -633,6 +633,383 @@
       "voice": "lavanya_te_narration",
       "pace": 0.93,
       "pitch": -0.2
+    }
+  },
+  "gulli": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "ratan_hi_documentary",
+      "pace": 0.92
+    },
+    "me": {
+      "name": "The officer",
+      "native": "अफ़सर",
+      "role": "once a boy who loved the game",
+      "voice": "ratan_hi_documentary",
+      "pace": 0.95
+    },
+    "gaya": {
+      "name": "Gaya",
+      "native": "गया",
+      "role": "his old playmate, now a labourer",
+      "voice": "ashok_hi_character",
+      "pace": 0.93
+    }
+  },
+  "namak": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "roopa_hi_narration",
+      "pace": 0.92
+    },
+    "vanshidhar": {
+      "name": "Vanshidhar",
+      "native": "वंशीधर",
+      "role": "an honest salt inspector",
+      "voice": "ratan_hi_documentary",
+      "pace": 0.97
+    },
+    "alopideen": {
+      "name": "Alopideen",
+      "native": "अलोपीदीन",
+      "role": "a rich man caught smuggling",
+      "voice": "ashok_hi_character",
+      "pace": 0.93,
+      "pitch": -0.15
+    }
+  },
+  "mantra": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "debasish_or_narration",
+      "pace": 0.92
+    },
+    "aja": {
+      "name": "Grandfather",
+      "native": "ଅଜା",
+      "role": "has found a bride",
+      "voice": "manas_or_customer",
+      "pace": 0.9,
+      "pitch": -0.2
+    },
+    "madan": {
+      "name": "Madan",
+      "native": "ମଦନ",
+      "role": "wants to keep studying",
+      "voice": "niranjan_or_companion",
+      "pace": 0.95,
+      "pitch": 0.1
+    }
+  },
+  "raja": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "arnab_bn_conversation",
+      "pace": 0.92
+    },
+    "tuntuni": {
+      "name": "Tuntuni",
+      "native": "টুনটুনি",
+      "role": "a small bird with one coin",
+      "voice": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0.3
+    },
+    "king": {
+      "name": "The king",
+      "native": "রাজা",
+      "role": "wants his coin back",
+      "voice": "bimal_bn_suspense",
+      "pace": 0.95
+    },
+    "courtiers": {
+      "name": "The courtiers",
+      "native": "সভার লোক",
+      "role": "carry the news",
+      "voice": "arnab_bn_conversation",
+      "pace": 1,
+      "pitch": 0.2
+    },
+    "queen": {
+      "name": "A queen",
+      "native": "রানী",
+      "role": "lets the bird slip",
+      "voice": "roopa_bn_conversational",
+      "pace": 0.95
+    }
+  },
+  "post": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "arnab_bn_conversation",
+      "pace": 0.92
+    },
+    "postmaster": {
+      "name": "The postmaster",
+      "native": "পোস্টমাস্টার",
+      "role": "is leaving the village",
+      "voice": "bimal_bn_suspense",
+      "pace": 0.9
+    },
+    "ratan": {
+      "name": "Ratan",
+      "native": "রতন",
+      "role": "an orphan girl who looks after him",
+      "voice": "roopa_bn_conversational",
+      "pace": 0.92,
+      "pitch": 0.25
+    }
+  },
+  "rushi": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "lavanya_te_narration",
+      "pace": 0.92
+    },
+    "priest": {
+      "name": "The priest",
+      "native": "మతగురువు",
+      "role": "asks about the three men",
+      "voice": "raviteja_te_narration",
+      "pace": 0.93
+    },
+    "fisherman": {
+      "name": "The fisherman",
+      "native": "జాలరి",
+      "role": "has met the hermits",
+      "voice": "charan_te_companion",
+      "pace": 0.95
+    },
+    "hermit": {
+      "name": "The old hermit",
+      "native": "వృద్ధుడు",
+      "role": "says one thing",
+      "voice": "raviteja_te_narration",
+      "pace": 0.85,
+      "pitch": -0.3
+    }
+  },
+  "land": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "harpreet_pa_narration",
+      "pace": 0.92
+    },
+    "chhoti": {
+      "name": "Younger sister",
+      "native": "ਛੋਟੀ ਭੈਣ",
+      "role": "lives on a farm",
+      "voice": "tanya_hi_narration",
+      "pace": 0.95
+    },
+    "badi": {
+      "name": "Elder sister",
+      "native": "ਵੱਡੀ ਭੈਣ",
+      "role": "lives in the city",
+      "voice": "roopa_hi_narration",
+      "pace": 0.93,
+      "pitch": -0.1
+    }
+  },
+  "hare": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "nimisha_ml_companion",
+      "pace": 0.92
+    },
+    "hare": {
+      "name": "The hare",
+      "native": "മുയൽ",
+      "role": "sure of winning",
+      "voice": "sreejith_ml_customer",
+      "pace": 1,
+      "pitch": 0.25
+    },
+    "tortoise": {
+      "name": "The tortoise",
+      "native": "ആമ",
+      "role": "takes up the challenge",
+      "voice": "anagha_ml_companion",
+      "pace": 0.85,
+      "pitch": -0.2
+    }
+  },
+  "lion": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "nimisha_ml_companion",
+      "pace": 0.92
+    },
+    "mouse": {
+      "name": "The mouse",
+      "native": "എലി",
+      "role": "small, and keeps a promise",
+      "voice": "anagha_ml_companion",
+      "pace": 0.95,
+      "pitch": 0.3
+    }
+  },
+  "horn": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "meenakshi_ta_narration",
+      "pace": 0.92
+    },
+    "king": {
+      "name": "The king",
+      "native": "அரசன்",
+      "role": "asks why horses have no horns",
+      "voice": "ilango_ta_customer",
+      "pace": 0.93,
+      "pitch": -0.2
+    },
+    "sastri": {
+      "name": "The sastri",
+      "native": "சாஸ்திரி",
+      "role": "has an answer for anything",
+      "voice": "vijay_ta_narration",
+      "pace": 0.95
+    }
+  },
+  "dedki": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "pooja_gu_customer",
+      "pace": 0.92
+    },
+    "dedki": {
+      "name": "Frog wife",
+      "native": "દેડકી",
+      "role": "proud of her looks",
+      "voice": "pooja_gu_customer",
+      "pace": 1,
+      "pitch": 0.3
+    },
+    "hathi": {
+      "name": "The elephant",
+      "native": "હાથી",
+      "role": "does not like being lectured",
+      "voice": "bhavik_gu_conversation",
+      "pace": 0.9,
+      "pitch": -0.3
+    },
+    "dedko": {
+      "name": "Frog husband",
+      "native": "દેડકો",
+      "role": "keeps the peace",
+      "voice": "bhavik_gu_conversation",
+      "pace": 0.95,
+      "pitch": 0.2
+    }
+  },
+  "wasp": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "mukul_mr_stories",
+      "pace": 0.92
+    },
+    "wasp": {
+      "name": "The wasp",
+      "native": "गांधीलमाशी",
+      "role": "pretty, and not liked",
+      "voice": "rupali_mr_stories",
+      "pace": 0.95
+    },
+    "bee": {
+      "name": "The honeybee",
+      "native": "मधमाशी",
+      "role": "makes honey all day",
+      "voice": "ritu_mr_narration",
+      "pace": 0.95,
+      "pitch": 0.1
+    }
+  },
+  "giant": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "sarang_en_narration",
+      "pace": 0.92
+    },
+    "giant": {
+      "name": "The Giant",
+      "role": "keeps his garden to himself",
+      "voice": "rustom_en_suspense",
+      "pace": 0.9,
+      "pitch": -0.2
+    },
+    "children": {
+      "name": "The children",
+      "role": "have nowhere to play",
+      "voice": "nupur_en_kids",
+      "pace": 0.95
+    },
+    "frost": {
+      "name": "Snow and Frost",
+      "role": "glad that Spring forgot",
+      "voice": "aparna_en_companion",
+      "pace": 0.93
+    },
+    "wind": {
+      "name": "The North Wind",
+      "role": "comes to stay",
+      "voice": "dev_en_conversational",
+      "pace": 0.95,
+      "pitch": -0.25
+    }
+  },
+  "pride": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "sarang_en_narration",
+      "pace": 0.92
+    },
+    "mrs": {
+      "name": "Mrs. Bennet",
+      "role": "has news, and five daughters",
+      "voice": "aparna_en_companion",
+      "pace": 0.97
+    },
+    "mr": {
+      "name": "Mr. Bennet",
+      "role": "pretends not to care",
+      "voice": "rustom_en_suspense",
+      "pace": 0.9
+    }
+  },
+  "tom": {
+    "narrator": {
+      "name": "Narrator",
+      "role": "tells the story",
+      "voice": "sarang_en_narration",
+      "pace": 0.92
+    },
+    "tom": {
+      "name": "Tom",
+      "role": "has a fence to whitewash",
+      "voice": "dev_en_conversational",
+      "pace": 0.95,
+      "pitch": 0.15
+    },
+    "ben": {
+      "name": "Ben",
+      "role": "came to laugh at him",
+      "voice": "nupur_en_kids",
+      "pace": 0.95,
+      "pitch": -0.25
     }
   }
 }

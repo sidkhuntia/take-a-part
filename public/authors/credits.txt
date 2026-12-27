@@ -61,6 +61,21 @@ O. Henry
   Licence: Public domain
   https://commons.wikimedia.org/wiki/File:William_Sydney_Porter_by_doubleday.jpg
 
+Oscar Wilde
+  Drawn from a picture by: Napoleon Sarony
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:Oscar_Wilde_Sarony.jpg
+
+Jane Austen
+  Drawn from a picture by: Cassandra Austen
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg
+
+Mark Twain
+  Drawn from a picture by: A.F. Bradley, New York
+  Licence: Public domain
+  https://commons.wikimedia.org/wiki/File:Mark_Twain_by_AF_Bradley.jpg
+
 Madhusudan Rao
   Drawn from a picture by: Government of Odisha
   Licence: CC BY 4.0

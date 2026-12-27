@@ -513,5 +513,245 @@
         "blurb": "Two little girls wade into a puddle, and one of them splashes."
       }
     ]
+  },
+  "gulli": {
+    "title": "Gilli-Danda",
+    "native": "गुल्ली-डण्डा",
+    "author": "Premchand",
+    "language": "Hindi",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Do you still play?",
+        "blurb": "An officer comes back to his village and asks an old playmate for one more game."
+      }
+    ]
+  },
+  "namak": {
+    "title": "The Salt Inspector",
+    "native": "नमक का दारोगा",
+    "author": "Premchand",
+    "language": "Hindi",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "How much?",
+        "blurb": "A young inspector stops a rich man’s carts at night. The offers start to climb."
+      }
+    ]
+  },
+  "mantra": {
+    "title": "The Snake Charm",
+    "native": "ଗାରୁଡ଼ି ମନ୍ତ୍ର",
+    "author": "Fakir Mohan Senapati",
+    "language": "Odia",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The news of a match",
+        "blurb": "A grandfather arrives to take Madan home to be married."
+      }
+    ]
+  },
+  "raja": {
+    "title": "Tuntuni and the King",
+    "native": "টুনটুনি আর রাজার কথা",
+    "author": "Upendrakishore Ray Chowdhury",
+    "language": "Bengali",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The bird and the coin",
+        "blurb": "A tiny bird finds a rupee and boasts that she is as rich as the king."
+      }
+    ]
+  },
+  "post": {
+    "title": "The Postmaster",
+    "native": "পোস্ট্‌মাস্টার",
+    "author": "Rabindranath Tagore",
+    "language": "Bengali",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "I leave tomorrow",
+        "blurb": "The postmaster tells the girl who looks after him that he is going home."
+      }
+    ]
+  },
+  "rushi": {
+    "title": "The Three Hermits",
+    "native": "ముగ్గురు ఋషులు",
+    "author": "Leo Tolstoy",
+    "language": "Telugu",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "What were they like?",
+        "blurb": "On a ship, a fisherman tells a priest about three old men on an island."
+      }
+    ]
+  },
+  "land": {
+    "title": "How Much Land Does a Man Need?",
+    "native": "ਇਕ ਆਦਮੀ ਨੂੰ ਕਿੰਨੀ ਭੋਇੰ ਲੋੜੀਏ?",
+    "author": "Leo Tolstoy",
+    "language": "Punjabi",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Town or village",
+        "blurb": "Two sisters argue over whose life is better."
+      }
+    ]
+  },
+  "hare": {
+    "title": "The Tortoise and the Hare",
+    "native": "ആമയും മുയലും",
+    "author": "Aesop",
+    "language": "Malayalam",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The race",
+        "blurb": "The hare boasts that nobody can outrun him. Somebody takes him up on it."
+      }
+    ]
+  },
+  "lion": {
+    "title": "The Lion and the Mouse",
+    "native": "എലിയും സിംഹവും",
+    "author": "Aesop",
+    "language": "Malayalam",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "A small debt",
+        "blurb": "A mouse begs a lion for its life and promises to repay him."
+      }
+    ]
+  },
+  "horn": {
+    "title": "The Horse’s Horns",
+    "native": "குதிரைக் கொம்பு",
+    "author": "Subramania Bharati",
+    "language": "Tamil",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Why has a horse no horns?",
+        "blurb": "A king asks a question that stumps his scholars, until one claims to know."
+      }
+    ]
+  },
+  "dedki": {
+    "title": "The Little Frog",
+    "native": "એક દેડકી",
+    "author": "Gijubhai Badheka",
+    "language": "Gujarati",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Watch where you walk",
+        "blurb": "A newly married frog tells an elephant to mind her. The elephant answers in rhyme."
+      }
+    ]
+  },
+  "wasp": {
+    "title": "The Wasp and the Bee",
+    "native": "गांधीलमाशी आणि मधमाशी",
+    "author": "A school reader of 1907",
+    "language": "Marathi",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Why do they like you?",
+        "blurb": "A handsome wasp asks a plain bee why people love one and chase the other."
+      }
+    ]
+  },
+  "giant": {
+    "title": "The Selfish Giant",
+    "native": "The Selfish Giant",
+    "author": "Oscar Wilde",
+    "language": "English",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "No children allowed",
+        "blurb": "The Giant comes home and finds children playing in his garden."
+      }
+    ]
+  },
+  "pride": {
+    "title": "Pride and Prejudice",
+    "native": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "language": "English",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "Netherfield is let",
+        "blurb": "Mrs. Bennet has news. Mr. Bennet would like not to hear it."
+      }
+    ]
+  },
+  "tom": {
+    "title": "The Adventures of Tom Sawyer",
+    "native": "Tom Sawyer",
+    "author": "Mark Twain",
+    "language": "English",
+    "library": true,
+    "featured": "scene",
+    "scenes": [
+      {
+        "id": "scene",
+        "from": 0,
+        "title": "The fence",
+        "blurb": "Tom is stuck whitewashing a fence when Ben turns up to gloat."
+      }
+    ]
   }
 }

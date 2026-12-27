@@ -1,0 +1,14 @@
+{
+  "note": "Every unit was read and its speaker decided by hand. Unlisted units are the narrator.",
+  "speakers": {
+    "postmaster": "1,20",
+    "ratan": "18"
+  },
+  "split": {},
+  "breaks": [],
+  "labels": {
+    "রতন।": "ratan",
+    "পোস্ট্‌মাস্টার।": "postmaster"
+  },
+  "perParagraph": true
+}
