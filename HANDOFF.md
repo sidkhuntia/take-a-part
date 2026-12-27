@@ -68,6 +68,14 @@ Timings before and after are in the README ("How long you wait"). The main chang
 
 A telling now counts against the 5 a day when you start speaking, not when you finish.
 
+## Added 27 December: more books, the video, voice and Token Factory
+
+- **38 books in eleven languages** (15 new). Each has a hand-labelled cast and is verified verbatim against its source. Their voices are made the first time someone listens, within the shelf-book caps. No native speaker has checked the labels or voices; the Punjabi voices all sound male, so the two sisters in that story use Hindi voices speaking Punjabi.
+- **Reading view:** a drawing for every scene, a face beside each speaker, and an "Aa" text size button.
+- **"What's happening here?"** uses Gemma 4 on Token Factory (`worker/explain.js`). Caps: 12 credits in total, 4 a day.
+- **Hear yourself read it fluently** (voice cloning) is live (`worker/voice.js`). Caps: 30 credits in total, 10 a day, 3 per visitor. It is hidden on the Kids shelf. To turn it off, set `VOICE` to anything but `on` in `wrangler.jsonc` and deploy.
+- **Demo video:** https://takeapart.sidkhuntia.in/demo.mp4, 88 seconds, recorded from the live app. The slow reader in it is a computer voice, and the video says so. Sent to the leaderboard on 27 December with Token Factory and Content Studio added; review takes about 3 hours.
+
 ## What only you can do
 
 In order of value:
@@ -75,10 +83,10 @@ In order of value:
 1. **Try it on your own phone** and read a few lines the way you really read. Nothing has been tried on a real phone or by a real slow reader.
 2. **Record the 61 test takes**, if you have 15 minutes: `node tools/record/server.mjs`, open <http://127.0.0.1:8787>, then `node tools/stt/measure.mjs mine`. This replaces the synthetic readers behind the acceptance rule. None have been recorded.
 3. **Check some Odia as a reader of it.** Word meanings in the opening scenes, and Rebati line 42 (`ଆହା, ମା' ଛେଉଣ୍ଡଟି…`): the text gives it to Rebati, though it sounds like her mother.
-4. **Record the demo video.** Script: `docs/demo-script.md`.
-5. **Post the two drafts** in `docs/social-posts.md` on X, then send the links here or use "Send update" on the hackathon page.
+4. **Replace the demo's reader with your own voice**, if you like: script in `docs/demo-script.md`. A real slow reader is more convincing than the stand-in.
+5. **Posts** go out by themselves until 30 December; nothing to do.
 6. **Send product feedback** if you want to (`docs/product-feedback.md`, 8 points).
-7. **Make the final submission** through the hackathon's Discord before the deadline.
+7. **Make the final submission** through the hackathon's Discord before 12 AM IST on 30 December (the start of that day). It is worth 20 more points than "Building".
 
 ## Credits
 
