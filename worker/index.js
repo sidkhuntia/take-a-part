@@ -4,6 +4,8 @@
 import { DurableObject } from 'cloudflare:workers';
 import { own, tellLive } from './own.js';
 import { book } from './books.js';
+import { voice } from './voice.js';
+import { explain } from './explain.js';
 
 const BYTES_PER_SECOND = 32000; // 16 kHz, 16-bit, mono
 const SESSION_SECONDS = 90; // one reading; the unused part is handed back
@@ -17,6 +19,10 @@ const LIMITS = {
 };
 // Odia is or-IN on the realtime API only
 const LANG = { hi: 'hi-IN', od: 'or-IN', bn: 'bn-IN', gu: 'gu-IN', kn: 'kn-IN', ml: 'ml-IN', mr: 'mr-IN', pa: 'pa-IN', ta: 'ta-IN', te: 'te-IN', en: 'en-IN' };
+
+// which budget a paid call's kind belongs to: a prefix, and everything else is a reader's own text
+const POOLS = ['book', 'voice', 'explain'];
+const poolOf = (p) => (p === 'own' ? POOLS.map((q) => `kind NOT LIKE '${q}%'`).join(' AND ') : `kind LIKE '${p}%'`);
 
 export class Meter extends DurableObject {
   constructor(ctx, env) {
@@ -61,11 +67,12 @@ export class Meter extends DurableObject {
   }
 
   /**
-   * Charge one paid call before it is made. A reader's own text (own.js) and the library (books.js,
-   * kinds starting "book") each have their own limits, so one can't use up the other's.
+   * Charge one paid call before it is made. A reader's own text (own.js), the library (books.js),
+   * the reader's own voice (voice.js) and line explanations (explain.js) each have their own
+   * limits, so one can't use up another's.
    */
   spend(visitor, day, kind, credits, limits) {
-    const pool = `(kind LIKE 'book%') = ${kind.startsWith('book') ? 1 : 0}`;
+    const pool = poolOf(POOLS.find((p) => kind.startsWith(p)) || 'own');
     const count = this.one('SELECT n FROM own WHERE day = ? AND visitor = ? AND kind = ?', day, visitor, kind)?.n || 0;
     const mine = this.one(`SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND visitor = ? AND ${pool}`, day, visitor).c;
     const today = this.one(`SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND visitor != 'tests' AND ${pool}`, day).c;
@@ -88,11 +95,12 @@ export class Meter extends DurableObject {
   }
 
   totals(day) {
+    const credits = Object.fromEntries(['own', ...POOLS].flatMap((p) => [
+      [`${p}Today`, this.one(`SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND ${poolOf(p)}`, day).c],
+      [`${p}Ever`, this.one(`SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE ${poolOf(p)}`).c],
+    ]));
     return {
-      ownToday: this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND kind NOT LIKE 'book%'", day).c,
-      ownEver: this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE kind NOT LIKE 'book%'").c,
-      bookToday: this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE day = ? AND kind LIKE 'book%'", day).c,
-      bookEver: this.one("SELECT COALESCE(SUM(credits), 0) AS c FROM own WHERE kind LIKE 'book%'").c,
+      ...credits,
       today: this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used WHERE day = ?', day).s,
       ever: this.one('SELECT COALESCE(SUM(seconds), 0) AS s FROM used').s,
       turns: this.one('SELECT COALESCE(SUM(turns), 0) AS n FROM used').n,
@@ -229,6 +237,8 @@ export default {
     if (url.pathname === '/api/own/live') return tellLive(request, env, ctx, url, visitorId);
     if (url.pathname.startsWith('/api/own/')) return own(request, env, url, visitorId);
     if (url.pathname.startsWith('/api/book/')) return book(request, env, url, visitorId);
+    if (url.pathname === '/api/voice/say') return voice(request, env, url, visitorId);
+    if (url.pathname === '/api/explain') return explain(request, env, url, visitorId);
     if (url.pathname === '/api/usage' && env.TEST_KEY && url.searchParams.get('test') === env.TEST_KEY) {
       return Response.json(await env.METER.get(env.METER.idFromName('all')).totals(istDay()));
     }

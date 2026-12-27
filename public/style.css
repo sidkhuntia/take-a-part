@@ -186,7 +186,7 @@ details p { margin-bottom: 8px; }
 }
 
 /* ---------- stage ---------- */
-.bar { position: sticky; top: 0; z-index: 3; background: var(--c); color: #fff; padding: 6px 12px 10px; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; column-gap: 8px; row-gap: 6px; }
+.bar { position: sticky; top: 0; z-index: 3; background: var(--c); color: #fff; padding: 6px 12px 10px; display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: center; column-gap: 6px; row-gap: 6px; }
 .bar h1 { font-size: var(--body); font-weight: 700; line-height: 1.2; }
 .bar p { font-size: var(--small); line-height: 1.3; }
 .bar button { min-height: 44px; padding: 0 10px; color: inherit; background: transparent; border-color: transparent; }
@@ -201,7 +201,6 @@ details p { margin-bottom: 8px; }
 .bar .score i.past, .bar .score i.at { background: #fff; }
 .bar .score i.you { background: var(--mark); }
 .bar.replaying .score { display: none; }
-@media (max-width: 359px) { .count { display: none; } }
 
 /* one mark per line: gold is the reader, indigo is what has been heard */
 .score { display: flex; align-items: center; gap: 1px; height: 8px; }
@@ -251,7 +250,7 @@ details p { margin-bottom: 8px; }
 /* the reader's line, set as large as it will go */
 .slot { list-style: none; margin: 0; padding: 0; width: 100%; max-height: 34dvh; overflow-y: auto; flex: none; }
 .slot .line, .slot .line:is(.mine, .now, .done) { background: none; opacity: 1; margin: 0; padding: 4px 0; }
-.slot .who { display: none; }
+.slot .line .who { display: none; }
 /* while the line is down here, what comes after it waits out of sight */
 main:has(.dock:is([data-mode="turn"], [data-mode="got"])) .script .line.after { visibility: hidden; }
 .slot .line .text { font-weight: 700; line-height: 1.55; color: #fff; text-wrap: balance; }
@@ -369,6 +368,48 @@ dialog::backdrop { background: rgb(23 28 51 / 0.4); }
   .shelf[data-wide] .covers { grid-template-columns: repeat(4, 1fr); }
   .shelf[data-wide] .cover { grid-column: auto; }
 }
+/* the scene's drawing: on the book page, at the head of the story, and beside it on a wide window */
+.art { display: block; width: 100%; height: auto; }
+.field .art { aspect-ratio: 3 / 1; object-fit: cover; margin-top: 2px; }
+@media (min-width: 900px) { .field .art { aspect-ratio: 2 / 1; } }
+.drawing { padding: 0 4px; }
+.drawing .art { aspect-ratio: 3 / 2; max-height: 34dvh; object-fit: cover; }
+@media (min-width: 1180px) {
+  .drawing { position: fixed; top: 50%; translate: 0 -50%; left: max(24px, calc(50% - 800px)); width: min(440px, calc(50% - 368px)); padding: 0; }
+  .drawing .art { max-height: none; }
+}
+
+/* who is speaking */
+.line .who { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; color: var(--v, var(--muted)); }
+.line .who .face { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--v, var(--muted)); color: #fff; font-style: normal; font-size: var(--small); line-height: 1; }
+
+/* the story's text, as large as the reader wants it */
+main[data-text="1"] .script .line .text { font-size: 29px; }
+main[data-text="2"] .script .line .text { font-size: 35px; }
+main[data-text="1"] .slot .line[data-size="medium"] .text { font-size: 34px; }
+main[data-text="2"] .slot .line[data-size="medium"] .text { font-size: 38px; }
+main[data-text="1"] .slot .line[data-size="long"] .text { font-size: 29px; }
+main[data-text="2"] .slot .line[data-size="long"] .text { font-size: 33px; }
+main[data-text="1"] .slot .line[data-size="short"] .text { font-size: 44px; }
+main[data-text="2"] .slot .line[data-size="short"] .text { font-size: 48px; }
+.bar .size { width: 44px; padding: 0; font-weight: 700; }
+@media (max-width: 419px) { .count { display: none; } }
+
+/* what's happening here */
+.line .ask { display: none; }
+.script .line.now .ask { display: inline-flex; min-height: 44px; margin-top: 6px; padding: 0 14px; font-size: var(--small); border-radius: 10px; }
+.sheet .answer { display: flex; flex-direction: column; gap: 6px; font-size: var(--story); line-height: 1.45; }
+.sheet .by { font-size: var(--small); line-height: 1.35; color: var(--muted); }
+.sheet .context button { align-self: flex-start; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* your voice, reading fluently */
+.voice-lines { list-style: none; margin: 0; padding: 0; max-height: 46dvh; overflow-y: auto; }
+.voice-lines li { padding: 12px 0; border-top: 1px solid var(--rule); }
+.voice-lines li p { margin: 0 0 8px; font-size: var(--story); line-height: 1.5; }
+.sheet.voice > * { flex: none; }
+.sheet.voice > .row:last-child { flex-direction: column-reverse; }
+.sheet.voice > .row:last-child button { flex: none; min-height: 52px; }

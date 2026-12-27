@@ -1,6 +1,7 @@
 import { tokens, bare, fold, similar, judge, ACCEPT } from './follow.js';
 import { unlockAudio, askForMic, openTurn, dialAhead, micAhead, dropAhead } from './mic.js';
 import { take, wav, joinClips } from './wav.js';
+import { openVoice } from './voice.js';
 import { setupOwn, ownEntry, ownShowing } from './own.js';
 import { BOOKS, KIDS, booksIn, attachBook, coverOf } from './shelf.js';
 import { icon, eq, score, excerpt, marked } from './view.js';
@@ -88,6 +89,12 @@ const clipUrl = (line) => `/audio/l/${line.audio}`;
 /** A book's clips are files; a reader's own page has its voices made as they are needed (own.js). */
 const clipFor = async (line) => (S.story.voice ? S.story.voice(line, S.me) : clipUrl(line));
 const SLOW = 0.8;
+const TEXT_SIZES = 3; // the story's text: as designed, bigger, biggest
+const textSize = () => { try { return Number(localStorage.getItem('text')) % TEXT_SIZES || 0; } catch { return 0; } };
+/** The scene's drawing (tools/art/); one that is missing takes itself away. */
+const artOf = (story, scene) => (story.id === 'own' ? '' : `<img class="art" src="/art/${story.id}-${scene.id}.webp" alt="" width="960" height="640" decoding="async">`);
+// each part keeps one colour through a scene, so who is speaking shows before it is read
+const VOICES = ['#0d5b47', '#b83a24', '#23399f', '#7d5200', '#76193a', '#075f73', '#5b2a78'];
 const remembered = () => { try { return localStorage.getItem('slow') === '1'; } catch { return false; } };
 const castRate = () => (S.slow ? SLOW : 1);
 async function preload(lines) {
@@ -188,6 +195,7 @@ function bookPage(story, tag) {
         <select id="scene">${playable.map((s) => `<option value="${s.id}" ${s.id === scene.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : `<h3>Scene</h3>
         <p><b>${esc(scene.title)}</b></p>`}
         <p>${esc(scene.blurb)}</p>
+        ${artOf(story, scene)}
       </div>
       <div class="field">
         <h3 id="parts-label">Your part</h3>
@@ -201,7 +209,8 @@ function bookPage(story, tag) {
         <summary>Your voice, and where the stories come from</summary>
         <p>While it is your turn, your voice goes to Sarvam AI's speech-to-text so the page can follow your reading. Nobody is graded. The recording for the replay stays in this tab and is gone when you close it.</p>
         <p>Story text is verbatim from Wikisource: <a href="${esc(story.source)}" target="_blank" rel="noopener" lang="${tag}">${esc(story.native)}</a> (a public domain work; transcription CC BY-SA 4.0).</p>
-        <p>Voices, listening and word meanings are by Sarvam. Meanings are machine-written and can be wrong. <a href="https://github.com/sidkhuntia/take-a-part" target="_blank" rel="noopener">Code on GitHub</a>.</p>
+        ${choice.kids ? '' : '<p>After a scene you can ask to hear your lines read fluently in your own voice. Only if you say yes, up to 15 seconds of your recordings go to Sarvam AI for that; this site saves no voice.</p>'}
+        <p>Voices, listening, word meanings and explanations are by Sarvam. Meanings are machine-written and can be wrong. <a href="https://github.com/sidkhuntia/take-a-part" target="_blank" rel="noopener">Code on GitHub</a>.</p>
       </details>
     </div>
     <div class="start">
@@ -285,8 +294,12 @@ function lineHtml(line, prev) {
     html += `${esc(token.slice(0, Math.max(from, 0)))}<span class="w" role="button" tabindex="0" data-i="${word++}">${esc(shown)}</span>${from < 0 ? '' : esc(token.slice(from + core.length))}`;
   }
   html += esc(line.text.slice(at));
-  const who = prev?.speaker === line.speaker ? '' : `<span class="who">${esc(cast.name)}${mine ? ' (you)' : ''}</span>`;
-  return `<li class="line${mine ? ' mine' : ''}${line.speaker === 'narrator' ? ' narration' : ''}" data-n="${line.n}">${who}<p class="text" lang="${S.tag}">${html}</p></li>`;
+  const parts = Object.keys(S.story.cast).filter((k) => k !== 'narrator');
+  const colour = line.speaker === 'narrator' ? '' : ` style="--v:${VOICES[parts.indexOf(line.speaker) % VOICES.length]}"`;
+  const initial = [...(cast.native || cast.name)][0];
+  const who = prev?.speaker === line.speaker ? '' : `<span class="who"><i class="face" aria-hidden="true" lang="${S.tag}">${esc(initial)}</i>${esc(cast.name)}${mine ? ' (you)' : ''}</span>`;
+  const ask = S.story.id === 'own' ? '' : '<button class="ask" data-ask>What’s happening here?</button>';
+  return `<li class="line${mine ? ' mine' : ''}${line.speaker === 'narrator' ? ' narration' : ''}" data-n="${line.n}"${colour}>${who}<p class="text" lang="${S.tag}">${html}</p>${ask}</li>`;
 }
 
 async function start() {
@@ -306,12 +319,14 @@ async function start() {
     <header class="bar">
       <button class="quiet back" data-act="leave" aria-label="Back to the stories">${icon.back}</button>
       <div><h1>${esc(scene.title)}</h1><p class="role">${esc(roleOf(story, choice.as))}</p></div>
+      <button class="size" data-act="size" aria-label="Text size">Aa</button>
       <button class="pace" data-act="pace" aria-pressed="${S.slow}">Slower</button>
       <span class="count"></span>
       ${score(lines, (l) => l.speaker === S.me)}
     </header>
-    <ol class="script">${scene.blurb ? `<li class="about">${esc(scene.blurb)}</li>` : ''}${lines.map((l, i) => lineHtml(l, lines[i - 1])).join('')}</ol>
+    <ol class="script">${artOf(story, scene) && `<li class="drawing">${artOf(story, scene)}</li>`}${scene.blurb ? `<li class="about">${esc(scene.blurb)}</li>` : ''}${lines.map((l, i) => lineHtml(l, lines[i - 1])).join('')}</ol>
     <div class="dock"><p class="notice" role="status" hidden></p><div></div></div>`;
+  app.dataset.text = textSize();
   scrollTo(0, 0);
   dock('<p class="status">Allow the microphone so the story can hear your lines.</p>');
   if (!story.voice) preload(lines);
@@ -413,6 +428,8 @@ function show(i) {
   app.querySelector('.count').textContent = `${Math.min(i + 1, S.lines.length)} of ${S.lines.length}`;
   drawScore(i);
   const el = app.querySelectorAll('.line')[i];
+  // at the start of a scene stay at the top, where its drawing is, if the first line can be seen from there
+  if (i === 0 && el && el.getBoundingClientRect().bottom + scrollY < innerHeight - 180) return scrollTo(0, 0);
   el?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
 }
 
@@ -457,7 +474,7 @@ async function speak() {
   playingDock();
   const yoursNext = !S.replay && S.lines[S.i + 1]?.speaker === S.me && S.micOk;
   if (yoursNext) getReady(run);
-  const own = S.replay && S.takes.get(line.n)?.url;
+  const own = S.replay && S.takes.has(line.n) && ((S.fluently && S.fluent.get(line.n)) || S.takes.get(line.n).url);
   let url = own, problem = 'A line couldn’t be played. Check your connection; the story carries on in text.';
   if (!url) {
     try { url = await clipFor(line); } catch (e) { problem = e.message; }
@@ -518,7 +535,7 @@ function turnDock(status) {
       <button data-act="done" class="primary rec"><span>${icon.mic}</span>Done</button>
       <button data-act="skip">${icon.next}Skip</button>
     </div>
-    <p class="hint">Stuck on a word? Tap it. <button data-act="again">Retry</button></p>`, true, 'turn');
+    <p class="hint">Stuck on a word? Tap it. <button data-act="again">Retry</button>${S.story.id === 'own' ? '' : ' <button data-ask>Explain</button>'}</p>`, true, 'turn');
 }
 
 function micOff() {
@@ -718,6 +735,7 @@ function finish() {
     ${score(S.lines, (l) => S.takes.has(l.n), -1, 'big')}
     <p class="legend">${n ? '<span class="you">Your voice</span>' : ''}<span class="ai">AI cast</span><span>About ${long}</span></p>
     <div class="row">${button(['replay', played ? 'Play it again' : 'Play the radio play', true], icon.play)}</div>
+    ${n && S.story.id !== 'own' && !choice.kids ? buttons(['myvoice', 'Hear yourself read it fluently']) : ''}
     ${buttons(['save', 'Save audio'], ...(following() ? [['onward', 'Next scene']] : []), ['leave', 'New part'])}`, true, 'finale');
 }
 
@@ -812,6 +830,7 @@ async function openWord(el) {
     <div class="context">
       <p class="source" lang="${tag}">${marked(line.text, i)}</p>
       ${english.t ? `<p><b>This line in ${story.language === 'English' ? 'simple words' : 'English'}</b>${esc(english.t)}</p>` : ''}
+      ${story.id === 'own' ? '' : `<button data-sheet="explain" data-n="${line.n}">What’s happening here?</button>`}
     </div>
     <p class="notice" role="status" hidden></p>
     <div class="row"><button class="primary" data-sheet="close">Back to the story</button></div>
@@ -832,6 +851,50 @@ async function openWord(el) {
   playWord();
 }
 
+/* ---------- "what's happening here?" (worker/explain.js) ---------- */
+
+const explained = new Map(); // story-line -> the answer, so it is asked for once in a visit
+const NO_EXPLAIN = {
+  cap_visitor: 'You’ve used today’s explanations. Tap a word for its meaning.',
+  cap_day: 'Explanations have reached their limit for today. Tap a word for its meaning.',
+  cap_total: 'The credit for explanations is used up. Tap a word for its meaning.',
+};
+function explain(id, n) {
+  const key = `${id}-${n}`;
+  if (!explained.has(key)) {
+    const answer = fetch(`/api/explain?id=${id}&n=${n}`, { method: 'POST' }).then(async (r) => {
+      const got = await r.json().catch(() => ({}));
+      if (!r.ok || !got.text) throw new Error(NO_EXPLAIN[got.error] || 'That couldn’t be explained just now. Try again.');
+      return got.text;
+    }, () => { throw new Error('You’re offline.'); });
+    answer.catch(() => explained.delete(key));
+    explained.set(key, answer);
+  }
+  return explained.get(key);
+}
+const BY_GEMMA = '<p class="by">Written by Gemma 4 on Sarvam’s Token Factory. It can be wrong.</p>';
+
+async function openExplain(line) {
+  hold();
+  S.then = null;
+  const key = `explain:${line.n}`;
+  const draw = (body) => {
+    sheet.innerHTML = `<div class="sheet">
+    <p class="meaning" id="word-text">What’s happening here?</p>
+    <div class="context"><p class="source" lang="${S.tag}">${esc(line.text)}</p></div>
+    <div class="answer" role="status">${body}</div>
+    <div class="row"><button class="primary" data-sheet="close">Back to the story</button></div>
+  </div>`;
+  };
+  sheet.dataset.audio = '';
+  sheet.dataset.key = key;
+  draw('<p>Reading the line…</p>');
+  sheet.showModal();
+  let body;
+  try { body = `<p>${esc(await explain(S.story.id, line.n))}</p>${BY_GEMMA}`; } catch (e) { body = `<p>${esc(e.message)}</p>`; }
+  if (S && sheet.open && sheet.dataset.key === key) draw(body);
+}
+
 function playWord() {
   const url = sheet.dataset.audio;
   if (!url) return;
@@ -847,6 +910,15 @@ function playWord() {
 sheet.addEventListener('click', (e) => {
   if (e.target === sheet || e.target.closest('[data-sheet="close"]')) sheet.close();
   else if (e.target.closest('[data-sheet="play"]')) playWord();
+  else if (e.target.closest('[data-sheet="explain"]')) {
+    const button = e.target.closest('button');
+    const n = Number(button.dataset.n);
+    const key = sheet.dataset.key;
+    button.disabled = true;
+    button.textContent = 'Reading the line…';
+    explain(S.story.id, n).then((text) => `<p><b>What’s happening</b>${esc(text)}</p>${BY_GEMMA}`, (error) => `<p>${esc(error.message)}</p>`)
+      .then((html) => { if (button.isConnected && sheet.dataset.key === key) button.outerHTML = html; });
+  }
   else if (e.target.closest('[data-sheet="leave"]')) {
     const then = S.then;
     S.confirmed = true;
@@ -902,6 +974,12 @@ const actions = {
     try { localStorage.setItem('slow', S.slow ? '1' : '0'); } catch { /* private browsing */ }
     if (S.mode === 'hearing' || (S.mode === 'playing' && !(S.replay && S.takes.has(S.lines[S.i].n)))) player.defaultPlaybackRate = player.playbackRate = castRate();
   },
+  size() {
+    const next = (textSize() + 1) % TEXT_SIZES;
+    try { localStorage.setItem('text', next); } catch { /* private browsing */ }
+    app.dataset.text = next;
+    app.querySelector('.line.now')?.scrollIntoView({ block: 'center' });
+  },
   end() { S.run++; stopPlayer(); finish(); },
   stop() { S.replay = false; S.run++; stopPlayer(); finish(); },
   pause() { S.mode = 'paused'; player.pause(); playingDock(); },
@@ -945,7 +1023,15 @@ const actions = {
     if (S.micOk) { notice(''); go(S.i); }
     else notice('The browser is still blocking the microphone. Allow it in the address bar or site settings, then try again.');
   },
-  replay,
+  replay() { S.fluently = false; replay(); },
+  myvoice() {
+    stopPlayer();
+    openVoice({
+      sheet, scene: S, esc,
+      playUrl: (url) => { sheet.dataset.audio = url; playWord(); },
+      playAll: () => { S.fluently = true; replay(); },
+    });
+  },
   // back to the start screen with the next scene chosen, to see what happens and pick a part
   onward: () => { const next = following(); sureToLeave(() => { choice.scene = next; choice.next = true; history.back(); }); },
   save: (b) => save(b),
@@ -958,6 +1044,12 @@ app.addEventListener('click', (e) => {
   if (redraws) tapped = performance.now();
   const word = e.target.closest('.w');
   if (word && S) return openWord(word);
+  const asked = e.target.closest('[data-ask]');
+  if (asked && S) {
+    // in the panel the button is about the line being read; in the story, about the line it sits under
+    const at = asked.closest('.line');
+    return openExplain(at ? S.lines.find((l) => l.n === +at.dataset.n) : S.lines[S.i]);
+  }
   const book = e.target.closest('[data-book]');
   if (book) return openBook(book.dataset.book);
   const section = e.target.closest('[data-section]');
@@ -981,6 +1073,7 @@ app.addEventListener('change', (e) => {
 app.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('w')) { e.preventDefault(); openWord(e.target); }
 });
+app.addEventListener('error', (e) => { if (e.target.matches?.('img.art')) (e.target.closest('.drawing') || e.target).remove(); }, true);
 // Browsers count a clicked or tapped dropdown as focus-visible, so the stylesheet is told which was used last.
 addEventListener('pointerdown', () => { document.documentElement.dataset.pointer = ''; }, true);
 for (const type of ['keydown', 'keyup']) addEventListener(type, () => { delete document.documentElement.dataset.pointer; }, true);

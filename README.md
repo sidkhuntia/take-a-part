@@ -39,6 +39,9 @@ Also on the shelf, each voiced the first time someone listens:
 - **The cast goes at your pace.** The line being read is highlighted, and "Slower" slows the voices without changing their pitch.
 - **Your line waits for you.** Words light up as they are heard. Slow reading and long pauses are fine. Restart or skip whenever you like. Nobody is scored.
 - **Tap any word** to hear it, see it in English letters, and get its meaning in this sentence.
+- **What's happening here?** A line can be explained in two plain English sentences (Gemma 4, an open-weight model on Sarvam's Token Factory).
+- **See the scene.** Each scene has its own pencil drawing, each part keeps a face and a colour, and "Aa" makes the text bigger.
+- **Hear yourself read it fluently.** After a scene, and only if you say yes, your lines are spoken in your own voice (Sarvam instant voice cloning). Not offered on the Kids shelf.
 - **The radio play.** At the end the scene replays with your recorded lines in place of the AI voice, and you can save it.
 - **Read your own page.** Photograph a page of any book. The text is read off it, the people who speak in it become parts, and the cast performs it with you. A page with no dialogue can be read in turns, line by line.
 - **Paste or open a book.** Paste text, or open a .txt, EPUB or PDF. The file is opened on the phone; you pick a passage or a page, then a part.
@@ -54,8 +57,12 @@ Also on the shelf, each voiced the first time someone listens:
 | Reading a photographed page | Document AI (Parse) | Live, once per page |
 | Checking a photographed page before anything is performed | Sarvam Prism (decision model) | Live, once per page |
 | Writing down what you said | Dictate | Live, streamed while you speak; the recording is uploaded whole only if that fails |
+| Explaining a line | Gemma 4 on Token Factory | The first time anyone asks about that line, then kept |
+| Your own voice, reading fluently | Instant voice cloning (Content Studio) | Only when you ask, one call per line |
 
-The two language models are called through Token Factory's OpenAI-style `/v2` endpoints (`/v2/chat/completions` and `/v2/systemone`). No open-weight model is used.
+The language models are called through Token Factory's OpenAI-style `/v2` endpoints (`/v2/chat/completions` and `/v2/systemone`). Gemma 4 is the open-weight one: on Hindi, Odia and Tamil lines it was about 0.3 seconds and short, where GLM 5.3 Flash took about a second and DeepSeek V4.1 Flash about two.
+
+**Your voice.** `worker/voice.js` sends up to 15 seconds of your recorded lines to `/voices/clone` with one story line, and returns the audio. The words come from the story file by line number, so it can't be made to say anything else; no voice is saved at Sarvam or here; per visitor 3 credits a day, 30 for the life of the site. `worker/explain.js` has its own limits (12 credits for the life of the site).
 
 For the books, everything except listening is generated once and served as static files, so reading one costs only speech to text. The Hindi and Odia books (672 lines, 2,813 words with audio and meanings) and the measurements below cost about 200 credits; the other nine scenes cost about 36.
 

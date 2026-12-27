@@ -12,5 +12,8 @@
 /authors/*
   Cache-Control: public, max-age=86400
 
+/art/*
+  Cache-Control: public, max-age=86400
+
 /vendor/*
   Cache-Control: public, max-age=86400

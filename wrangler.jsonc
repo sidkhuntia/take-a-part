@@ -9,5 +9,15 @@
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meter"] }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "vars": { "VOICE": "on" }, // "Hear yourself read it fluently" (worker/voice.js)
+  // a separate Worker for trying things before they reach the live site: its own address and limits
+  "env": {
+    "preview": {
+      "name": "take-a-part-preview",
+      "routes": [{ "pattern": "preview-takeapart.sidkhuntia.in", "custom_domain": true }],
+      "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
+      "vars": { "VOICE": "on" }
+    }
+  }
 }
