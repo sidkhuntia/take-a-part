@@ -103,3 +103,59 @@ Up to 5 posts a day count on the leaderboard, 4 points each, and the count resta
 > @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 <https://x.com/sidkhuntia_/status/2137059992780050532>
+
+## Posted 28 December: your turn
+
+### 1
+
+> છપરા પગના હાથિયા રે !
+>
+> Say it aloud three times. Reply with how far you got.
+> https://takeapart.sidkhuntia.in
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137421112757956956>
+
+### 2
+
+> कैरी is a raw mango. In a 1907 Marathi lesson it quarrels with sugar.
+>
+> Guess who wins.
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137421421005693096>
+
+### 3
+
+> Which language do you speak fast and read slowly?
+>
+> Mine: Odia. Yours?
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137421720516743375>
+
+### 4
+
+> Shopkeeper: 'छः पैसे लगेंगे।'
+> You have three.
+> You: ______
+>
+> https://takeapart.sidkhuntia.in
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137422031910232107>
+
+### 5
+
+> Cast call: Mrs. Bennet, 11 lines, or Mr. Bennet, 3?
+>
+> Reply with your part.
+> https://takeapart.sidkhuntia.in
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137422360575950863>
