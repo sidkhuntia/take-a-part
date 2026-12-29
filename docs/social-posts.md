@@ -159,3 +159,54 @@ Up to 5 posts a day count on the leaderboard, 4 points each, and the count resta
 > @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 <https://x.com/sidkhuntia_/status/2137422360575950863>
+
+## Posted 29 December: made in five days
+
+### 1
+
+> Early build: it moved on before a slow reader reached the last word.
+>
+> Now it waits.
+> https://takeapart.sidkhuntia.in
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137784029445603494>
+
+### 2
+
+> Our Idgah counts: "तीन, पाठ, नौ".
+>
+> That पाठ is a misprint for आठ. We kept it.
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137784349852660003>
+
+### 3
+
+> Eight fresh AI judges tried it. The eighth was the first to find nothing important.
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137784650579988712>
+
+### 4
+
+> An old Odia chain rhyme had one crude word.
+>
+> On our Kids shelf, it stops just before.
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137784955489132948>
+
+### 5
+
+> Made in five days.
+> 38 books, 11 languages, one part left open: yours.
+> https://takeapart.sidkhuntia.in
+>
+> @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+
+<https://x.com/sidkhuntia_/status/2137785265460830698>
